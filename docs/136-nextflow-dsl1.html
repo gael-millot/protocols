@@ -43,7 +43,7 @@ containers and workflows</span></p>
           <li class="toctree-l1"><a class="reference internal" href="134-docker.html"><span class="nav-num">134</span>Docker</a></li>
           <li class="toctree-l1"><a class="reference internal" href="135-apptainer.html"><span class="nav-num">135</span>Apptainer</a></li>
           <li class="toctree-l1 current"><a class="reference internal current" href="136-nextflow-dsl1.html"><span class="nav-num">136</span>Nextflow
-DSL1</a><ul class="page-toc"><li class="toctree-l2"><a class="reference internal" href="#documentations"><span class="sec-num">1</span>Documentations</a></li><li class="toctree-l2"><a class="reference internal" href="#acronyms"><span class="sec-num">2</span>Acronyms</a></li><li class="toctree-l2"><a class="reference internal" href="#very-important-to-understand-how-nextflow-works"><span class="sec-num">3</span>Very important to understand how nextflow works</a><ul><li class="toctree-l3"><a class="reference internal" href="#names-of-the-files"><span class="sec-num">3.1</span>Names of the files</a></li><li class="toctree-l3"><a class="reference internal" href="#work-folders"><span class="sec-num">3.2</span>work folders</a></li><li class="toctree-l3"><a class="reference internal" href="#symbolic-links"><span class="sec-num">3.3</span>symbolic links</a></li><li class="toctree-l3"><a class="reference internal" href="#the-resume-option"><span class="sec-num">3.4</span>The resume option</a></li><li class="toctree-l3"><a class="reference internal" href="#variable-declaration-in-processes"><span class="sec-num">3.5</span>Variable declaration in processes</a></li></ul></li><li class="toctree-l2"><a class="reference internal" href="#nexflow-usage"><span class="sec-num">4</span>nexflow usage</a><ul><li class="toctree-l3"><a class="reference internal" href="#dsl1-and-dsl2"><span class="sec-num">4.1</span>DSL1 and DSL2</a></li><li class="toctree-l3"><a class="reference internal" href="#commands"><span class="sec-num">4.2</span>Commands</a></li><li class="toctree-l3"><a class="reference internal" href="#main-options"><span class="sec-num">4.3</span>Main options</a></li><li class="toctree-l3"><a class="reference internal" href="#main-run-options"><span class="sec-num">4.4</span>Main run options</a></li></ul></li><li class="toctree-l2"><a class="reference internal" href="#installation"><span class="sec-num">5</span>Installation</a><ul><li class="toctree-l3"><a class="reference internal" href="#local-linux-kernel"><span class="sec-num">5.1</span>Local Linux kernel</a><ul><li class="toctree-l4"><a class="reference internal" href="#linux-and-wsl2"><span class="sec-num">5.1.1</span>Linux and WSL2</a></li><li class="toctree-l4"><a class="reference internal" href="#macos"><span class="sec-num">5.1.2</span>MacOS</a></li></ul></li><li class="toctree-l3"><a class="reference internal" href="#cluster"><span class="sec-num">5.2</span>Cluster</a></li><li class="toctree-l3"><a class="reference internal" href="#old-version-previous-release"><span class="sec-num">5.3</span>Old version / previous release</a><ul><li class="toctree-l4"><a class="reference internal" href="#classic-way"><span class="sec-num">5.3.1</span>classic way</a></li><li class="toctree-l4"><a class="reference internal" href="#sdk-management"><span class="sec-num">5.3.2</span>sdk management</a></li></ul></li></ul></li><li class="toctree-l2"><a class="reference internal" href="#update"><span class="sec-num">6</span>update</a></li><li class="toctree-l2"><a class="reference internal" href="#basic-description"><span class="sec-num">7</span>Basic description</a></li><li class="toctree-l2"><a class="reference internal" href="#console"><span class="sec-num">8</span>Console</a></li><li class="toctree-l2"><a class="reference internal" href="#main-groovy-commands"><span class="sec-num">9</span>Main groovy commands</a></li><li class="toctree-l2"><a class="reference internal" href="#script-start"><span class="sec-num">10</span>Script start</a><ul><li class="toctree-l3"><a class="reference internal" href="#channel"><span class="sec-num">10.1</span>Channel</a><ul><li class="toctree-l4"><a class="reference internal" href="#basic"><span class="sec-num">10.1.1</span>Basic</a></li><li class="toctree-l4"><a class="reference internal" href="#queue-and-value-channels"><span class="sec-num">10.1.2</span>Queue and value channels</a></li></ul></li><li class="toctree-l3"><a class="reference internal" href="#data-objects"><span class="sec-num">10.2</span>Data objects</a><ul><li class="toctree-l4"><a class="reference internal" href="#vectors-variable"><span class="sec-num">10.2.1</span>Vectors (Variable)</a></li><li class="toctree-l4"><a class="reference internal" href="#range"><span class="sec-num">10.2.2</span>Range</a></li><li class="toctree-l4"><a class="reference internal" href="#list"><span class="sec-num">10.2.3</span>List</a></li><li class="toctree-l4"><a class="reference internal" href="#map"><span class="sec-num">10.2.4</span>Map</a></li><li class="toctree-l4"><a class="reference internal" href="#tuple"><span class="sec-num">10.2.5</span>Tuple</a></li><li class="toctree-l4"><a class="reference internal" href="#file-reading"><span class="sec-num">10.2.6</span>File reading</a></li></ul></li><li class="toctree-l3"><a class="reference internal" href="#implicit-reserved-variables"><span class="sec-num">10.3</span>Implicit (reserved) variables</a></li><li class="toctree-l3"><a class="reference internal" href="#options-of-nextflow-run-params"><span class="sec-num">10.4</span>Options of nextflow run (params)</a></li></ul></li><li class="toctree-l2"><a class="reference internal" href="#process"><span class="sec-num">11</span>Process</a><ul><li class="toctree-l3"><a class="reference internal" href="#description"><span class="sec-num">11.1</span>Description</a></li><li class="toctree-l3"><a class="reference internal" href="#variable-scope"><span class="sec-num">11.2</span>Variable scope</a></li><li class="toctree-l3"><a class="reference internal" href="#very-important-to-understand"><span class="sec-num">11.3</span>Very important to understand</a></li><li class="toctree-l3"><a class="reference internal" href="#directives"><span class="sec-num">11.4</span>Directives</a><ul><li class="toctree-l4"><a class="reference internal" href="#publishdir"><span class="sec-num">11.4.1</span>publishDir</a></li></ul></li><li class="toctree-l3"><a class="reference internal" href="#input"><span class="sec-num">11.5</span>Input</a></li><li class="toctree-l3"><a class="reference internal" href="#output"><span class="sec-num">11.6</span>Output</a></li><li class="toctree-l3"><a class="reference internal" href="#when"><span class="sec-num">11.7</span>When</a></li><li class="toctree-l3"><a class="reference internal" href="#execution-block"><span class="sec-num">11.8</span>Execution block</a><ul><li class="toctree-l4"><a class="reference internal" href="#warnings"><span class="sec-num">11.8.1</span>Warnings</a></li><li class="toctree-l4"><a class="reference internal" href="#script"><span class="sec-num">11.8.2</span>Script</a></li><li class="toctree-l4"><a class="reference internal" href="#shell"><span class="sec-num">11.8.3</span>Shell</a></li><li class="toctree-l4"><a class="reference internal" href="#exec"><span class="sec-num">11.8.4</span>Exec</a></li></ul></li></ul></li><li class="toctree-l2"><a class="reference internal" href="#operators"><span class="sec-num">12</span>Operators</a><ul><li class="toctree-l3"><a class="reference internal" href="#nextflow"><span class="sec-num">12.1</span>Nextflow</a></li><li class="toctree-l3"><a class="reference internal" href="#groovy"><span class="sec-num">12.2</span>Groovy</a></li></ul></li><li class="toctree-l2"><a class="reference internal" href="#closure-functions"><span class="sec-num">13</span>Closure functions</a></li><li class="toctree-l2"><a class="reference internal" href="#running"><span class="sec-num">14</span>running</a><ul><li class="toctree-l3"><a class="reference internal" href="#defaults-names"><span class="sec-num">14.1</span>Defaults names</a></li><li class="toctree-l3"><a class="reference internal" href="#basic-instruction-for-execution"><span class="sec-num">14.2</span>Basic instruction for execution</a><ul><li class="toctree-l4"><a class="reference internal" href="#local-running"><span class="sec-num">14.2.1</span>Local running</a></li><li class="toctree-l4"><a class="reference internal" href="#using-a-distant-repository"><span class="sec-num">14.2.2</span>Using a distant repository</a></li><li class="toctree-l4"><a class="reference internal" href="#on-clusters"><span class="sec-num">14.2.3</span>On clusters</a></li><li class="toctree-l4"><a class="reference internal" href="#check-that-a-distant-server-is-mounted"><span class="sec-num">14.2.4</span>Check that a distant server is mounted</a></li><li class="toctree-l4"><a class="reference internal" href="#error-messages-and-solutions"><span class="sec-num">14.2.5</span>Error messages and solutions</a></li></ul></li><li class="toctree-l3"><a class="reference internal" href="#resume-a-run"><span class="sec-num">14.3</span>Resume a run</a></li><li class="toctree-l3"><a class="reference internal" href="#precision-when-running-a-distant-nextflow-file"><span class="sec-num">14.4</span>Precision when running a distant nextflow file</a><ul><li class="toctree-l4"><a class="reference internal" href="#preregistered-repository"><span class="sec-num">14.4.1</span>Preregistered repository</a></li><li class="toctree-l4"><a class="reference internal" href="#private-repository-example-with-pasteur-gitlab"><span class="sec-num">14.4.2</span>Private repository: example with pasteur gitlab</a></li><li class="toctree-l4"><a class="reference internal" href="#the--r-option"><span class="sec-num">14.4.3</span>The -r option</a></li><li class="toctree-l4"><a class="reference internal" href="#the--c-option"><span class="sec-num">14.4.4</span>The -c option</a></li><li class="toctree-l4"><a class="reference internal" href="#several-nextflow-execution"><span class="sec-num">14.4.5</span>Several nextflow execution</a></li></ul></li><li class="toctree-l3"><a class="reference internal" href="#example-of-scripts-and-running-commands"><span class="sec-num">14.5</span>Example of scripts and running commands</a><ul><li class="toctree-l4"><a class="reference internal" href="#example-1"><span class="sec-num">14.5.1</span>Example 1</a></li><li class="toctree-l4"><a class="reference internal" href="#example-2"><span class="sec-num">14.5.2</span>Example 2</a></li><li class="toctree-l4"><a class="reference internal" href="#example-3"><span class="sec-num">14.5.3</span>Example 3</a></li><li class="toctree-l4"><a class="reference internal" href="#example-4"><span class="sec-num">14.5.4</span>Example 4</a></li></ul></li></ul></li><li class="toctree-l2"><a class="reference internal" href="#execution-printing"><span class="sec-num">15</span>Execution printing</a><ul><li class="toctree-l3"><a class="reference internal" href="#display"><span class="sec-num">15.1</span>Display</a></li><li class="toctree-l3"><a class="reference internal" href="#recovering-these-infos"><span class="sec-num">15.2</span>Recovering these infos</a></li></ul></li><li class="toctree-l2"><a class="reference internal" href="#config-file"><span class="sec-num">16</span>Config file</a><ul><li class="toctree-l3"><a class="reference internal" href="#name-and-location-of-the-config-file"><span class="sec-num">16.1</span>Name and location of the config file</a></li><li class="toctree-l3"><a class="reference internal" href="#priorities-of-variables"><span class="sec-num">16.2</span>Priorities of variables</a></li><li class="toctree-l3"><a class="reference internal" href="#variables"><span class="sec-num">16.3</span>Variables</a></li><li class="toctree-l3"><a class="reference internal" href="#scopes"><span class="sec-num">16.4</span>Scopes</a><ul><li class="toctree-l4"><a class="reference internal" href="#env"><span class="sec-num">16.4.1</span>env</a></li><li class="toctree-l4"><a class="reference internal" href="#executor"><span class="sec-num">16.4.2</span>executor</a></li><li class="toctree-l4"><a class="reference internal" href="#singularity"><span class="sec-num">16.4.3</span>singularity</a></li><li class="toctree-l4"><a class="reference internal" href="#docker"><span class="sec-num">16.4.4</span>Docker</a></li><li class="toctree-l4"><a class="reference internal" href="#process-1"><span class="sec-num">16.4.5</span>process</a></li></ul></li></ul></li><li class="toctree-l2"><a class="reference internal" href="#info-about-the-run"><span class="sec-num">17</span>Info about the run</a><ul><li class="toctree-l3"><a class="reference internal" href="#run-metadata"><span class="sec-num">17.1</span>Run metadata</a></li><li class="toctree-l3"><a class="reference internal" href="#parameter-and-execution-report"><span class="sec-num">17.2</span>Parameter and execution report</a></li><li class="toctree-l3"><a class="reference internal" href="#the-work-directory"><span class="sec-num">17.3</span>The work directory</a></li><li class="toctree-l3"><a class="reference internal" href="#manifest"><span class="sec-num">17.4</span>Manifest</a></li></ul></li><li class="toctree-l2"><a class="reference internal" href="#problem-of-path"><span class="sec-num">18</span>Problem of path</a></li><li class="toctree-l2"><a class="reference internal" href="#example-of-variable-assessment"><span class="sec-num">19</span>Example of variable assessment</a><ul><li class="toctree-l3"><a class="reference internal" href="#warning-with"><span class="sec-num">19.1</span>Warning with "!"</a></li><li class="toctree-l3"><a class="reference internal" href="#warning-with-1"><span class="sec-num">19.2</span>Warning with "|"</a></li><li class="toctree-l3"><a class="reference internal" href="#string-made-of-integer-over-2"><span class="sec-num">19.3</span>String made of integer over 2</a></li></ul></li><li class="toctree-l2"><a class="reference internal" href="#example-of-processes"><span class="sec-num">20</span>Example of processes</a><ul><li class="toctree-l3"><a class="reference internal" href="#versions-used-variables"><span class="sec-num">20.1</span>Versions &amp; used variables</a></li><li class="toctree-l3"><a class="reference internal" href="#backup-the-nextflow.config-file-into-the-result-folder"><span class="sec-num">20.2</span>Backup the nextflow.config file into the result folder</a></li><li class="toctree-l3"><a class="reference internal" href="#library-of-processes"><span class="sec-num">20.3</span>Library of processes</a></li></ul></li><li class="toctree-l2"><a class="reference internal" href="#nextflow-nf-core"><span class="sec-num">21</span>Nextflow nf-core</a></li><li class="toctree-l2"><a class="reference internal" href="#errors-handling"><span class="sec-num">22</span>Errors handling</a></li><li class="toctree-l2"><a class="reference internal" href="#troubleshootings"><span class="sec-num">23</span>Troubleshootings</a><ul><li class="toctree-l3"><a class="reference internal" href="#slow-parallelization-in-wsl2"><span class="sec-num">23.1</span>Slow parallelization in WSL2</a></li><li class="toctree-l3"><a class="reference internal" href="#how-to-deal-with-replacement-in-awk"><span class="sec-num">23.2</span>How to deal with replacement in awk</a></li><li class="toctree-l3"><a class="reference internal" href="#weird-message-with-process-run-but-no-output"><span class="sec-num">23.3</span>Weird message (with process run but no output)</a></li><li class="toctree-l3"><a class="reference internal" href="#r-command-not-found"><span class="sec-num">23.4</span>'\r': command not found</a></li><li class="toctree-l3"><a class="reference internal" href="#weird-behavior-of-collectfile"><span class="sec-num">23.5</span>weird behavior of collectFile()</a></li></ul></li></ul></li>
+DSL1</a><ul class="page-toc"><li class="toctree-l2"><a class="reference internal" href="#documentations"><span class="sec-num">1</span>Documentations</a></li><li class="toctree-l2"><a class="reference internal" href="#acronyms"><span class="sec-num">2</span>Acronyms</a></li><li class="toctree-l2"><a class="reference internal" href="#very-important-to-understand-how-nextflow-works"><span class="sec-num">3</span>Very important to understand how nextflow works</a><ul><li class="toctree-l3"><a class="reference internal" href="#names-of-the-files"><span class="sec-num">3.1</span>Names of the files</a></li><li class="toctree-l3"><a class="reference internal" href="#work-folders"><span class="sec-num">3.2</span>work folders</a></li><li class="toctree-l3"><a class="reference internal" href="#symbolic-links"><span class="sec-num">3.3</span>symbolic links</a></li><li class="toctree-l3"><a class="reference internal" href="#the-resume-option"><span class="sec-num">3.4</span>The resume option</a></li><li class="toctree-l3"><a class="reference internal" href="#variable-declaration-in-processes"><span class="sec-num">3.5</span>Variable declaration in processes</a></li></ul></li><li class="toctree-l2"><a class="reference internal" href="#nextflow-usage"><span class="sec-num">4</span>nextflow usage</a><ul><li class="toctree-l3"><a class="reference internal" href="#dsl1-and-dsl2"><span class="sec-num">4.1</span>DSL1 and DSL2</a></li><li class="toctree-l3"><a class="reference internal" href="#commands"><span class="sec-num">4.2</span>Commands</a></li><li class="toctree-l3"><a class="reference internal" href="#main-options"><span class="sec-num">4.3</span>Main options</a></li><li class="toctree-l3"><a class="reference internal" href="#main-run-options"><span class="sec-num">4.4</span>Main run options</a></li></ul></li><li class="toctree-l2"><a class="reference internal" href="#installation"><span class="sec-num">5</span>Installation</a><ul><li class="toctree-l3"><a class="reference internal" href="#local-linux-kernel"><span class="sec-num">5.1</span>Local Linux kernel</a><ul><li class="toctree-l4"><a class="reference internal" href="#linux-and-wsl2"><span class="sec-num">5.1.1</span>Linux and WSL2</a></li><li class="toctree-l4"><a class="reference internal" href="#macos"><span class="sec-num">5.1.2</span>MacOS</a></li></ul></li><li class="toctree-l3"><a class="reference internal" href="#cluster"><span class="sec-num">5.2</span>Cluster</a></li><li class="toctree-l3"><a class="reference internal" href="#old-version-previous-release"><span class="sec-num">5.3</span>Old version / previous release</a><ul><li class="toctree-l4"><a class="reference internal" href="#classic-way"><span class="sec-num">5.3.1</span>classic way</a></li><li class="toctree-l4"><a class="reference internal" href="#sdk-management"><span class="sec-num">5.3.2</span>sdk management</a></li></ul></li></ul></li><li class="toctree-l2"><a class="reference internal" href="#update"><span class="sec-num">6</span>update</a></li><li class="toctree-l2"><a class="reference internal" href="#basic-description"><span class="sec-num">7</span>Basic description</a></li><li class="toctree-l2"><a class="reference internal" href="#console"><span class="sec-num">8</span>Console</a></li><li class="toctree-l2"><a class="reference internal" href="#main-groovy-commands"><span class="sec-num">9</span>Main groovy commands</a></li><li class="toctree-l2"><a class="reference internal" href="#script-start"><span class="sec-num">10</span>Script start</a><ul><li class="toctree-l3"><a class="reference internal" href="#channel"><span class="sec-num">10.1</span>Channel</a><ul><li class="toctree-l4"><a class="reference internal" href="#basic"><span class="sec-num">10.1.1</span>Basic</a></li><li class="toctree-l4"><a class="reference internal" href="#queue-and-value-channels"><span class="sec-num">10.1.2</span>Queue and value channels</a></li></ul></li><li class="toctree-l3"><a class="reference internal" href="#data-objects"><span class="sec-num">10.2</span>Data objects</a><ul><li class="toctree-l4"><a class="reference internal" href="#vectors-variable"><span class="sec-num">10.2.1</span>Vectors (Variable)</a></li><li class="toctree-l4"><a class="reference internal" href="#range"><span class="sec-num">10.2.2</span>Range</a></li><li class="toctree-l4"><a class="reference internal" href="#list"><span class="sec-num">10.2.3</span>List</a></li><li class="toctree-l4"><a class="reference internal" href="#map"><span class="sec-num">10.2.4</span>Map</a></li><li class="toctree-l4"><a class="reference internal" href="#tuple"><span class="sec-num">10.2.5</span>Tuple</a></li><li class="toctree-l4"><a class="reference internal" href="#file-reading"><span class="sec-num">10.2.6</span>File reading</a></li></ul></li><li class="toctree-l3"><a class="reference internal" href="#implicit-reserved-variables"><span class="sec-num">10.3</span>Implicit (reserved) variables</a></li><li class="toctree-l3"><a class="reference internal" href="#options-of-nextflow-run-params"><span class="sec-num">10.4</span>Options of nextflow run (params)</a></li></ul></li><li class="toctree-l2"><a class="reference internal" href="#process"><span class="sec-num">11</span>Process</a><ul><li class="toctree-l3"><a class="reference internal" href="#description"><span class="sec-num">11.1</span>Description</a></li><li class="toctree-l3"><a class="reference internal" href="#variable-scope"><span class="sec-num">11.2</span>Variable scope</a></li><li class="toctree-l3"><a class="reference internal" href="#very-important-to-understand"><span class="sec-num">11.3</span>Very important to understand</a></li><li class="toctree-l3"><a class="reference internal" href="#directives"><span class="sec-num">11.4</span>Directives</a><ul><li class="toctree-l4"><a class="reference internal" href="#publishdir"><span class="sec-num">11.4.1</span>publishDir</a></li></ul></li><li class="toctree-l3"><a class="reference internal" href="#input"><span class="sec-num">11.5</span>Input</a></li><li class="toctree-l3"><a class="reference internal" href="#output"><span class="sec-num">11.6</span>Output</a></li><li class="toctree-l3"><a class="reference internal" href="#when"><span class="sec-num">11.7</span>When</a></li><li class="toctree-l3"><a class="reference internal" href="#execution-block"><span class="sec-num">11.8</span>Execution block</a><ul><li class="toctree-l4"><a class="reference internal" href="#warnings"><span class="sec-num">11.8.1</span>Warnings</a></li><li class="toctree-l4"><a class="reference internal" href="#script"><span class="sec-num">11.8.2</span>Script</a></li><li class="toctree-l4"><a class="reference internal" href="#shell"><span class="sec-num">11.8.3</span>Shell</a></li><li class="toctree-l4"><a class="reference internal" href="#exec"><span class="sec-num">11.8.4</span>Exec</a></li></ul></li></ul></li><li class="toctree-l2"><a class="reference internal" href="#operators"><span class="sec-num">12</span>Operators</a><ul><li class="toctree-l3"><a class="reference internal" href="#nextflow"><span class="sec-num">12.1</span>Nextflow</a></li><li class="toctree-l3"><a class="reference internal" href="#groovy"><span class="sec-num">12.2</span>Groovy</a></li></ul></li><li class="toctree-l2"><a class="reference internal" href="#closure-functions"><span class="sec-num">13</span>Closure functions</a></li><li class="toctree-l2"><a class="reference internal" href="#running"><span class="sec-num">14</span>running</a><ul><li class="toctree-l3"><a class="reference internal" href="#defaults-names"><span class="sec-num">14.1</span>Defaults names</a></li><li class="toctree-l3"><a class="reference internal" href="#basic-instruction-for-execution"><span class="sec-num">14.2</span>Basic instruction for execution</a><ul><li class="toctree-l4"><a class="reference internal" href="#local-running"><span class="sec-num">14.2.1</span>Local running</a></li><li class="toctree-l4"><a class="reference internal" href="#using-a-distant-repository"><span class="sec-num">14.2.2</span>Using a distant repository</a></li><li class="toctree-l4"><a class="reference internal" href="#on-clusters"><span class="sec-num">14.2.3</span>On clusters</a></li><li class="toctree-l4"><a class="reference internal" href="#check-that-a-distant-server-is-mounted"><span class="sec-num">14.2.4</span>Check that a distant server is mounted</a></li><li class="toctree-l4"><a class="reference internal" href="#error-messages-and-solutions"><span class="sec-num">14.2.5</span>Error messages and solutions</a></li></ul></li><li class="toctree-l3"><a class="reference internal" href="#resume-a-run"><span class="sec-num">14.3</span>Resume a run</a></li><li class="toctree-l3"><a class="reference internal" href="#precision-when-running-a-distant-nextflow-file"><span class="sec-num">14.4</span>Precision when running a distant nextflow file</a><ul><li class="toctree-l4"><a class="reference internal" href="#preregistered-repository"><span class="sec-num">14.4.1</span>Preregistered repository</a></li><li class="toctree-l4"><a class="reference internal" href="#private-repository-example-with-pasteur-gitlab"><span class="sec-num">14.4.2</span>Private repository: example with pasteur gitlab</a></li><li class="toctree-l4"><a class="reference internal" href="#the--r-option"><span class="sec-num">14.4.3</span>The -r option</a></li><li class="toctree-l4"><a class="reference internal" href="#the--c-option"><span class="sec-num">14.4.4</span>The -c option</a></li><li class="toctree-l4"><a class="reference internal" href="#several-nextflow-execution"><span class="sec-num">14.4.5</span>Several nextflow execution</a></li></ul></li><li class="toctree-l3"><a class="reference internal" href="#example-of-scripts-and-running-commands"><span class="sec-num">14.5</span>Example of scripts and running commands</a><ul><li class="toctree-l4"><a class="reference internal" href="#example-1"><span class="sec-num">14.5.1</span>Example 1</a></li><li class="toctree-l4"><a class="reference internal" href="#example-2"><span class="sec-num">14.5.2</span>Example 2</a></li><li class="toctree-l4"><a class="reference internal" href="#example-3"><span class="sec-num">14.5.3</span>Example 3</a></li><li class="toctree-l4"><a class="reference internal" href="#example-4"><span class="sec-num">14.5.4</span>Example 4</a></li></ul></li></ul></li><li class="toctree-l2"><a class="reference internal" href="#execution-printing"><span class="sec-num">15</span>Execution printing</a><ul><li class="toctree-l3"><a class="reference internal" href="#display"><span class="sec-num">15.1</span>Display</a></li><li class="toctree-l3"><a class="reference internal" href="#recovering-these-infos"><span class="sec-num">15.2</span>Recovering these infos</a></li></ul></li><li class="toctree-l2"><a class="reference internal" href="#config-file"><span class="sec-num">16</span>Config file</a><ul><li class="toctree-l3"><a class="reference internal" href="#name-and-location-of-the-config-file"><span class="sec-num">16.1</span>Name and location of the config file</a></li><li class="toctree-l3"><a class="reference internal" href="#priorities-of-variables"><span class="sec-num">16.2</span>Priorities of variables</a></li><li class="toctree-l3"><a class="reference internal" href="#variables"><span class="sec-num">16.3</span>Variables</a></li><li class="toctree-l3"><a class="reference internal" href="#scopes"><span class="sec-num">16.4</span>Scopes</a><ul><li class="toctree-l4"><a class="reference internal" href="#env"><span class="sec-num">16.4.1</span>env</a></li><li class="toctree-l4"><a class="reference internal" href="#executor"><span class="sec-num">16.4.2</span>executor</a></li><li class="toctree-l4"><a class="reference internal" href="#singularity"><span class="sec-num">16.4.3</span>singularity</a></li><li class="toctree-l4"><a class="reference internal" href="#docker"><span class="sec-num">16.4.4</span>Docker</a></li><li class="toctree-l4"><a class="reference internal" href="#process-1"><span class="sec-num">16.4.5</span>process</a></li></ul></li></ul></li><li class="toctree-l2"><a class="reference internal" href="#info-about-the-run"><span class="sec-num">17</span>Info about the run</a><ul><li class="toctree-l3"><a class="reference internal" href="#run-metadata"><span class="sec-num">17.1</span>Run metadata</a></li><li class="toctree-l3"><a class="reference internal" href="#parameter-and-execution-report"><span class="sec-num">17.2</span>Parameter and execution report</a></li><li class="toctree-l3"><a class="reference internal" href="#the-work-directory"><span class="sec-num">17.3</span>The work directory</a></li><li class="toctree-l3"><a class="reference internal" href="#manifest"><span class="sec-num">17.4</span>Manifest</a></li></ul></li><li class="toctree-l2"><a class="reference internal" href="#problem-of-path"><span class="sec-num">18</span>Problem of path</a></li><li class="toctree-l2"><a class="reference internal" href="#example-of-variable-assessment"><span class="sec-num">19</span>Example of variable assessment</a><ul><li class="toctree-l3"><a class="reference internal" href="#warning-with"><span class="sec-num">19.1</span>Warning with "!"</a></li><li class="toctree-l3"><a class="reference internal" href="#warning-with-1"><span class="sec-num">19.2</span>Warning with "|"</a></li><li class="toctree-l3"><a class="reference internal" href="#string-made-of-integer-over-2"><span class="sec-num">19.3</span>String made of integer over 2</a></li></ul></li><li class="toctree-l2"><a class="reference internal" href="#example-of-processes"><span class="sec-num">20</span>Example of processes</a><ul><li class="toctree-l3"><a class="reference internal" href="#versions-used-variables"><span class="sec-num">20.1</span>Versions &amp; used variables</a></li><li class="toctree-l3"><a class="reference internal" href="#backup-the-nextflow.config-file-into-the-result-folder"><span class="sec-num">20.2</span>Backup the nextflow.config file into the result folder</a></li><li class="toctree-l3"><a class="reference internal" href="#library-of-processes"><span class="sec-num">20.3</span>Library of processes</a></li></ul></li><li class="toctree-l2"><a class="reference internal" href="#nextflow-nf-core"><span class="sec-num">21</span>Nextflow nf-core</a></li><li class="toctree-l2"><a class="reference internal" href="#errors-handling"><span class="sec-num">22</span>Errors handling</a></li><li class="toctree-l2"><a class="reference internal" href="#troubleshootings"><span class="sec-num">23</span>Troubleshootings</a><ul><li class="toctree-l3"><a class="reference internal" href="#slow-parallelization-in-wsl2"><span class="sec-num">23.1</span>Slow parallelization in WSL2</a></li><li class="toctree-l3"><a class="reference internal" href="#how-to-deal-with-replacement-in-awk"><span class="sec-num">23.2</span>How to deal with replacement in awk</a></li><li class="toctree-l3"><a class="reference internal" href="#weird-message-with-process-run-but-no-output"><span class="sec-num">23.3</span>Weird message (with process run but no output)</a></li><li class="toctree-l3"><a class="reference internal" href="#r-command-not-found"><span class="sec-num">23.4</span>'\r': command not found</a></li><li class="toctree-l3"><a class="reference internal" href="#weird-behavior-of-collectfile"><span class="sec-num">23.5</span>weird behavior of collectFile()</a></li></ul></li></ul></li>
           <li class="toctree-l1"><a class="reference internal" href="152-dsl2.html"><span class="nav-num">152</span>Nextflow
 DSL2</a></li>
         </ul>
@@ -76,11 +76,28 @@ workflows</li>
           <div itemprop="articleBody">
 <!--content-start-->
 <h1 class="page-title">Nextflow DSL1</h1>
-<p class="protocol-meta"><span>Protocol 136</span><span>revision 0</span><span>last update 2026-11-23</span></p>
+<p class="protocol-meta"><span>Protocol 136</span><span>revision 0</span><span>last update 2026-11-25</span></p>
+<p>Nextflow DSL1 (first syntax of nextflow, with processes connected by
+<code>from</code> and <code>into</code> channels) is not supported by
+recent nextflow versions: DSL2 is the default syntax from nextflow
+22.03.0-edge (stable release 22.04.0) and DSL1 support was removed in
+22.12.0-edge (stable release 23.04.0). Thus, DSL1 pipelines only run
+with nextflow 22.10.8 or older (22.10.8 is the last version running
+DSL1), with Java 8 to 18 depending on the nextflow version (Java 17 for
+nextflow 21.10.x to 22.10.8, Java 11 for older versions): see section <a
+href="#installation">Installation</a>.</p>
+<p>This protocol is kept as the reference for running and maintaining
+DSL1 pipelines. For DSL2 and recent nextflow versions, see <a
+href="152-dsl2.html">protocol 152</a>.</p>
 <h2 id="documentations"><span class="header-section-number">1</span>
 Documentations<a class="headerlink" href="#documentations" title="Link to this heading"></a></h2>
-<p><a href="https://www.nextflow.io/docs/latest/index.html"
-class="uri">https://www.nextflow.io/docs/latest/index.html</a></p>
+<p>Current documentation (DSL2 only): <a
+href="https://docs.seqera.io/nextflow"
+class="uri">https://docs.seqera.io/nextflow</a></p>
+<p>Documentation of nextflow 22.04.5, last stable version documented
+with the DSL1 syntax (.rst files): <a
+href="https://github.com/nextflow-io/nextflow/tree/v22.04.5/docs"
+class="uri">https://github.com/nextflow-io/nextflow/tree/v22.04.5/docs</a></p>
 <p><a href="https://nextflow-io.github.io/nf-hack18/training.html"
 class="uri">https://nextflow-io.github.io/nf-hack18/training.html</a></p>
 <p><a
@@ -104,8 +121,8 @@ class="uri">https://en.wikipedia.org/wiki/Domain-specific_language</a></td>
 <tr>
 <td>DSL2</td>
 <td>Version 2 of Nextflow. See <a
-href="https://www.nextflow.io/blog/2020/dsl2-is-here.html"
-class="uri">https://www.nextflow.io/blog/2020/dsl2-is-here.html</a></td>
+href="https://seqera.io/blog/dsl2-is-here/"
+class="uri">https://seqera.io/blog/dsl2-is-here/</a></td>
 </tr>
 <tr>
 <td>nf</td>
@@ -121,9 +138,8 @@ works<a class="headerlink" href="#very-important-to-understand-how-nextflow-work
 <h3 id="names-of-the-files"><span
 class="header-section-number">3.1</span> Names of the
 files<a class="headerlink" href="#names-of-the-files" title="Link to this heading"></a></h3>
-<p>The nextflow pipeline file are named by default main.nf.</p>
-<p>The nextflow config file must are named by default
-nextflow.config.</p>
+<p>The nextflow pipeline file is named by default main.nf.</p>
+<p>The nextflow config file is named by default nextflow.config.</p>
 <p>It is possible to modify these two names. But it will not work if the
 idea is to work from a distant repository (see section <a
 href="#precision-when-running-a-distant-nextflow-file">Precision when
@@ -131,18 +147,22 @@ running a distant nextflow file</a>).</p>
 <h3 id="work-folders"><span class="header-section-number">3.2</span>
 work
 folders<a class="headerlink" href="#work-folders" title="Link to this heading"></a></h3>
-<p>Nextflow create a folder for each process of the .nf file (or each
+<p>Nextflow creates a folder for each process of the .nf file (or each
 parallelization of each process) in the work directory. For instance
 <em>00/5bf63033e13094f180fe69c583ce3c</em>. Then, everything of the
-process is perform in this folder, which becomes the working environment
-(a kind of home). If INPUT is present, then files or values are
-imported. For the files, a <u>symbolic link</u> is created pointing to
-the initial file (in another folder of the work directory, or in a
+process is performed in this folder, which becomes the working
+environment (a kind of home). If INPUT is present, then files or values
+are imported. For the files, a <u>symbolic link</u> is created pointing
+to the initial file (in another folder of the work directory, or in a
 dataset folder). All the new files are created here. If publishDir is
-used, then the files referenced in OUTPUT are <u>copy/paste</u> into the
-designed publishDir folder.</p>
+used, then the files referenced in OUTPUT are <u>copied</u> (with
+<code>mode: 'copy'</code>, otherwise symbolic links, see section <a
+href="#publishdir">publishDir</a>) into the designated publishDir
+folder.</p>
 <p>Execution files are also hosted here. Example in the work folder
 work/1c/8b95199cc174e6590288faf07f3658:</p>
+<p>.command.begin : Created (empty file) when the task starts
+running</p>
 <p>.command.err : Content of STDERR</p>
 <p>.command.log : Log File (STDOUT+STDERR)</p>
 <p>.command.out : Content of STDOUT</p>
@@ -157,8 +177,8 @@ symbolic
 links<a class="headerlink" href="#symbolic-links" title="Link to this heading"></a></h3>
 <p>Warning, because of the symbolic links, every imported file that is
 modified by the process is not only modified in the work folder but also
-were the link point, meaning that initial input data can be modifed
-!</p>
+where the link points, meaning that initial input data can be
+modified!</p>
 <p>To prevent that :</p>
 <p>1) always use input files that are "write" protected (read and
 execute only).</p>
@@ -179,12 +199,17 @@ option<a class="headerlink" href="#the-resume-option" title="Link to this headin
 <p>A strong advantage of nextflow is to rerun the pipeline using the
 <code>-resume</code> option of the <code>run</code> command. In such
 case, all the processes that are <code>cache 'true'</code> are not run
-but linked to the previous same process execution, which save lots of
-time !</p>
-<p>However, all the variables of the .config used in the process must be
-declared in the input section of the process. Otherwise, nextflow will
-not rerun a <code>cache 'true'</code> process using a variable modified
-in the .config file.</p>
+but linked to the previous same process execution, which saves lots of
+time!</p>
+<p>However, a variable of the .config file used in a process must be
+declared in the input section of the process, or written as a nextflow
+variable in its script block (<code>${x}</code>,
+<code>${params.x}</code>), to be checked by <code>-resume</code>.
+Otherwise (bash variable <code>\$x</code>, for instance a variable of
+the <code>env{}</code> scope of the .config file), nextflow will not
+rerun a <code>cache 'true'</code> process using a variable modified in
+the .config file (see point 5 of section <a
+href="#warnings">Warnings</a>).</p>
 <h3 id="variable-declaration-in-processes"><span
 class="header-section-number">3.5</span> Variable declaration in
 processes<a class="headerlink" href="#variable-declaration-in-processes" title="Link to this heading"></a></h3>
@@ -192,18 +217,28 @@ processes<a class="headerlink" href="#variable-declaration-in-processes" title="
 section, it looks for variables in the working environment of nextflow,
 which has notably sourced the <code>env{}</code> environment of the
 config file. Thus, it is not mandatory to use the input section to
-declare variables. <u>However</u>, in that case, nextflow will not rerun
-a <code>cache 'true'</code> process using a variable modified in the
-.config file.</p>
-<h2 id="nexflow-usage"><span class="header-section-number">4</span>
-nexflow
-usage<a class="headerlink" href="#nexflow-usage" title="Link to this heading"></a></h2>
+declare variables. <u>However</u>, in that case, nextflow reruns a
+<code>cache 'true'</code> process using a variable modified in the
+.config file only if this variable is written as a nextflow variable in
+the script block (<code>${x}</code>), not as a bash variable
+(<code>\$x</code>) (see point 5 of section <a
+href="#warnings">Warnings</a>).</p>
+<h2 id="nextflow-usage"><span class="header-section-number">4</span>
+nextflow
+usage<a class="headerlink" href="#nextflow-usage" title="Link to this heading"></a></h2>
 <h3 id="dsl1-and-dsl2"><span class="header-section-number">4.1</span>
 DSL1 and
 DSL2<a class="headerlink" href="#dsl1-and-dsl2" title="Link to this heading"></a></h3>
-<p>Always start a .nf script by:</p>
-<pre><code>nextflow.enable.dsl=2</code></pre>
-<p>With value 1 or 2 depending on the desired DSL.</p>
+<p>Always start a DSL1 .nf script by:</p>
+<pre><code>nextflow.enable.dsl=1</code></pre>
+<p>With value 1 or 2 depending on the desired DSL
+(<code>nextflow.enable.dsl</code> exists from nextflow 20.07.1; before,
+DSL1 is the default syntax). Recommended with nextflow 22.03.0-edge to
+22.10.8, where DSL2 is the default (alternatives with nextflow 22.04.0
+to 22.10.8: <code>nextflow run main.nf -dsl1</code>, or
+<code>export NXF_DEFAULT_DSL=1</code> before <code>nextflow run</code>).
+Nextflow 22.12.0-edge and later cannot run DSL1 (see <a
+href="152-dsl2.html">protocol 152</a> for DSL2).</p>
 <h3 id="commands"><span class="header-section-number">4.2</span>
 Commands<a class="headerlink" href="#commands" title="Link to this heading"></a></h3>
 <div class="wy-table-responsive">
@@ -345,13 +380,13 @@ repository</td>
 </tr>
 <tr>
 <td>-name</td>
-<td>Assign a mnemonic name to the a pipeline run</td>
+<td>Assign a mnemonic name to the pipeline run</td>
 <td></td>
 </tr>
 <tr>
 <td>-resume</td>
 <td>Execute the script using the cached results, useful to continue
-executions that was stopped by an error. Warning: s soon as a cache =
+executions that were stopped by an error. Warning: as soon as a cache =
 false in a process, all the process that uses a channel from this
 process will be re-executed. Thus, if the first process is cache = false
 and that it channels toward the second process, then every process would
@@ -361,8 +396,8 @@ be re-executed</td>
 <tr>
 <td>-r, -revision</td>
 <td>Revision of the project to run (either a git branch, tag or commit
-SHA</td>
-<td>number)</td>
+SHA number)</td>
+<td></td>
 </tr>
 <tr>
 <td>-test</td>
@@ -371,9 +406,9 @@ SHA</td>
 </tr>
 <tr>
 <td>-N, -with-notification</td>
-<td>Send a notification email on workflow completion to the
-specified</td>
-<td>recipients</td>
+<td>Send a notification email on workflow completion to the specified
+recipients</td>
+<td></td>
 </tr>
 <tr>
 <td>-with-weblog</td>
@@ -392,9 +427,42 @@ specified</td>
 <pre><code>nextflow run main.nf -resume</code></pre>
 <h2 id="installation"><span class="header-section-number">5</span>
 Installation<a class="headerlink" href="#installation" title="Link to this heading"></a></h2>
-<p><a
-href="https://www.nextflow.io/docs/latest/getstarted.html#requirements"
-class="uri">https://www.nextflow.io/docs/latest/getstarted.html#requirements</a></p>
+<p>Requirements of nextflow 22.10 (last version running DSL1): Bash 3.2
+or later and Java 11 to 18 (<a
+href="https://github.com/nextflow-io/nextflow/blob/v22.10.8/docs/getstarted.rst"
+class="uri">https://github.com/nextflow-io/nextflow/blob/v22.10.8/docs/getstarted.rst</a>).
+Current requirements: <a
+href="https://docs.seqera.io/nextflow/install#requirements"
+class="uri">https://docs.seqera.io/nextflow/install#requirements</a>.</p>
+<p>Java versions accepted by the nextflow versions that run DSL1 (check
+made by the nextflow launcher):</p>
+<div class="wy-table-responsive">
+<table>
+<thead>
+<tr>
+<th>Nextflow</th>
+<th>Java</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20.10.0 to 21.04.x</td>
+<td>8 to 15</td>
+</tr>
+<tr>
+<td>21.10.x</td>
+<td>8 to 17</td>
+</tr>
+<tr>
+<td>22.04.x to 22.10.8</td>
+<td>8 to 18 (11 to 18 recommended)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Java 17 runs nextflow 21.10.x to 22.10.8 and also the recent nextflow
+versions (DSL2, see <a href="152-dsl2.html">protocol 152</a>). Java 11
+runs all the versions of the table.</p>
 <p>The best is to install in our home/bin/ the nextflow software and
 dependencies (java and singularity).</p>
 <h3 id="local-linux-kernel"><span
@@ -403,18 +471,30 @@ kernel<a class="headerlink" href="#local-linux-kernel" title="Link to this headi
 <h4 id="linux-and-wsl2"><span class="header-section-number">5.1.1</span>
 Linux and
 WSL2<a class="headerlink" href="#linux-and-wsl2" title="Link to this heading"></a></h4>
-<p>Java install: see <a href="165-java.html">protocol 165</a>.</p>
+<p>Java install: see <a href="165-java.html">protocol 165</a>. If the
+default java is not in the range of the table above (for instance Java
+25), install a compatible java next to it, for instance Java 17
+(<code>sdk install java 17.0.21.1+2-tem</code>, identifier given by
+<code>sdk list java</code>, see <a href="165-java.html">protocol
+165</a>), and give it to nextflow only, with the NXF_JAVA_HOME
+variable:</p>
+<pre><code>export NXF_JAVA_HOME=&quot;$HOME/.sdkman/candidates/java/17.0.21.1+2-tem&quot; # java used by nextflow only, the default java is unchanged</code></pre>
 <p>Nextflow install:</p>
 <pre><code>sudo chmod 777 /usr/local/bin
 cd /usr/local/bin
 sudo curl -s https://get.nextflow.io | bash</code></pre>
+<p>Warning: this installs the last version of nextflow, which cannot run
+DSL1 pipelines. For DSL1, install a version up to 22.10.8, as below or
+as explained in section <a href="#old-version-previous-release">Old
+version / previous release</a>.</p>
 <p>Of note, this is specified but Fred Lemoine confirmed that does not
 work:</p>
-<pre><code>wget -qO- https://github.com/nextflow-io/nextflow/releases/download/v21.04.1/nextflow-21.04.1-all</code></pre>
+<pre><code>wget -qO- https://github.com/nextflow-io/nextflow/releases/download/v21.04.1/nextflow-21.04.1-all # -qO- writes the downloaded file to the terminal (standard output) instead of saving it</code></pre>
 <p>However, this works:</p>
-<pre><code>wget -qO nextflow https://github.com/nextflow-io/nextflow/releases/download/v21.04.1/nextflow</code></pre>
+<pre><code>wget -qO nextflow https://github.com/nextflow-io/nextflow/releases/download/v21.04.1/nextflow # launcher of nextflow 21.04.1: replace 21.04.1 by the desired version (22.10.8 at most for DSL1)
+chmod +x nextflow # then move it into a folder of the PATH, for instance /usr/local/bin</code></pre>
 <p>Or:</p>
-<pre><code>curl -s https://get.nextflow.io | bash -s -- -v 20.10.0 # replace 20.10.0 by the desired version</code></pre>
+<pre><code>curl -s https://get.nextflow.io | NXF_VER=20.10.0 bash # replace 20.10.0 by the desired version (22.10.8 at most for DSL1). Of note, bash -s -- -v 20.10.0 installs the last version</code></pre>
 <p>Then, update the .bashrc if this path is not already present</p>
 <pre><code>export PATH=&quot;/usr/local/bin:$PATH&quot; # for nextflow</code></pre>
 <h4 id="macos"><span class="header-section-number">5.1.2</span>
@@ -445,7 +525,7 @@ module load java
 curl -s https://get.nextflow.io | bash</code></pre>
 <p>Of note, this is specified but Fred Lemoine confirmed that does not
 work:</p>
-<pre><code>wget -qO- https://github.com/nextflow-io/nextflow/releases/download/v21.04.1/nextflow-21.04.1-all</code></pre>
+<pre><code>wget -qO- https://github.com/nextflow-io/nextflow/releases/download/v21.04.1/nextflow-21.04.1-all # -qO- writes the downloaded file to the terminal (standard output) instead of saving it</code></pre>
 <p>Then, update the for_sonic.profile and for_sonic.bashrc</p>
 <pre><code>export PATH=&quot;/pasteur/zeus/projets/p01/BioIT/gmillot/bin:$PATH&quot; # for nextflow
 
@@ -458,11 +538,20 @@ classic
 way<a class="headerlink" href="#classic-way" title="Link to this heading"></a></h4>
 <p>Java install: see <a href="165-java.html">protocol 165</a>.</p>
 <p>Then:</p>
-<pre><code>wget -qO nextflow https://github.com/nextflow-io/nextflow/releases/download/v20.10.0/nextflow
-sudo mv nextflow /usr/local/bin/nextflow</code></pre>
+<pre><code>wget -qO nextflow https://github.com/nextflow-io/nextflow/releases/download/v20.10.0/nextflow # replace 20.10.0 by the desired version (22.10.8 at most for DSL1)
+chmod +x nextflow
+sudo mv nextflow /usr/local/bin/nextflow # or /usr/local/bin/nextflow-dsl1, to keep the nextflow command of a recent version (DSL2)
+nextflow -version # first run: downloads the jar file of this version (needs a compatible java, see section Installation)</code></pre>
+<p>Alternatively, without installing it, use any installed nextflow with
+the NXF_VER variable (see also <a href="152-dsl2.html">protocol
+152</a>):</p>
+<pre><code>NXF_VER=22.10.8 nextflow run main.nf # downloads and runs nextflow 22.10.8 (Java 17 is accepted by both 22.10.8 and the recent nextflow launchers)</code></pre>
 <h4 id="sdk-management"><span class="header-section-number">5.3.2</span>
 sdk
 management<a class="headerlink" href="#sdk-management" title="Link to this heading"></a></h4>
+<p>Warning: in November 2026, nextflow is not available in SDKMAN
+(absent from the list of SDKMAN candidates): use the classic way above,
+or the NXF_VER variable.</p>
 <p>Java install: see <a href="165-java.html">protocol 165</a>.</p>
 <p>Install SDKMAN if you haven't installed it yet.</p>
 <pre><code>curl -s &quot;https://get.sdkman.io&quot; | bash
@@ -474,25 +563,29 @@ commands:</p>
 <h2 id="update"><span class="header-section-number">6</span>
 update<a class="headerlink" href="#update" title="Link to this heading"></a></h2>
 <pre><code>nextflow -self-update</code></pre>
-<p>Update the version where it is already installed</p>
+<p>Update the version where it is already installed.</p>
+<p>Warning: <code>-self-update</code> installs the last version of
+nextflow, which cannot run DSL1 pipelines (DSL1 support removed in
+22.12.0-edge). To change the version of a DSL1 nextflow, install the
+desired version as explained in section <a
+href="#old-version-previous-release">Old version / previous
+release</a>.</p>
 <h2 id="basic-description"><span class="header-section-number">7</span>
 Basic
 description<a class="headerlink" href="#basic-description" title="Link to this heading"></a></h2>
-<p>See <a
-href="https://www.nextflow.io/docs/latest/process.html?highlight=tuple"
-class="uri">https://www.nextflow.io/docs/latest/process.html?highlight=tuple</a></p>
+<p>See <a href="https://docs.seqera.io/nextflow/process"
+class="uri">https://docs.seqera.io/nextflow/process</a></p>
 <p><img src="../md/img/136-nextflow-dsl1/image1.png" style="width:61.0%"
 loading="lazy" /></p>
 <p>Nextflow is a DSL (see section <a href="#acronyms">Acronyms</a>).</p>
-<p>Comarison with other workflow managers:</p>
+<p>Comparison with other workflow managers:</p>
 <p><img src="../md/img/136-nextflow-dsl1/image2.png"
 loading="lazy" /></p>
 <p><a href="https://www.nature.com/articles/s41592-021-01254-9"
 class="uri">https://www.nature.com/articles/s41592-021-01254-9</a></p>
 <p>Nextflow uses the Groovy language</p>
-<p><a
-href="https://www.nextflow.io/docs/latest/script.html#language-basics"
-class="uri">https://www.nextflow.io/docs/latest/script.html#language-basics</a></p>
+<p><a href="https://docs.seqera.io/nextflow/script"
+class="uri">https://docs.seqera.io/nextflow/script</a></p>
 <p><a href="https://groovy-lang.org/"
 class="uri">https://groovy-lang.org/</a></p>
 <p><a href="https://groovy-lang.org/syntax.html"
@@ -500,9 +593,8 @@ class="uri">https://groovy-lang.org/syntax.html</a></p>
 <p><a href="https://www.tutorialspoint.com/groovy/index.htm"
 class="uri">https://www.tutorialspoint.com/groovy/index.htm</a></p>
 <p>Regex:</p>
-<p><a
-href="https://www.nextflow.io/docs/latest/script.html#regular-expressions"
-class="uri">https://www.nextflow.io/docs/latest/script.html#regular-expressions</a></p>
+<p><a href="https://docs.seqera.io/nextflow/script#regular-expressions"
+class="uri">https://docs.seqera.io/nextflow/script#regular-expressions</a></p>
 <p><a
 href="https://web.archive.org/web/20170621185113/http://naleid.com/blog/2008/05/19/dont-fear-the-regexp/"
 class="uri">https://web.archive.org/web/20170621185113/http://naleid.com/blog/2008/05/19/dont-fear-the-regexp/</a></p>
@@ -519,8 +611,8 @@ Console<a class="headerlink" href="#console" title="Link to this heading"></a></
 <pre><code>module load java
 nextflow console</code></pre>
 <p>Web console:</p>
-<p><a href="http://groovyconsole.appspot.com/edit/34004"
-class="uri">http://groovyconsole.appspot.com/edit/34004</a></p>
+<p><a href="https://groovyconsole.dev/"
+class="uri">https://groovyconsole.dev/</a></p>
 <h2 id="main-groovy-commands"><span
 class="header-section-number">9</span> Main groovy
 commands<a class="headerlink" href="#main-groovy-commands" title="Link to this heading"></a></h2>
@@ -598,10 +690,10 @@ with one file per channel</td>
 <tr>
 <td><code>publishDir "x/", mode: 'copy'</code></td>
 <td>copy the output files defined in the output section into the x
-folder. The <code>, mode: 'copy'</code> precises that we do not want a
+folder. The <code>, mode: 'copy'</code> specifies that we do not want a
 symbolic file into the x folder pointing to the work folder (default)
-but that we want a real copy. This avoid to break symbolic links if the
-wok folder is removed for instance</td>
+but that we want a real copy. This avoids breaking symbolic links if the
+work folder is removed for instance</td>
 </tr>
 <tr>
 <td><code>tuple</code></td>
@@ -624,7 +716,7 @@ section</td>
 <h2 id="script-start"><span class="header-section-number">10</span>
 Script
 start<a class="headerlink" href="#script-start" title="Link to this heading"></a></h2>
-<p>Every nexflow script start by at least one channel or one variable
+<p>Every nextflow script starts by at least one channel or one variable
 that must be defined.</p>
 <h3 id="channel"><span class="header-section-number">10.1</span>
 Channel<a class="headerlink" href="#channel" title="Link to this heading"></a></h3>
@@ -657,13 +749,12 @@ tuple val(x), file(x1), file(x2) from data</code></pre>
 or more target channels and checkIfExists is to check if the file exists
 (option not valid for value for instance).</p>
 <p>To print the content of a channel:</p>
-<pre><code>tempo_ch.view { &quot;tempo_ch: $it&quot; } // tempo_ch is the name of the channel. The implicit variable &quot;it&quot; means iteration as it takes all the values from 1 to ... it will successively take the values 1, 2, and 3 as iterations go. To complete the answer a bit: any closure {} has the the implicit variable &quot;it&quot;. {x-&gt;} has no implicit &quot;it&quot; variable, but an explicit &quot;x&quot;. {-&gt;} has not implicit &quot;it&quot; variable and no explicit variable</code></pre>
+<pre><code>tempo_ch.view { &quot;tempo_ch: $it&quot; } // tempo_ch is the name of the channel. The implicit variable &quot;it&quot; means iteration as it takes all the values from 1 to ... it will successively take the values 1, 2, and 3 as iterations go. To complete the answer a bit: any closure {} has the implicit variable &quot;it&quot;. {x-&gt;} has no implicit &quot;it&quot; variable, but an explicit &quot;x&quot;. {-&gt;} has not implicit &quot;it&quot; variable and no explicit variable</code></pre>
 <h4 id="queue-and-value-channels"><span
 class="header-section-number">10.1.2</span> Queue and value
 channels<a class="headerlink" href="#queue-and-value-channels" title="Link to this heading"></a></h4>
-<p>See <a
-href="https://www.nextflow.io/docs/latest/channel.html#channel-types"
-class="uri">https://www.nextflow.io/docs/latest/channel.html#channel-types</a></p>
+<p>See <a href="https://docs.seqera.io/nextflow/workflow"
+class="uri">https://docs.seqera.io/nextflow/workflow</a></p>
 <p><u>Queue channel : single use</u></p>
 <p>A queue channel is a non-blocking unidirectional FIFO queue which
 connects two processes or operators.</p>
@@ -738,9 +829,10 @@ Range<a class="headerlink" href="#range" title="Link to this heading"></a></h4>
 <p>See <a
 href="http://groovy-lang.org/groovy-dev-kit.html#Collections-Ranges"
 class="uri">http://groovy-lang.org/groovy-dev-kit.html#Collections-Ranges</a></p>
-<p>A range is like a Python xrange type, i.e., a range of integers. See
-<a href="https://fr.wikiversity.org/wiki/Python/Les_types_de_base"
-class="uri">https://fr.wikiversity.org/wiki/Python/Les_types_de_base</a></p>
+<p>A range is like a Python range type (xrange in Python 2), i.e., a
+range of integers. See <a
+href="https://docs.python.org/3/builtins/stdtypes.html#range"
+class="uri">https://docs.python.org/3/builtins/stdtypes.html#range</a></p>
 <p>Example:</p>
 <pre><code>def range = 5..8 // range is a name not a function. Def is not mandatory
 assert range.size() == 4
@@ -752,9 +844,10 @@ List<a class="headerlink" href="#list" title="Link to this heading"></a></h4>
 href="http://groovy-lang.org/groovy-dev-kit.html#Collections-Lists"
 class="uri">http://groovy-lang.org/groovy-dev-kit.html#Collections-Lists</a></p>
 <p>A list is like a Python list type, i.e., an ordered collection of
-elements, but it seems that in groovy, they are of same mode. See <a
-href="https://fr.wikiversity.org/wiki/Python/Les_types_de_base"
-class="uri">https://fr.wikiversity.org/wiki/Python/Les_types_de_base</a></p>
+elements, that can be of different types (e.g.
+<code>[1, 'a', true]</code>). See <a
+href="https://docs.python.org/3/builtins/stdtypes.html#list"
+class="uri">https://docs.python.org/3/builtins/stdtypes.html#list</a></p>
 <p>Example:</p>
 <pre><code>def list = [5, 6, 7, 8] // list is a name not a function. Def is not mandatory
 assert list.get(2) == 7
@@ -770,10 +863,11 @@ Map<a class="headerlink" href="#map" title="Link to this heading"></a></h4>
 <p>See <a
 href="http://groovy-lang.org/groovy-dev-kit.html#Collections-Maps"
 class="uri">http://groovy-lang.org/groovy-dev-kit.html#Collections-Maps</a></p>
-<p>A map is like Python dictionnary type, i.e., an unordered collection
-of objects. See <a
-href="https://fr.wikiversity.org/wiki/Python/Les_types_de_base"
-class="uri">https://fr.wikiversity.org/wiki/Python/Les_types_de_base</a></p>
+<p>A map is like a Python dictionary type, i.e., a collection of
+key-value pairs (a java.util.LinkedHashMap by default, which keeps the
+insertion order). See <a
+href="https://docs.python.org/3/builtins/stdtypes.html#dict"
+class="uri">https://docs.python.org/3/builtins/stdtypes.html#dict</a></p>
 <p>Example:</p>
 <pre><code>def map = [name: &#39;Gromit&#39;, likes: &#39;cheese&#39;, id: 1234]
 assert map.get(&#39;name&#39;) == &#39;Gromit&#39;
@@ -790,12 +884,12 @@ assert emptyMap.get(&quot;foo&quot;) == 5</code></pre>
 <h4 id="tuple"><span class="header-section-number">10.2.5</span>
 Tuple<a class="headerlink" href="#tuple" title="Link to this heading"></a></h4>
 <p>See <a
-href="https://www.nextflow.io/docs/latest/process.html#output-tuple-of-values"
-class="uri">https://www.nextflow.io/docs/latest/process.html#output-tuple-of-values</a></p>
-<p>A tuple is like Python tuple type, i.e., an unordered collection of
+href="https://docs.seqera.io/nextflow/process#output-tuples-tuple"
+class="uri">https://docs.seqera.io/nextflow/process#output-tuples-tuple</a></p>
+<p>A tuple is like a Python tuple type, i.e., an ordered collection of
 objects. See <a
-href="https://fr.wikiversity.org/wiki/Python/Les_types_de_base"
-class="uri">https://fr.wikiversity.org/wiki/Python/Les_types_de_base</a></p>
+href="https://docs.python.org/3/builtins/stdtypes.html#tuple"
+class="uri">https://docs.python.org/3/builtins/stdtypes.html#tuple</a></p>
 <p>The tuple qualifier allows you to send multiple values into a single
 channel. This feature is useful when you need to group together the
 results of multiple executions of the same process, as shown in the
@@ -806,8 +900,8 @@ species_ch = Channel.from &#39;human&#39;, &#39;cow&#39;, &#39;horse&#39;
 process blast {
 
 input:
-  val query from query_ch
-  file species  from species_ch
+  file query from query_ch
+  val species from species_ch
 
 output:
   tuple val(species), file(&#39;result&#39;) into blastOuts
@@ -828,22 +922,20 @@ reading<a class="headerlink" href="#file-reading" title="Link to this heading"><
 href="http://groovy-lang.org/groovy-dev-kit.html#_reading_files"
 class="uri">http://groovy-lang.org/groovy-dev-kit.html#_reading_files</a></p>
 <p><a
-href="https://www.nextflow.io/docs/latest/script.html#basic-read-write"
-class="uri">https://www.nextflow.io/docs/latest/script.html#basic-read-write</a></p>
-<p><a
-href="https://www.nextflow.io/docs/latest/script.html#read-a-file-line-by-line"
-class="uri">https://www.nextflow.io/docs/latest/script.html#read-a-file-line-by-line</a></p>
+href="https://docs.seqera.io/nextflow/working-with-files#reading-and-writing"
+class="uri">https://docs.seqera.io/nextflow/working-with-files#reading-and-writing</a></p>
+<p><a href="https://docs.seqera.io/nextflow/working-with-files"
+class="uri">https://docs.seqera.io/nextflow/working-with-files</a></p>
 <p>Warning:</p>
 <pre><code>file1 = file(&quot;fasta/nCov_ampliseq_up.fasta&quot;)</code></pre>
-<p><span id="_Ref88241790"></span>Does not create a file if does not
-exists, nor read a file, file() create a path object than can then be
+<p><span id="_Ref88241790"></span>Does not create the file if it does
+not exist, nor read it: file() creates a path object that can then be
 used to manipulate the path.</p>
 <h3 id="implicit-reserved-variables"><span
 class="header-section-number">10.3</span> Implicit (reserved)
 variables<a class="headerlink" href="#implicit-reserved-variables" title="Link to this heading"></a></h3>
-<p><a
-href="https://www.nextflow.io/docs/latest/script.html#implicit-variables"
-class="uri">https://www.nextflow.io/docs/latest/script.html#implicit-variables</a></p>
+<p><a href="https://docs.seqera.io/nextflow/script"
+class="uri">https://docs.seqera.io/nextflow/script</a></p>
 <p>Very important variables:</p>
 <div class="wy-table-responsive">
 <table>
@@ -860,7 +952,8 @@ later).</td>
 </tr>
 <tr>
 <td><code>workDir</code></td>
-<td>The directory where tasks temporary files are created. See</td>
+<td>The directory where tasks temporary files are created. See section
+<a href="#the-work-directory">The work directory</a>.</td>
 </tr>
 </tbody>
 </table>
@@ -876,10 +969,9 @@ config file or as command line options.</td>
 </tr>
 <tr>
 <td><code>workflow</code></td>
-<td>Dictionary like object representing workflow information (see See
-also <a
-href="https://www.nextflow.io/docs/latest/metadata.html#workflow-introspection"
-class="uri">https://www.nextflow.io/docs/latest/metadata.html#workflow-introspection</a>).</td>
+<td>Dictionary like object representing workflow information (see <a
+href="https://docs.seqera.io/nextflow/reference/stdlib-namespaces/workflow"
+class="uri">https://docs.seqera.io/nextflow/reference/stdlib-namespaces/workflow</a>).</td>
 </tr>
 <tr>
 <td><code>nextflow</code></td>
@@ -896,7 +988,7 @@ for DSL2 modules or the same as projectDir for a non-module script
 <p>To use one of this variable:</p>
 <pre><code>config_file = workflow.configFiles[0] // to get the config file (as a file, not a path string)
 
-out_path_ini = &quot;$baseDir/results&quot;</code></pre>
+out_path_ini = &quot;$projectDir/results&quot; // rather than the deprecated $baseDir</code></pre>
 <p>To print one of this variable:</p>
 <pre><code>print(&quot;\n\nINITIATION TIME: ${workflow.start}&quot;)</code></pre>
 <p>See also section <a href="#run-metadata">Run metadata</a>.</p>
@@ -914,7 +1006,7 @@ should be written in the main.nf file:</p>
 <p>The string specified on the command line will override the default
 value of the parameter.</p>
 <p>As of version 20.11.0-edge any . (dot) character in a parameter name
-is interpreted as the delimiter or nested scope e.g. --foo.bar Hello
+is interpreted as the delimiter of a nested scope e.g. --foo.bar Hello
 will be accessible from the script as params.foo.bar. If you want to
 have a parameter name including a . (dot) character escape it using the
 back-slash character e.g. --foo\.bar Hello</p>
@@ -941,7 +1033,7 @@ variables. The definition is:</p>
 [script | shell | exec]:
     &lt;user script of the required task&gt;
 }</code></pre>
-<p>Can start with directives as <code>publishDir.</code></p>
+<p>Can start with directives as <code>publishDir</code>.</p>
 <p>And then is made of blocks, like:</p>
 <div class="wy-table-responsive">
 <table>
@@ -966,37 +1058,42 @@ variables. The definition is:</p>
 </table>
 </div>
 <p>If the channel has several values, the process is parallelized.</p>
-<p>Full structure :</p>
-<p>process &lt; name &gt; { [ directives ]</p>
-<p>input:</p>
-<p>&lt; process inputs &gt;</p>
-<p>output:</p>
-<p>&lt; process outputs &gt;</p>
-<p>when :</p>
-<p>&lt; condition &gt;</p>
-<p>[ script| shell| exec ]:</p>
-<p>&lt; user script to be executed &gt;</p>
-<p>}</p>
+<p>Full structure:</p>
+<pre><code>process &lt; name &gt; {
+  [ directives ]
+
+  input:
+  &lt; process inputs &gt;
+
+  output:
+  &lt; process outputs &gt;
+
+  when:
+  &lt; condition &gt;
+
+  [ script | shell | exec ]:
+  &lt; user script to be executed &gt;
+}</code></pre>
 <h3 id="variable-scope"><span class="header-section-number">11.2</span>
 Variable
 scope<a class="headerlink" href="#variable-scope" title="Link to this heading"></a></h3>
-<p>Nextflow first check if the variable is present 1) in the script of
+<p>Nextflow first checks if the variable is present 1) in the script of
 the execution block of a process, 2) in the execution block of a
 process, but before the script, 3) in the channel, then in the nextflow
 script, and then in the system ($PATH for instance).</p>
 <p><img src="../md/img/136-nextflow-dsl1/image3.png" style="width:40.0%"
 loading="lazy" /></p>
-<p>Single quotes in the execution block scoops the scope and goes
-directly into the system environment if the variable is not defined
-between the quotes. See <a
-href="https://www.nextflow.io/docs/latest/process.html#script"
-class="uri">https://www.nextflow.io/docs/latest/process.html#script</a>.</p>
+<p>Single quotes in the execution block skip the nextflow scope: a
+variable not defined between the quotes is taken from the system
+environment (bash). See <a
+href="https://docs.seqera.io/nextflow/process#script"
+class="uri">https://docs.seqera.io/nextflow/process#script</a>.</p>
 <p>Example: copy-paste the following code into the file
 /mnt/c/Users/Gael/Desktop/caca.nf</p>
 <pre><code>x=4
 
 process A {
-x=3 # variable cannot be defined inside process but outside of the execution block
+x=3 // variable cannot be defined inside process but outside of the execution block
 
 output:
 &quot;res.txt&quot;
@@ -1005,7 +1102,7 @@ script:
 x=2
 &quot;&quot;&quot;
 x=1
-echo &quot;Result is:&quot; \$x &gt; res.txt # if $x is used, it is replaced during the writting into the work/.../.command.sh file before execution of this file
+echo &quot;Result is:&quot; \$x &gt; res.txt # if $x is used, it is replaced during the writing into the work/.../.command.sh file before execution of this file
 &quot;&quot;&quot;
 }</code></pre>
 <p>And execute:</p>
@@ -1023,7 +1120,7 @@ writing of <code>.command.sh</code>, and the result is 2.</p>
 echo &quot;Result is:&quot; $x &gt; res.txt</code></pre>
 <p>With <code>//x=2</code>, the replacement of $x is performed before
 the writing of <code>.command.sh</code>, and the result is 4, because a
-ariable cannot be defined inside process but outside of the execution
+variable cannot be defined inside process but outside of the execution
 block.</p>
 <pre><code>//x=4
 //x=2
@@ -1083,8 +1180,8 @@ process configBackup {
 <p>The directory work\b0\2f59852ea304ebe335edfdf3fd9d68 is created and
 the file config_file (which is by default
 <code>"${projectDir}/nextflow.config"</code> except if -c option of
-nextflow run is used) is, added, using a symbolic link (warning: not
-seen through Windows OS windows):</p>
+nextflow run is used) is added, using a symbolic link (warning: not seen
+through Windows OS windows):</p>
 <p><img src="../md/img/136-nextflow-dsl1/image4.png"
 loading="lazy" /></p>
 <p>Now if:</p>
@@ -1097,29 +1194,29 @@ using a symbolic link (warning: not seen through Windows OS
 windows):</p>
 <p><img src="../md/img/136-nextflow-dsl1/image5.png"
 loading="lazy" /></p>
-<p>Now if in (1) <code>publishDir "${out_path}", mode: 'copy</code>' is
+<p>Now if in (1) <code>publishDir "${out_path}", mode: 'copy'</code> is
 used at the beginning of the process, then the file is copied hard into
 the <code>publishDir</code> folder:</p>
 <p><img src="../md/img/136-nextflow-dsl1/image6.png"
 loading="lazy" /></p>
 <p>Now if in (1)
-<code>publishDir "${out_path}", mode: 'copy' overwrite: false</code> is
+<code>publishDir "${out_path}", mode: 'copy', overwrite: false</code> is
 used at the beginning of the process, then the file is copied into the
 <code>publishDir</code> folder according to the mode, but only if the
 file is not already in the <code>publishDir</code> folder, whatever the
 form.</p>
-<p>If an input file is modified in a process, we could imagine than only
+<p>If an input file is modified in a process, we could imagine that only
 the file present in the work directory is modified. But due to the
 symbolic link, the initial file will be also modified. To prevent
 this:</p>
-<p>- NEVER modify a file using the same name. always change the mane of
+<p>- NEVER modify a file using the same name. always change the name of
 the modified file.</p>
 <p>- ALWAYS copy these files in the process that modifies the file, not
 in another process (to optimize the -resume option of nextflow run).</p>
 <h3 id="directives"><span class="header-section-number">11.4</span>
 Directives<a class="headerlink" href="#directives" title="Link to this heading"></a></h3>
-<p><a href="https://www.nextflow.io/docs/latest/process.html#directives"
-class="uri">https://www.nextflow.io/docs/latest/process.html#directives</a></p>
+<p><a href="https://docs.seqera.io/nextflow/process#directives"
+class="uri">https://docs.seqera.io/nextflow/process#directives</a></p>
 <div class="wy-table-responsive">
 <table>
 <tbody>
@@ -1137,8 +1234,8 @@ will cause the process execution to be skipped, producing the stored
 data as the actual results. Example: <code>cache 'false'</code>. The
 <code>'deep'</code> or <code>'lenient'</code> value can be used instead
 of <code>'true'</code> or <code>'false'</code>. See <a
-href="https://www.nextflow.io/docs/latest/process.html?highlight=deep#cache"
-class="uri">https://www.nextflow.io/docs/latest/process.html?highlight=deep#cache</a></td>
+href="https://docs.seqera.io/nextflow/reference/process"
+class="uri">https://docs.seqera.io/nextflow/reference/process</a></td>
 </tr>
 <tr>
 <td><code>executor</code></td>
@@ -1162,9 +1259,8 @@ execution report. Example: <code>tag "${name}"</code></td>
 </div>
 <h4 id="publishdir"><span class="header-section-number">11.4.1</span>
 publishDir<a class="headerlink" href="#publishdir" title="Link to this heading"></a></h4>
-<p>See <a
-href="https://www.nextflow.io/docs/latest/process.html#publishdir"
-class="uri">https://www.nextflow.io/docs/latest/process.html#publishdir</a>.</p>
+<p>See <a href="https://docs.seqera.io/nextflow/reference/process"
+class="uri">https://docs.seqera.io/nextflow/reference/process</a>.</p>
 <p>The <code>publishDir</code> directive copies output files of the
 output block into a folder. Example:</p>
 <pre><code>    publishDir path: &quot;/mnt/c/Users/Gael/Desktop/&quot;, mode: &#39;copy&#39;, overwrite: false
@@ -1230,17 +1326,20 @@ specified (default: true).</td>
 </div>
 <h3 id="input"><span class="header-section-number">11.5</span>
 Input<a class="headerlink" href="#input" title="Link to this heading"></a></h3>
-<p><a href="https://www.nextflow.io/docs/latest/process.html#inputs"
-class="uri">https://www.nextflow.io/docs/latest/process.html#inputs</a></p>
-<p>Warning: only channels can be specified in this block, even is it is
-not specified by "from" (which means in that case that the input name is
-the same as the channel name).</p>
-<p>Warning: it is possible to use variables in the script block that
-does not come from a channel (see section <a
-href="#variable-scope">Variable scope</a>). But not recommanded, notably
-to benefit from the -resume option if cache 'true'. Indeed, if a
-variable is modified, the -resume option + cache 'true' will not detect
-it and will rerun the process.</p>
+<p><a href="https://docs.seqera.io/nextflow/process#inputs"
+class="uri">https://docs.seqera.io/nextflow/process#inputs</a></p>
+<p>Warning: only channels (or values, converted into value channels, see
+section <a href="#queue-and-value-channels">Queue and value
+channels</a>) can be specified in this block, even if it is not
+specified by "from" (which means in that case that the input name is the
+same as the channel name).</p>
+<p>Warning: it is possible to use variables in the script block that do
+not come from a channel (see section <a href="#variable-scope">Variable
+scope</a>). But not recommended, notably to benefit from the -resume
+option if cache 'true'. Indeed, if such a variable is used as a bash
+variable (<code>\$x</code>) and is modified, the -resume option + cache
+'true' will not detect it and will not rerun the process (see point 5 of
+section <a href="#warnings">Warnings</a>).</p>
 <p>Warning: a list in the input block, example</p>
 <pre><code>methods = [&#39;prot&#39;,&#39;dna&#39;, &#39;rna&#39;, 23, y]
 process foo {
@@ -1248,7 +1347,7 @@ process foo {
   val x from methods</code></pre>
 <p>results in a script run for each element of the list, independently.
 The parallelized processes are isolated from the others.</p>
-<p>Warning: a list of files in the input block for which we would except
+<p>Warning: a list of files in the input block for which we would expect
 a parallelization, is not parallelized if another input has a unique
 file: only one of the files is processed.</p>
 <pre><code>input:
@@ -1258,7 +1357,7 @@ file: only one of the files is processed.</p>
 <p>In this example, the three channels <code>dup_ch</code>,
 <code>bowtie2_ch</code> and <code>q20_ch</code> are assembled into a
 single one. The file_name variable is single but has no influence on the
-parallized process. However, <code>report.rmd</code> is a single file.
+parallelized process. However, <code>report.rmd</code> is a single file.
 If written as <code>file "report.rmd" from log_ch14</code>, the process
 takes only one of the three files from
 <code>dup_ch.mix(bowtie2_ch, q20_ch)</code> for the process. The
@@ -1268,7 +1367,7 @@ parallelization. Warning, at that stage, the single
 <code>report.rmd</code> file are in three channels. In addition, the
 printing of the process shows that only one process is performed, while
 in fact 3. (See the .nextflow.log for the path of the three parallelized
-process). Thus, the <code>first()</code> strategy is not recommanded. It
+process). Thus, the <code>first()</code> strategy is not recommended. It
 is better to have a correct definition of the parallelization.</p>
 <p>Nextflow processes are isolated from each other but can communicate
 between themselves sending values through channels. The input block
@@ -1278,7 +1377,7 @@ input declarations. The input block follows the syntax shown below:</p>
 <pre><code>input:
   &lt;input qualifier&gt; &lt;input name&gt; from &lt;source channel&gt; [attributes]</code></pre>
 <p>Example:</p>
-<pre><code>    Input:
+<pre><code>    input:
     file tempo1 from file1</code></pre>
 <p><u>Input qualifier</u></p>
 <p>Declares the type of data to be received</p>
@@ -1324,10 +1423,18 @@ collection</td>
 <p><u>Input name</u></p>
 <p>variable that will contain the data from the channel</p>
 <p><u>source channel</u></p>
-<p>Name of the channel to use. Must be preceeded by the keyword
+<p>Name of the channel to use. Must be preceded by the keyword
 "from".</p>
-<p><span class="red"><u>attribute</u></span></p>
-<p><span class="red">input optional attributes. Example ?</span></p>
+<p><u>attribute</u></p>
+<p>Optional. Name of the file staged in the work directory, given by the
+<code>name</code> attribute (<code>file</code> qualifier) or the
+<code>stageAs</code> option (<code>path</code> qualifier). Examples
+(DSL1 syntax, nextflow 22.04.5 documentation):</p>
+<pre><code>input:
+file query_file name &#39;query.fa&#39; from proteins // the file is staged as query.fa in the work directory and called query_file in the script block
+path x, stageAs: &#39;data.txt&#39; from &#39;/some/data/file.txt&#39; // idem with the path qualifier</code></pre>
+<p>Shorter syntax, the staged name being also used in the script block:
+<code>file 'query.fa' from proteins</code>.</p>
 <p><u>Example</u></p>
 <pre><code>num = Channel.from(1, 2, 3)
 process basicExample {
@@ -1361,7 +1468,7 @@ process basicExample {
   &quot;&quot;&quot;
   echo &#39;$num * $tempo&#39;
   &quot;&quot;&quot;</code></pre>
-<p>Warning: if num is made of several values, while ref is made of only
+<p>Warning: if num is made of several values, while time is made of only
 one, but that both have to be used in the process, <code>.first()</code>
 has to be used.</p>
 <p>Warning with the scope of nextflow (see section <a
@@ -1378,7 +1485,7 @@ script:
 x=2
 &quot;&quot;&quot;
 x=1
-echo &quot;Result is:&quot; $x &gt; res.txt # if $x is used, it is replaced during the writting into the work/.../.command.sh file before execution of this file
+echo &quot;Result is:&quot; $x &gt; res.txt # if $x is used, it is replaced during the writing into the work/.../.command.sh file before execution of this file
 &quot;&quot;&quot;
 }
 num=Channel.from(5)
@@ -1393,7 +1500,7 @@ script:
 //x=2
 &quot;&quot;&quot;
 x=1
-echo &quot;Result is:&quot; $x &gt; res.txt # if $x is used, it is replaced during the writting into the work/.../.command.sh file before execution of this file
+echo &quot;Result is:&quot; $x &gt; res.txt # if $x is used, it is replaced during the writing into the work/.../.command.sh file before execution of this file
 &quot;&quot;&quot;
 }</code></pre>
 <p>The result is 5, because the channel comes before the x=4 in the
@@ -1408,34 +1515,38 @@ process dsrc2gz {
 <p>The dsrc channel is an object a bit like a list, made of 8
 compartments, one for each file name, each compartment having 3 values:
 a name (corresponding to *), and two file names (corresponding to
-*_1.fq.gz and *_2.fq.gz)</p>
+*_R1.fastq.dsrc and *_R2.fastq.dsrc)</p>
 <p>With repeated inputs:</p>
 <p><a
-href="https://www.nextflow.io/docs/latest/process.html#input-repeaters"
-class="uri">https://www.nextflow.io/docs/latest/process.html#input-repeaters</a></p>
+href="https://docs.seqera.io/nextflow/process#input-repeaters-each"
+class="uri">https://docs.seqera.io/nextflow/process#input-repeaters-each</a></p>
 <p>With fasta files:</p>
 <pre><code>    input:
     set  id, seqString from fasta_ch.splitFasta(record:[header: true, seqString: true]) // warning: several data -&gt; parall expected</code></pre>
 <p>splitFasta(record:[header: true, seqString: true]) split a fasta
 files in records (one per sequence), each record with two items: the
 first is the header and the second the seq string. See <a
-href="https://www.nextflow.io/docs/latest/operator.html#splitfasta"
-class="uri">https://www.nextflow.io/docs/latest/operator.html#splitfasta</a></p>
-<p>set takes the first and second items of the record</p>
+href="https://docs.seqera.io/nextflow/reference/operator#splitfasta"
+class="uri">https://docs.seqera.io/nextflow/reference/operator#splitfasta</a></p>
+<p>set takes the first and second items of the record (of note,
+<code>set</code> is deprecated: use <code>tuple</code> instead)</p>
 <h3 id="output"><span class="header-section-number">11.6</span>
 Output<a class="headerlink" href="#output" title="Link to this heading"></a></h3>
-<p><a href="https://www.nextflow.io/docs/latest/process.html#outputs"
-class="uri">https://www.nextflow.io/docs/latest/process.html#outputs</a></p>
-<p>Warning: it is not possible to send a variable, a value, string,
-etc., from a complex script into channels. Only files works. The only
-way to get a variable is if the script return a single thing, which can
-be capted by the stdout qualifier.</p>
+<p><a href="https://docs.seqera.io/nextflow/process#outputs"
+class="uri">https://docs.seqera.io/nextflow/process#outputs</a></p>
+<p>Warning: it is not possible to send into channels a variable, a
+value, string, etc., computed by the bash script, with the
+<code>val</code> qualifier (which only sends nextflow variables). Only
+files work, or bash variables with the <code>env</code> qualifier (see
+the output qualifier table below). Otherwise, the only way to get a
+variable is if the script returns a single thing, which can be captured
+by the stdout qualifier.</p>
 <p>Warning: to get an output file of a script into a result directory,
 we must 1) declare the output file into the output block (whatever sent
 into a channel or not), and 2) use the publishDir directive (see section
 <a href="#directives">Directives</a>).</p>
-<p>Warning: if an an output file of a script is not declared in the
-output block, it will never be present in the result directory. If it is
+<p>Warning: if an output file of a script is not declared in the output
+block, it will never be present in the result directory. If it is
 present in the output block, it will depend of what is written in the
 publishDir directive.</p>
 <p>The output declaration block allows you to define the channels used
@@ -1448,15 +1559,15 @@ declarations.</p>
 <p>If not <code>into</code> used, a channel with the same name is
 created (as for the input block) and is useable.</p>
 <p>Example:</p>
-<pre><code>    Output:
+<pre><code>    output:
     file &quot;example1.txt&quot; into tempo2,tempo3</code></pre>
 <p>Several channels can be created here</p>
-<p>Global pattern can be used to specify several file names (see <a
+<p>Glob pattern can be used to specify several file names (see <a
 href="044-bash.html">protocol 44</a>):</p>
-<pre><code>    Output:
+<pre><code>    output:
     file &quot;{head,table}*.txt&quot; into tempo2</code></pre>
 <p><u>Output qualifier</u></p>
-<p>Declares the type of data to be received</p>
+<p>Declares the type of data to be sent</p>
 <div class="wy-table-responsive">
 <table>
 <tbody>
@@ -1466,8 +1577,8 @@ href="044-bash.html">protocol 44</a>):</p>
 </tr>
 <tr>
 <td><code>env</code></td>
-<td>send a file defined in the process environment with the name
-specified over the output channel</td>
+<td>send the variable defined in the process environment (bash variable)
+with the name specified over the output channel</td>
 </tr>
 <tr>
 <td><code>file</code></td>
@@ -1476,7 +1587,10 @@ output channel</td>
 </tr>
 <tr>
 <td><code>path</code></td>
-<td><span class="red">idem</span> <code>file</code></td>
+<td>idem <code>file</code> (<code>path</code> replaces <code>file</code>
+from nextflow 19.10.0), but <code>:</code> is not a path separator:
+<code>path 'foo:bar'</code> sends a single file named foo:bar, while
+<code>file 'foo:bar'</code> sends two files named foo and bar</td>
 </tr>
 <tr>
 <td><code>stdout</code></td>
@@ -1493,10 +1607,20 @@ channel</td>
 <p><u>Output name</u></p>
 <p>variable that will be sent into the channel</p>
 <p><u>target channel</u></p>
-<p>Name of the channel to use. Must be preceeded by the keyword
+<p>Name of the channel to use. Must be preceded by the keyword
 "into".</p>
-<p><span class="red"><u>attribute</u></span></p>
-<p><span class="red">output optional attributes. Example ?</span></p>
+<p><u>attribute</u></p>
+<p>Optional. Examples (DSL1 syntax, nextflow 22.04.5 documentation):</p>
+<pre><code>output:
+file(&quot;output.txt&quot;) optional true into outChannel // the process does not fail if output.txt is not created (outChannel only receives the output.txt files of the tasks that created one)
+file &#39;chunk_*&#39; into letters mode flatten // each file matching chunk_* is sent separately into the letters channel, instead of a single list of files (DSL1 only)</code></pre>
+<p>Other attributes of the file outputs: <code>glob false</code> (the
+name is not a glob pattern), <code>hidden true</code> (hidden files
+included), <code>followLinks false</code>, <code>type 'dir'</code> (or
+<code>'file'</code>, <code>'any'</code>), <code>maxDepth 1</code>
+(number of directory levels visited), <code>includeInputs true</code>
+(input files matching the glob pattern included). Example:
+<code>file "*.txt" hidden true into txt_ch</code>.</p>
 <p><u>Example</u></p>
 <pre><code>num = Channel.from(1, 2, 3)
 process basicExample {
@@ -1534,9 +1658,8 @@ process indexRef {
 }</code></pre>
 <p><code>val(x.Name)</code> take the name of the variable x that is a
 file, and take it as character using val()</p>
-<p>See also <a
-href="https://www.nextflow.io/docs/latest/script.html#check-file-attributes"
-class="uri">https://www.nextflow.io/docs/latest/script.html#check-file-attributes</a>
+<p>See also <a href="https://docs.seqera.io/nextflow/working-with-files"
+class="uri">https://docs.seqera.io/nextflow/working-with-files</a>
 where:</p>
 <div class="wy-table-responsive">
 <table>
@@ -1567,13 +1690,13 @@ publishDir:</p>
     file &quot;Full_Results.tsv&quot; // for the copy of Full_Results.tsv from 08_POS_QC into ${results}/</code></pre>
 <h3 id="when"><span class="header-section-number">11.7</span>
 When<a class="headerlink" href="#when" title="Link to this heading"></a></h3>
-<p><a href="https://www.nextflow.io/docs/latest/process.html#when"
-class="uri">https://www.nextflow.io/docs/latest/process.html#when</a></p>
+<p><a href="https://docs.seqera.io/nextflow/process#when"
+class="uri">https://docs.seqera.io/nextflow/process#when</a></p>
 <h3 id="execution-block"><span class="header-section-number">11.8</span>
 Execution
 block<a class="headerlink" href="#execution-block" title="Link to this heading"></a></h3>
-<p><a href="https://www.nextflow.io/docs/latest/process.html"
-class="uri">https://www.nextflow.io/docs/latest/process.html</a></p>
+<p><a href="https://docs.seqera.io/nextflow/process"
+class="uri">https://docs.seqera.io/nextflow/process</a></p>
 <p>A process contains one and only one script or shell or exec block,
 and it must be the last statement when the process contains input and
 output declarations. The entered string is executed as a Bash script in
@@ -1594,7 +1717,7 @@ the beginning of the process. Example:</p>
     echo &quot;Hello&quot;
     &quot;&quot;&quot;</code></pre>
 <p>3) When using files to run in the <code>script</code> section,
-located in the ./bin folder, always precise the executing file to use
+located in the ./bin folder, always specify the executing file to use
 with the shebang. Example with a .R file. The <code>script</code>
 section is:</p>
 <pre><code>    script:
@@ -1624,16 +1747,27 @@ section, do not forget to use <code>-e</code>:</p>
     &#39;
     &quot;&quot;&quot;</code></pre>
 <p>5) It is possible to use variables that are not declared in the input
-block. But not recommanded, notably to help the -resume option if cache
-'true' <span class="red">(it might be possible that the -resume option
-check the modifications of variables in channel but not other variables
-?)</span>.</p>
+block. But not recommended, notably to help the -resume option if cache
+'true'. Indeed, the cache key (hash) of a task, compared by -resume,
+includes the inputs, the script, the container and the scripts of the
+bin folder used by the task, and also the value of the nextflow
+variables written in the script block, even if not declared in the input
+block (variables of the .nf file, <code>${params.x}</code>, variables of
+the <code>env{}</code> scope of the config file written
+<code>${x}</code>): if one of them is modified, the task is rerun. But
+it does not include the bash variables (<code>\$x</code>), for instance
+the environment variables of the <code>env{}</code> scope of the config
+file used as bash variables: if such a variable is modified, -resume
+does not rerun the task. See <a
+href="https://docs.seqera.io/nextflow/cache-and-resume#task-hash"
+class="uri">https://docs.seqera.io/nextflow/cache-and-resume#task-hash</a>
+(same in nextflow 20.10 to 22.10).</p>
 <p>6) The number of character must not be too long in that section.
 Otherwise, weird messages can appear (see section <a
 href="#weird-message-with-process-run-but-no-output">Weird message (with
 process run but no output)</a>).</p>
 <p>7) Every messages and warnings coming from this section are not
-displayed in the executing window. Only error are returned by nextflow.
+displayed in the executing window. Only errors are returned by nextflow.
 The other messages are in the .command.log and .command.out files, in
 the work folder of the process:</p>
 <p><img src="../md/img/136-nextflow-dsl1/image7.png" style="width:48.0%"
@@ -1648,6 +1782,13 @@ instruction in groovy inside workflow{}:</p>
         it -&gt; it.copyTo(&quot;${out_path}/unproductive_seq.tsv&quot;)
     }
 }</code></pre>
+<p>Of note, <code>workflow{}</code> and <code>.out</code> are DSL2
+syntax (in DSL1, write this code outside of the processes, with the name
+of the output channel). In addition, <code>count()</code> sends a
+number, not the file: the file has to be copied with a
+<code>subscribe{it -&gt; it.copyTo(...)}</code> on the channel of the
+file (see section <a href="#weird-behavior-of-collectfile">weird
+behavior of collectFile()</a>).</p>
 <p>8) The use of <code>|&amp; tee -a file.log</code> prevents the arrest
 of the nextflow execution and error message display. Example :</p>
 <pre><code>    script:
@@ -1666,7 +1807,10 @@ of the nextflow execution and error message display. Example :</p>
 file_assembly.log file, but not in the console. And the process is not
 interrupted.</p>
 <p>Removing <code>|&amp; tee -a file_assembly.log</code> solves the
-problem.</p>
+problem. Reason: the exit status of a pipe is the one of its last
+command (here tee, which succeeds). To keep both the log file and the
+error, add <code>set -o pipefail</code> at the beginning of the script
+section (the exit status of the pipe is then the last non-zero one).</p>
 <h4 id="script"><span class="header-section-number">11.8.2</span>
 Script<a class="headerlink" href="#script" title="Link to this heading"></a></h4>
 <p><u>Kind of language</u></p>
@@ -1690,7 +1834,7 @@ triple single quote. Example:</p>
   &#39;&#39;&#39;
   echo The path is: $PATH
   &#39;&#39;&#39;</code></pre>
-<p>In this example PATH is not subtituted before sending the script to
+<p>In this example PATH is not substituted before sending the script to
 bash (default).</p>
 <p>No nextflow variable evaluation and multiple lines -&gt; triple
 single quote. Example:</p>
@@ -1714,13 +1858,13 @@ quote. Example:</p>
   echo \&quot;Hello world\&quot;
   &quot;&quot;&quot;</code></pre>
 <p>Here, the quotes inside the script are inactivated using
-<code>\.</code></p>
+<code>\</code>.</p>
 <p>Another example</p>
 <pre><code>  &quot;&quot;&quot;
   echo -e The path is:\\n$PATH
   &quot;&quot;&quot;</code></pre>
 <p>Here, the \n inside the script is inactivated using
-<code>\.</code></p>
+<code>\</code>.</p>
 <p>Full example</p>
 <pre><code>num = Channel.from(1, 2, 3)
 process basicExample {
@@ -1738,9 +1882,10 @@ language can be used like this).</p>
 need the variable substitution before sending the code to bash. However,
 the <code>$((</code> has to be inactivated using <code>\</code>, because
 it has to be interpreted only during bash execution.</p>
-<p>Warning, some implicit variables of nextflow, like (see section <a
-href="#_Ref88241790">0</a>) cannot be printed easily since it contains $
-that should be inactivated.</p>
+<p>Warning, some implicit variables of nextflow (see section <a
+href="#implicit-reserved-variables">Implicit (reserved) variables</a>)
+cannot be printed easily since they contain $ that should be
+inactivated.</p>
 <h4 id="shell"><span class="header-section-number">11.8.3</span>
 Shell<a class="headerlink" href="#shell" title="Link to this heading"></a></h4>
 <p>Uses the exclamation mark ! character as the variable placeholder for
@@ -1779,18 +1924,16 @@ then <code>$USER</code> replaced.</p>
 Exec<a class="headerlink" href="#exec" title="Link to this heading"></a></h4>
 <p>To execute native codes.</p>
 <p>See</p>
-<p><a
-href="https://www.nextflow.io/docs/latest/process.html#native-execution"
-class="uri">https://www.nextflow.io/docs/latest/process.html#native-execution</a></p>
-<p><a
-href="https://www.nextflow.io/docs/latest/script.html#language-basics"
-class="uri">https://www.nextflow.io/docs/latest/script.html#language-basics</a></p>
+<p><a href="https://docs.seqera.io/nextflow/process#native-execution"
+class="uri">https://docs.seqera.io/nextflow/process#native-execution</a></p>
+<p><a href="https://docs.seqera.io/nextflow/script"
+class="uri">https://docs.seqera.io/nextflow/script</a></p>
 <h2 id="operators"><span class="header-section-number">12</span>
 Operators<a class="headerlink" href="#operators" title="Link to this heading"></a></h2>
 <h3 id="nextflow"><span class="header-section-number">12.1</span>
 Nextflow<a class="headerlink" href="#nextflow" title="Link to this heading"></a></h3>
-<p><a href="https://www.nextflow.io/docs/latest/operator.html"
-class="uri">https://www.nextflow.io/docs/latest/operator.html</a></p>
+<p><a href="https://docs.seqera.io/nextflow/reference/operator"
+class="uri">https://docs.seqera.io/nextflow/reference/operator</a></p>
 <h3 id="groovy"><span class="header-section-number">12.2</span>
 Groovy<a class="headerlink" href="#groovy" title="Link to this heading"></a></h3>
 <p><a href="https://groovy-lang.org/operators.html"
@@ -1798,9 +1941,10 @@ class="uri">https://groovy-lang.org/operators.html</a></p>
 <h2 id="closure-functions"><span class="header-section-number">13</span>
 Closure
 functions<a class="headerlink" href="#closure-functions" title="Link to this heading"></a></h2>
-<p>See <a
-href="https://www.nextflow.io/docs/latest/script.html#closures"
-class="uri">https://www.nextflow.io/docs/latest/script.html#closures</a></p>
+<p>See <a href="https://docs.seqera.io/nextflow/script#closures"
+class="uri">https://docs.seqera.io/nextflow/script#closures</a></p>
+<p>Of note, in the config file, a scope like <code>executor</code> is
+written as a closure:</p>
 <pre><code>executor {
     name = &#39;slurm&#39;
     queueSize = 2000
@@ -1810,7 +1954,7 @@ running<a class="headerlink" href="#running" title="Link to this heading"></a></
 <h3 id="defaults-names"><span class="header-section-number">14.1</span>
 Defaults
 names<a class="headerlink" href="#defaults-names" title="Link to this heading"></a></h3>
-<p>Nextflow recognize main.nf and nextflow.config as the two nf and
+<p>Nextflow recognizes main.nf and nextflow.config as the two nf and
 config files by default.</p>
 <p>When using <code>nextflow run</code>, this means that:</p>
 <p>1) it is not mandatory to specify the config file name if it is in
@@ -1827,8 +1971,8 @@ execution<a class="headerlink" href="#basic-instruction-for-execution" title="Li
 Local
 running<a class="headerlink" href="#local-running" title="Link to this heading"></a></h4>
 <p>Where the instruction is executed is important. Indeed, several files
-and folders are created at this place: result, work, .nexflow, etc. Once
-the location chosen using cd, do:</p>
+and folders are created at this place: result, work, .nextflow, etc.
+Once the location chosen using cd, do:</p>
 <pre><code>nextflow run /home/gael/tmp/main.nf</code></pre>
 <p>The main.nf file is executed. Parameters are in the nextflow.config
 file in the same folder as main.nf.</p>
@@ -1844,14 +1988,14 @@ repository<a class="headerlink" href="#using-a-distant-repository" title="Link t
 <p>See section <a
 href="#precision-when-running-a-distant-nextflow-file">Precision when
 running a distant nextflow file</a>.</p>
-<p><u>If the linkage.nf file in a public gitlab repository</u></p>
+<p><u>If the linkage.nf file is in a public gitlab repository</u></p>
 <p>Run the following command from where you want the results:</p>
 <pre><code>nextflow run -hub pasteur gmillot/genetic_linkage -r v1.0.0</code></pre>
 <p>-r for the tagged version of the file.</p>
 <p>Warning : the .config file used by default is the one present in the
 distant repository. The config file can be on the local computer but -c
 option has to be used.</p>
-<p><u>If the linkage.nf file in a private gitlab repository</u></p>
+<p><u>If the linkage.nf file is in a private gitlab repository</u></p>
 <p>Create the scm file:</p>
 <pre><code>providers {
     pasteur {
@@ -1889,8 +2033,7 @@ command is executed:</p>
 </blockquote>
 <p>The <code>.nextflow/assets</code> folder is not used.</p>
 <p>Start with:</p>
-<pre><code>```{bash, eval = FALSE}
-EXEC_PATH=&quot;/pasteur/zeus/projets/p01/BioIT/gmillot/project_a&quot; # where the bin folder of the main.nf script is located
+<pre><code>EXEC_PATH=&quot;/pasteur/zeus/projets/p01/BioIT/gmillot/project_a&quot; # where the bin folder of the main.nf script is located
 export CONF_BEFORE=/opt/gensoft/exe # on maestro
 export JAVA_CONF=java/13.0.2
 export JAVA_CONF_AFTER=bin/java # on maestro
@@ -1904,8 +2047,7 @@ export GRAPHVIZ_CONF_AFTER=bin/graphviz # on maestro
 MODULES=&quot;${CONF_BEFORE}/${JAVA_CONF}/${JAVA_CONF_AFTER},${CONF_BEFORE}/${SINGU_CONF}/${SINGU_CONF_AFTER},${CONF_BEFORE}/${GIT_CONF}/${GIT_CONF_AFTER},${CONF_BEFORE}/${GRAPHVIZ_CONF}/${GRAPHVIZ_CONF_AFTER}&quot;
 # cd ${EXEC_PATH} # not required when using the gitlab repo to run the script
 # chmod 755 ${EXEC_PATH}/bin/*.* # not required when using the gitlab repo to run the script. Neither required if no bin folder
-module load ${JAVA_CONF} ${SINGU_CONF} ${GIT_CONF} ${GRAPHVIZ_CONF}
-```</code></pre>
+module load ${JAVA_CONF} ${SINGU_CONF} ${GIT_CONF} ${GRAPHVIZ_CONF}</code></pre>
 <p>Then run like this:</p>
 <pre><code>nextflow run ${EXEC_PATH}/main.nf --modules ${MODULES}</code></pre>
 <p>Or using a distant repo (section <a
@@ -1914,14 +2056,14 @@ running a distant nextflow file</a>):</p>
 <pre><code>nextflow run -hub pasteur gmillot/project_a --modules ${MODULES}</code></pre>
 <p>Adapted code:</p>
 <pre><code>HOME_INI=$HOME
-HOME=&quot;${ZEUSHOME}/genetic_linkage/&quot; # $HOME changed to allow the creation of .nextflow into /$ZEUSHOME/genetic_linkage/, for instance. See NFX_HOME in the nextflow software script
+HOME=&quot;${ZEUSHOME}/genetic_linkage/&quot; # $HOME changed to allow the creation of .nextflow into /$ZEUSHOME/genetic_linkage/, for instance. See NXF_HOME in the nextflow software script
 trap &#39;&#39; SIGINT
 nextflow run --modules ${MODULES} linkage.nf -c linkage.config
 HOME=$HOME_INI
 trap SIGINT</code></pre>
 <p>If an error message appears, like:</p>
 <pre><code>Unknown error accessing project `gmillot/project_a` -- Repository may be corrupted: /pasteur/sonic/homes/gmillot/.nextflow/assets/gmillot/project_a</code></pre>
-<p>Use to purge the</p>
+<p>Purge the local copy of the repository using:</p>
 <pre><code>rm -rf /pasteur/sonic/homes/gmillot/.nextflow/assets/gmillot*</code></pre>
 <h4 id="check-that-a-distant-server-is-mounted"><span
 class="header-section-number">14.2.4</span> Check that a distant server
@@ -1975,20 +2117,22 @@ nextflow run /home/gael/tmp/main.nf -resume # the last one</code></pre>
 class="header-section-number">14.4</span> Precision when running a
 distant nextflow
 file<a class="headerlink" href="#precision-when-running-a-distant-nextflow-file" title="Link to this heading"></a></h3>
-<p>See <a
-href="https://www.nextflow.io/docs/latest/sharing.html#running-a-pipeline"
-class="uri">https://www.nextflow.io/docs/latest/sharing.html#running-a-pipeline</a></p>
+<p>See <a href="https://docs.seqera.io/nextflow/sharing"
+class="uri">https://docs.seqera.io/nextflow/sharing</a></p>
 <p>Warning:</p>
 <p>1) Does not work if main.nf and nextflow.config are not named like
-this.</p>
+this (for main.nf, except with the <code>-main-script</code> option of
+<code>nextflow run</code>, or <code>mainScript</code> in the
+<code>manifest</code> scope of nextflow.config).</p>
 <p>2) It seems that the -r option (section <a href="#the--r-option">The
 -r option</a>) does not work if no main.nf and nextflow.config are
 present in the master branch. See <a
 href="https://github.com/nextflow-io/nextflow/issues/1591"
 class="uri">https://github.com/nextflow-io/nextflow/issues/1591</a></p>
 <p>3) When executing a distant .nf file, nextflow first pulls the repo
-to the .nextflow\assets\ folder, where the nextflow run command is
-executed. If the folder already exists, nextflow does not compare the
+to the $HOME/.nextflow/assets folder (see section <a
+href="#on-clusters">On clusters</a>), not where the nextflow run command
+is executed. If the folder already exists, nextflow does not compare the
 distant repo with the local pulled one. It goes directly to the local
 one. Thus, if the folder is corrupted or empty, an error message will
 appear, even if the distant repo is ok.</p>
@@ -2011,7 +2155,7 @@ nextflow.config and are both in the pointed repo:</p>
 name". The qualified name is formed by two parts: the owner name and the
 repository name separated by a / character</p>
 <p><u>Pre-registered repo</u></p>
-<p>First, precise the repo thanks to the -hub option, then the user
+<p>First, specify the repo thanks to the -hub option, then the user
 account thanks to the -user option, then the name of the project:</p>
 <pre><code>nextflow run -hub github -user gael-millot project_a</code></pre>
 <p>Note: does not work for pasteur.gitlab, as it is not referenced in
@@ -2034,9 +2178,8 @@ gitlab<a class="headerlink" href="#private-repository-example-with-pasteur-gitla
 href="#precision-when-running-a-distant-nextflow-file">Precision when
 running a distant nextflow file</a>.</p>
 <p>About the SCM file:</p>
-<p><a
-href="https://www.nextflow.io/docs/latest/sharing.html#scm-configuration-file"
-class="uri">https://www.nextflow.io/docs/latest/sharing.html#scm-configuration-file</a></p>
+<p><a href="https://docs.seqera.io/nextflow/git"
+class="uri">https://docs.seqera.io/nextflow/git</a></p>
 <p>See the site of Remi Planel:</p>
 <p><a
 href="https://gitlab.pasteur.fr/genolist/legiolist-pre-processing/-/tree/master"
@@ -2059,8 +2202,8 @@ procedure (see <a href="044-bash.html">protocol 44</a>).</p>
 <pre><code>nextflow run -hub pasteur -user gmillot project_a</code></pre>
 <p>See also:</p>
 <p><a
-href="https://www.nextflow.io/blog/2021/configure-git-repositories-with-nextflow.html"
-class="uri">https://www.nextflow.io/blog/2021/configure-git-repositories-with-nextflow.html</a></p>
+href="https://seqera.io/blog/configure-git-repositories-with-nextflow/"
+class="uri">https://seqera.io/blog/configure-git-repositories-with-nextflow/</a></p>
 <h4 id="the--r-option"><span class="header-section-number">14.4.3</span>
 The -r
 option<a class="headerlink" href="#the--r-option" title="Link to this heading"></a></h4>
@@ -2088,10 +2231,23 @@ to write:</p>
 <h4 id="several-nextflow-execution"><span
 class="header-section-number">14.4.5</span> Several nextflow
 execution<a class="headerlink" href="#several-nextflow-execution" title="Link to this heading"></a></h4>
-<p><span class="red">Does not work</span></p>
-<p>The determinant factor is the .nextflow file: only one can be used
-per ongoing run. The idea is thus to create a new .nextflow folder in
-different tmp folders:</p>
+<p>Two runs executed at the same time must not be launched from the same
+folder: the .nextflow folder of a run (cache and history, used by
+-resume), its .nextflow.log file and its work folder are created in the
+folder where <code>nextflow run</code> is executed, and must not be
+shared by two ongoing runs (see <a
+href="https://training.nextflow.io/2.2/basic_training/cache_and_resume/"
+class="uri">https://training.nextflow.io/2.2/basic_training/cache_and_resume/</a>).
+Thus, the procedure below, which creates a new $HOME/.nextflow folder
+for each run, is not enough if the runs are launched from the same
+folder: $HOME/.nextflow (NXF_HOME) only contains the pulled pipelines
+(assets folder), the scm file and the nextflow program. Launch each run
+from its own folder (cd into it before <code>nextflow run</code>). A
+separate $HOME/.nextflow (better set with
+<code>export NXF_HOME=&lt;path&gt;</code> than by changing $HOME) is
+only required to run at the same time two revisions (-r) of the same
+distant pipeline, because the assets folder contains a single copy of
+each pipeline:</p>
 <pre><code>mkdir $ZEUSHOME/project_a/temp1
 HOME=&quot;$ZEUSHOME/project_a/temp1&quot; ;
 mkdir $HOME/.nextflow ;
@@ -2099,8 +2255,12 @@ cp /pasteur/zeus/projets/p01/BioIT/gmillot/project_a/.nextflow/scm $HOME/.nextfl
 nextflow run --modules ${MODULES} -hub pasteur gmillot/project_a -r v7.1.0 -c $HOME/.nextflow/assets/gmillot/project_a/nextflow.config ;
 HOME=&quot;/pasteur/appa/homes/gmillot/&quot;</code></pre>
 <p>Another important thing is to execute the command where the
-singularity folder is present to prevent pulling docker images each
-time. Example of procedure for slurm:</p>
+singularity folder is present to prevent pulling docker images each time
+(or better, give the absolute path of the folder of the singularity
+images with cacheDir in the singularity scope, or with the
+NXF_SINGULARITY_CACHEDIR variable, see section <a
+href="#singularity">singularity</a>). Example of procedure for
+slurm:</p>
 <pre><code>cd $ZEUSHOME/project_a
 tmux</code></pre>
 <pre><code>mkdir $ZEUSHOME/project_a/temp2
@@ -2225,12 +2385,11 @@ directory</a>.</p>
 <h2 id="config-file"><span class="header-section-number">16</span>
 Config
 file<a class="headerlink" href="#config-file" title="Link to this heading"></a></h2>
+<p><a href="https://docs.seqera.io/nextflow/config"
+class="uri">https://docs.seqera.io/nextflow/config</a></p>
 <p><a
-href="https://www.nextflow.io/docs/latest/config.html#configuration-file"
-class="uri">https://www.nextflow.io/docs/latest/config.html#configuration-file</a></p>
-<p><a
-href="https://carpentries-incubator.github.io/workflows-nextflow/08-configuration/index.html"
-class="uri">https://carpentries-incubator.github.io/workflows-nextflow/08-configuration/index.html</a></p>
+href="https://carpentries-incubator.github.io/workflows-nextflow/09-configuration.html"
+class="uri">https://carpentries-incubator.github.io/workflows-nextflow/09-configuration.html</a></p>
 <h3 id="name-and-location-of-the-config-file"><span
 class="header-section-number">16.1</span> Name and location of the
 config
@@ -2241,17 +2400,16 @@ file<a class="headerlink" href="#name-and-location-of-the-config-file" title="Li
 <h3 id="priorities-of-variables"><span
 class="header-section-number">16.2</span> Priorities of
 variables<a class="headerlink" href="#priorities-of-variables" title="Link to this heading"></a></h3>
-<p><a
-href="https://www.nextflow.io/docs/latest/config.html?highlight=params#configuration-file"
-class="uri">https://www.nextflow.io/docs/latest/config.html?highlight=params#configuration-file</a></p>
+<p><a href="https://docs.seqera.io/nextflow/config"
+class="uri">https://docs.seqera.io/nextflow/config</a></p>
 <p>When a pipeline script is launched, Nextflow looks for configuration
 files in multiple locations. Since each configuration file can contain
-conflicting settings, the sources are ranked to decide which settings to
+conflicting settings, the sources are ranked to decide which settings
 are applied. All possible configuration sources are reported below,
 listed in order of priority:</p>
 <p>Parameters specified on the command line (--something value)</p>
 <p>Parameters provided using the -params-file option</p>
-<p>Config file specified using the -C my_config option</p>
+<p>Config file specified using the -c my_config option</p>
 <p>The config file named nextflow.config in the current directory</p>
 <p>The config file named nextflow.config in the workflow project
 directory</p>
@@ -2266,7 +2424,7 @@ the custom one use the command line option -C &lt;config file&gt;.</p>
 directives</p>
 <h3 id="variables"><span class="header-section-number">16.3</span>
 Variables<a class="headerlink" href="#variables" title="Link to this heading"></a></h3>
-<p>Variables can be defined at the begining of the config file</p>
+<p>Variables can be defined at the beginning of the config file</p>
 <p>1) variables that will be used in the main.nf file.</p>
 <p>2) variables that will be used only in the config file.</p>
 <h3 id="scopes"><span class="header-section-number">16.4</span>
@@ -2276,28 +2434,25 @@ config files.</p>
 <h4 id="env"><span class="header-section-number">16.4.1</span>
 env<a class="headerlink" href="#env" title="Link to this heading"></a></h4>
 <p>This scope allows to declare variables that will be used in the main
-executed nf file.</p>
+executed nf file (they are also exported as environment variables in the
+tasks).</p>
 <p>See an example of how to write variables in env:</p>
 <p><a href="https://gitlab.pasteur.fr/gmillot/project_a/-/tree/v1.0.0"
 class="uri">https://gitlab.pasteur.fr/gmillot/project_a/-/tree/v1.0.0</a></p>
 <h4 id="executor"><span class="header-section-number">16.4.2</span>
 executor<a class="headerlink" href="#executor" title="Link to this heading"></a></h4>
-<p><a
-href="https://www.nextflow.io/docs/latest/config.html#scope-executor"
-class="uri">https://www.nextflow.io/docs/latest/config.html#scope-executor</a></p>
+<p><a href="https://docs.seqera.io/nextflow/reference/config"
+class="uri">https://docs.seqera.io/nextflow/reference/config</a></p>
 <h4 id="singularity"><span class="header-section-number">16.4.3</span>
 singularity<a class="headerlink" href="#singularity" title="Link to this heading"></a></h4>
-<p><a
-href="https://www.nextflow.io/docs/latest/config.html#scope-singularity"
-class="uri">https://www.nextflow.io/docs/latest/config.html#scope-singularity</a></p>
+<p><a href="https://docs.seqera.io/nextflow/reference/config"
+class="uri">https://docs.seqera.io/nextflow/reference/config</a></p>
 <p>To understand how singularity is used by nextflow instead of docker
 :</p>
-<p><a
-href="https://www.nextflow.io/docs/latest/singularity.html#singularity-page"
-class="uri">https://www.nextflow.io/docs/latest/singularity.html#singularity-page</a></p>
-<p>See notably <a
-href="https://www.nextflow.io/docs/latest/singularity.html#singularity-docker-hub"
-class="uri">https://www.nextflow.io/docs/latest/singularity.html#singularity-docker-hub</a></p>
+<p><a href="https://docs.seqera.io/nextflow/container"
+class="uri">https://docs.seqera.io/nextflow/container</a></p>
+<p>See notably <a href="https://docs.seqera.io/nextflow/container"
+class="uri">https://docs.seqera.io/nextflow/container</a></p>
 <p>Warning: python can have problems with singularity. The error message
 is:</p>
 <p>FileNotFoundError: [Errno 2] No such file or directory:
@@ -2370,8 +2525,8 @@ the container</td>
 When using a computing cluster it must be a shared folder accessible to
 all computing nodes.</p>
 <p>In singularity, there is no entrypoint to manage.</p>
-<p>Remember that Nextflow use singularity exec and not singularity run
-(see protocol ).</p>
+<p>Remember that Nextflow uses singularity exec and not singularity run
+(see <a href="135-apptainer.html">protocol 135</a>).</p>
 <h4 id="docker"><span class="header-section-number">16.4.4</span>
 Docker<a class="headerlink" href="#docker" title="Link to this heading"></a></h4>
 <p>If singularity/apptainer is not available locally (on MacOS for
@@ -2381,19 +2536,17 @@ instance), use:</p>
     runOptions = &quot;--entrypoint &#39;&#39;&quot;
 }</code></pre>
 <p>runOptions This attribute can be used to provide any extra command
-line options supported by the docker exec.</p>
+line options supported by the docker run command.</p>
 <blockquote>
 <p>--entrypoint "" Overwrite the default entrypoint set by the image of
 the container, so that it uses the system (bash for instance).</p>
 </blockquote>
-<p><a
-href="https://www.nextflow.io/docs/latest/config.html#scope-docker"
-class="uri">https://www.nextflow.io/docs/latest/config.html#scope-docker</a></p>
+<p><a href="https://docs.seqera.io/nextflow/reference/config"
+class="uri">https://docs.seqera.io/nextflow/reference/config</a></p>
 <h4 id="process-1"><span class="header-section-number">16.4.5</span>
 process<a class="headerlink" href="#process-1" title="Link to this heading"></a></h4>
-<p><a
-href="https://www.nextflow.io/docs/latest/config.html#scope-process"
-class="uri">https://www.nextflow.io/docs/latest/config.html#scope-process</a></p>
+<p><a href="https://docs.seqera.io/nextflow/reference/config"
+class="uri">https://docs.seqera.io/nextflow/reference/config</a></p>
 <h2 id="info-about-the-run"><span
 class="header-section-number">17</span> Info about the
 run<a class="headerlink" href="#info-about-the-run" title="Link to this heading"></a></h2>
@@ -2401,32 +2554,31 @@ run<a class="headerlink" href="#info-about-the-run" title="Link to this heading"
 Run
 metadata<a class="headerlink" href="#run-metadata" title="Link to this heading"></a></h3>
 <p><a
-href="https://www.nextflow.io/docs/latest/metadata.html#workflow-introspection"
-class="uri">https://www.nextflow.io/docs/latest/metadata.html#workflow-introspection</a></p>
+href="https://docs.seqera.io/nextflow/reference/stdlib-namespaces/workflow"
+class="uri">https://docs.seqera.io/nextflow/reference/stdlib-namespaces/workflow</a></p>
 <p>The <code>workflow</code> object contains many info about the run
 that are listed in the link above. To get them, use for instance:</p>
 <pre><code>println &quot;Project : $workflow.projectDir&quot;
 println &quot;Git info: $workflow.repository - $workflow.revision [$workflow.commitId]&quot;
 println &quot;Cmd line: $workflow.commandLine&quot;
 println &quot;configFiles: $workflow.configFiles&quot;
-println &quot;configFiles: $workflow.configFiles[0]&quot;
+println &quot;configFiles: ${workflow.configFiles[0]}&quot;
 
 config_file = workflow.configFiles[0] // to get the config file (as a file, not a path string)</code></pre>
 <h3 id="parameter-and-execution-report"><span
 class="header-section-number">17.2</span> Parameter and execution
 report<a class="headerlink" href="#parameter-and-execution-report" title="Link to this heading"></a></h3>
 <p><a
-href="https://www.nextflow.io/docs/latest/config.html#config-scopes"
-class="uri">https://www.nextflow.io/docs/latest/config.html#config-scopes</a></p>
+href="https://docs.seqera.io/nextflow/reference/config#config-scopes"
+class="uri">https://docs.seqera.io/nextflow/reference/config#config-scopes</a></p>
 <p>Several scopes are interesting:</p>
 <div class="wy-table-responsive">
 <table>
 <tbody>
 <tr>
 <td>report</td>
-<td><a
-href="https://www.nextflow.io/docs/latest/config.html#scope-report"
-class="uri">https://www.nextflow.io/docs/latest/config.html#scope-report</a></td>
+<td><a href="https://docs.seqera.io/nextflow/reference/config"
+class="uri">https://docs.seqera.io/nextflow/reference/config</a></td>
 </tr>
 <tr>
 <td>trace</td>
@@ -2448,19 +2600,18 @@ style="width:75.0%" loading="lazy" /></p>
 href="https://graphviz.org/download/"
 class="uri">https://graphviz.org/download/</a>) is required to see the
 graph. For formats other than dot, see <a
-href="https://www.nextflow.io/docs/latest/tracing.html#dag-visualisation"
-class="uri">https://www.nextflow.io/docs/latest/tracing.html#dag-visualisation</a>.
-To install graphviz: <a href="http://www.graphviz.org/download/"
+href="https://docs.seqera.io/nextflow/reports"
+class="uri">https://docs.seqera.io/nextflow/reports</a>. To install
+graphviz: <a href="http://www.graphviz.org/download/"
 class="uri">http://www.graphviz.org/download/</a></p>
 <pre><code>sudo apt install graphviz</code></pre>
 <p>Parameters of the report scope:</p>
-<p><a
-href="https://www.nextflow.io/docs/latest/config.html#config-report"
-class="uri">https://www.nextflow.io/docs/latest/config.html#config-report</a></p>
+<p><a href="https://docs.seqera.io/nextflow/reference/config"
+class="uri">https://docs.seqera.io/nextflow/reference/config</a></p>
 <h3 id="the-work-directory"><span
 class="header-section-number">17.3</span> The work
 directory<a class="headerlink" href="#the-work-directory" title="Link to this heading"></a></h3>
-<p>During each worflow execution, a working directory is created in the
+<p>During each workflow execution, a working directory is created in the
 work directory for each process. The full path is indicated in the trace
 file (section <a href="#parameter-and-execution-report">Parameter and
 execution report</a>). Example of trace content:</p>
@@ -2469,13 +2620,17 @@ loading="lazy" /></p>
 <p>Example of the content of the corresponding task 2:</p>
 <p><img src="../md/img/136-nextflow-dsl1/image13.png"
 loading="lazy" /></p>
-<p>The tmp file contains all the files indicated in the input and output
-blocks of the process (see that the Pool-B2699_S1_L001_R1_001.fastq.gz
-file is a symbolic link), and also the following files:</p>
-<p><span class="red">.command.begin</span></p>
+<p>The tmp folder contains all the files indicated in the input and
+output blocks of the process (see that the
+Pool-B2699_S1_L001_R1_001.fastq.gz file is a symbolic link), and also
+the following files:</p>
 <div class="wy-table-responsive">
 <table>
 <tbody>
+<tr>
+<td>.command.begin</td>
+<td>created (empty file) when the task starts running</td>
+</tr>
 <tr>
 <td>.command.err</td>
 <td>content of STDERR</td>
@@ -2490,7 +2645,7 @@ file is a symbolic link), and also the following files:</p>
 </tr>
 <tr>
 <td>.command.run</td>
-<td>Nextflow generated commands torun the script (cloud, etc.)</td>
+<td>Nextflow generated commands to run the script (cloud, etc.)</td>
 </tr>
 <tr>
 <td>.command.sh</td>
@@ -2513,15 +2668,15 @@ href="#the-work-directory">The work directory</a>)</td>
 <h3 id="manifest"><span class="header-section-number">17.4</span>
 Manifest<a class="headerlink" href="#manifest" title="Link to this heading"></a></h3>
 <p><a
-href="https://www.nextflow.io/docs/latest/metadata.html?highlight=workflow%20manifest%20version"
-class="uri">https://www.nextflow.io/docs/latest/metadata.html?highlight=workflow%20manifest%20version</a></p>
+href="https://docs.seqera.io/nextflow/reference/stdlib-namespaces/workflow#manifest"
+class="uri">https://docs.seqera.io/nextflow/reference/stdlib-namespaces/workflow#manifest</a></p>
 <h2 id="problem-of-path"><span class="header-section-number">18</span>
 Problem of
 path<a class="headerlink" href="#problem-of-path" title="Link to this heading"></a></h2>
 <p>It is difficult to work with absolute paths with nextflow, because
-the idea of nextflow is precisely to do not depend on that (see section
-<a href="#very-important-to-understand">Very important to
-understand</a>) by creating the work tmp directory (see section <a
+the idea of nextflow is precisely not to depend on that (see section <a
+href="#very-important-to-understand">Very important to understand</a>)
+by creating the work tmp directory (see section <a
 href="#the-work-directory">The work directory</a>).</p>
 <p>Example of how path can be used :</p>
 <pre><code>process check {
@@ -2616,7 +2771,7 @@ try {
     if(nb.toInteger()&lt;3){
         throw new Exception(&quot;Integer not &gt;=3&quot;)
     }else{
-        println(&quot;Entier &gt; 3&quot;)
+        println(&quot;Integer &gt;= 3&quot;)
     }
 } catch(Exception e) {
     println &quot;Problem with nb parameter: &quot;+e.message
@@ -2651,7 +2806,7 @@ process WorkflowVersion {
     &quot;&quot;&quot;
 echo &quot;Project: &quot; \$(git -C ${projectDir} remote -v | head -n 1) &gt; Run_info.txt # works only if the main script run is located in a directory that has a .git folder, i.e., that is connected to a distant repo
 echo &quot;Git info: &quot; \$(git -C ${projectDir} describe --abbrev=10 --dirty --always --tags) &gt;&gt; Run_info.txt # idem. Provide the small commit number of the script and nextflow.config used in the execution
-echo &quot;Cmd line: ${workflow.commandLine}&quot; &gt;&gt; Run_info.txt // provide the command line used
+echo &quot;Cmd line: ${workflow.commandLine}&quot; &gt;&gt; Run_info.txt # provide the command line used
 echo &quot;Manifest&#39;s pipeline version: ${workflow.manifest.version}&quot; &gt;&gt; Run_info.txt
 echo &quot;result path: ${out_path}&quot; &gt;&gt; Run_info.txt
 echo &quot;nextflow version: ${nextflow.version}&quot; &gt;&gt; Run_info.txt
@@ -2659,12 +2814,17 @@ echo -e &quot;\\n\\nIMPLICIT VARIABLES:\\n\\nlaunchDir (directory where the work
 echo -e &quot;\\n\\nSCRIPT VARIABLES:\\n\\ngit_path: ${git_path}\\nin_path: ${in_path}\\nout_path: ${out_path}&quot; &gt;&gt; Run_info.txt
     &quot;&quot;&quot;
 }</code></pre>
-<p>The two first lines are very important in reproductibility, as they
-connect the executed script with the commited version to a distant repo.
-But it works only if the the main script run is located in a directory
+<p>The two first lines are very important for reproducibility, as they
+connect the executed script with the committed version to a distant
+repo. But it works only if the main script run is located in a directory
 that has a .git folder, i.e., that is connected to a distant repo.</p>
-<p>To recover the url of the commit number indicated in "Git info:"</p>
-<pre><code>git</code></pre>
+<p>To recover the url of the commit number indicated in "Git info:" (the
+part after -g in a value like v1.0.0-2-g1b05c85463, or the whole value
+if it is not a tag):</p>
+<pre><code>git -C &lt;folder of the local repo&gt; rev-parse &lt;commit number&gt; # full commit number</code></pre>
+<p>The url of the commit is then
+<url of the repo>/-/commit/<full commit number> (GitLab) or
+<url of the repo>/commit/<full commit number> (GitHub).</p>
 <h3 id="backup-the-nextflow.config-file-into-the-result-folder"><span
 class="header-section-number">20.2</span> Backup the nextflow.config
 file into the result
@@ -2712,52 +2872,50 @@ class="uri">https://github.com/nf-core/hic</a></p>
 class="uri">https://github.com/nf-core/sarek</a></p>
 <p>Command:</p>
 <pre><code>singularity pull --docker-login docker://nfcore/hic
-nextflow run nf-core/hic -r 1.2.2 -profile singularity --input &#39;SRR11893084_{1,2}.fastq&#39; --fasta ../fa/scer_288_2mu.fa --bwt2_idx ../fa/scer_288_2mu --dnase --bin-size &#39;
-200,1000&#39; -c ~/pasteur.config -with-singularity ../hic_latest.sif</code></pre>
+nextflow run nf-core/hic -r 1.2.2 -profile singularity --input &#39;SRR11893084_{1,2}.fastq&#39; --fasta ../fa/scer_288_2mu.fa --bwt2_idx ../fa/scer_288_2mu --dnase --bin-size &#39;200,1000&#39; -c ~/pasteur.config -with-singularity ../hic_latest.sif</code></pre>
 <h2 id="errors-handling"><span class="header-section-number">22</span>
 Errors
 handling<a class="headerlink" href="#errors-handling" title="Link to this heading"></a></h2>
-<p>For the list of error exit status, sse the corresponding
-environnement (slurm for instance).</p>
+<p>For the list of error exit status, see the corresponding environment
+(slurm for instance).</p>
 <h2 id="troubleshootings"><span class="header-section-number">23</span>
 Troubleshootings<a class="headerlink" href="#troubleshootings" title="Link to this heading"></a></h2>
 <p>1) How to run nextflow on maestro and be able to quit the session
 without killing the process ?</p>
-<p>Use Tmux (see protocol )</p>
+<p>Use Tmux (see protocol 145)</p>
 <p>2) How to run the same nextflow on two independent sessions. It seems
-that there is a problem inside the .nexflow folder.</p>
-<p>scope singularity avec cachedir ou NXF_SINGULARITY_CACHEDIR defined
-in the .profile</p>
-<p>This force with an absolute path where nextflow has to seek for
-singularity images. scope singularity with cachedir overrides the
-NXF_SINGULARITY_CACHEDIR variable</p>
+that there is a problem inside the .nextflow folder.</p>
+<p>Use the singularity scope with cacheDir, or NXF_SINGULARITY_CACHEDIR
+defined in the .profile.</p>
+<p>This forces, with an absolute path, where nextflow has to look for
+the singularity images. The cacheDir of the singularity scope overrides
+the NXF_SINGULARITY_CACHEDIR variable.</p>
 <p>3) The variable problem that I still have to deal with Fred in
 nf_column_reorder</p>
 <p>4) The problem with subscribe that I still have to deal with Fred in
 nf_column_reorder</p>
-<p>5) Dockerfile : I suceeded to recover the log of the building process
-(see r extended dockerfile v1.0). But how to recover all the prints?
-Some are missing, notably during compilation of R packages</p>
+<p>5) Dockerfile : I succeeded to recover the log of the building
+process (see r extended dockerfile v1.0). But how to recover all the
+prints? Some are missing, notably during compilation of R packages</p>
 <p>6) In docker, is it important to force the versions to install, in
 order to have a better chance to recreate the same image from the
 dockerfile, if ever the image is lost ?</p>
 <p>7) How to use docker instead of singularity</p>
-<p>J'ai un truc bizarre. Quand je remplace mon engin singularity:</p>
-<p>singularity {</p>
-<p>enabled = true</p>
-<p>autoMounts = true</p>
-<p>cacheDir = 'singularity'</p>
-<p>}</p>
-<p>par</p>
-<p>docker {</p>
-<p>enabled = true</p>
-<p>}</p>
-<p>J'ai le message d'erreur suivant:</p>
-<p>Cannot enable more than one container engine -- Choose either one of:
-docker, singularity</p>
-<p>Alors que je n'ai aboslument plus de mot 'singularity' dans le config
-ou le main file.</p>
-<p>Salut Gael, peut être sur la ligne de commande?</p>
+<p>Weird behavior: when I replace my singularity engine:</p>
+<pre><code>singularity {
+    enabled = true
+    autoMounts = true
+    cacheDir = &#39;singularity&#39;
+}</code></pre>
+<p>by:</p>
+<pre><code>docker {
+    enabled = true
+}</code></pre>
+<p>I get the following error message:</p>
+<pre><code>Cannot enable more than one container engine -- Choose either one of: docker, singularity</code></pre>
+<p>While there is absolutely no more 'singularity' word in the config or
+main file.</p>
+<p>Answer: Hi Gael, maybe on the command line?</p>
 <p>8) Why cache = TRUE is sometimes not respected? Why -resume is not
 respected ?</p>
 <p><a href="https://github.com/nextflow-io/nextflow/issues/1629"
@@ -2786,32 +2944,31 @@ same order:</p>
 <pre><code>  file bam from bowtie2_ch2.concat(q20_ch3, dup_ch1) // warning: several files
   file read_nb from bow_read_nb_ch.concat(q20_read_nb_ch, dup_read_nb_ch)
 
-tuple file(bam), file(readnb) from bowtie2_ch2.combine(bow_read.nb_ch).concat(q20-ch3.combine(q20_read_nb_ch)).concat(dup_ch1.combine(dup_read_nb_ch))</code></pre>
+tuple file(bam), file(readnb) from bowtie2_ch2.combine(bow_read_nb_ch).concat(q20_ch3.combine(q20_read_nb_ch)).concat(dup_ch1.combine(dup_read_nb_ch))</code></pre>
 <p>combine() creates a list and concat() creates a channel</p>
 <p>12) A way to parallelize alientrimmer ?</p>
 <p>trimgalore</p>
-<p>13) Quand je définie ces deux listes:</p>
-<p>categ = ["leading0", "leading16", "lagging0", "lagging16"]</p>
-<p>grep_pattern = ["LEADING_0", "LEADING_16", "LAGGING_0",
-"LAGGING_16"]</p>
-<p>Comment assembler les éléments deux à deux dans l'input de sorte que
-4 parallélization du process ?</p>
-<p>tuple val("categ"), val("grep_pattern") from
-categ.phase(grep_pattern) ne fonctionne pas par exemple.</p>
-<p>tuple val(grep_pattern), val(cat) from grep_pattern.merge(categ)</p>
-<p>Ou</p>
-<p>categ = Channel.from(["leading0", "LEADING_0"], ["leading16",
-"LEADING_16"], …)</p>
-<p>Et tu l’utilises directement:</p>
-<p>Input:</p>
-<p>tuple val(categ), val(grep) from categ</p>
+<p>13) When I define these two lists:</p>
+<pre><code>categ = [&quot;leading0&quot;, &quot;leading16&quot;, &quot;lagging0&quot;, &quot;lagging16&quot;]
+grep_pattern = [&quot;LEADING_0&quot;, &quot;LEADING_16&quot;, &quot;LAGGING_0&quot;, &quot;LAGGING_16&quot;]</code></pre>
+<p>How to assemble the elements two by two in the input, so that the
+process is parallelized 4 times? For instance,
+<code>tuple val("categ"), val("grep_pattern") from categ.phase(grep_pattern)</code>
+does not work.</p>
+<p>Answer:</p>
+<pre><code>tuple val(grep_pattern), val(cat) from grep_pattern.merge(categ)</code></pre>
+<p>Or:</p>
+<pre><code>categ = Channel.from([&quot;leading0&quot;, &quot;LEADING_0&quot;], [&quot;leading16&quot;, &quot;LEADING_16&quot;], …)</code></pre>
+<p>And use it directly:</p>
+<pre><code>input:
+tuple val(categ), val(grep) from categ</code></pre>
 <p>14) Warning: everything written outside of processes and that is not
 channel, will not be detected if modified when -resume is used. Thus, it
-is very dangerous to use such way of writting in nextflow scripts. In
+is very dangerous to use such way of writing in nextflow scripts. In
 other words, only variable that will never change can be written outside
 of channels. Example of mistake with the incrementation of figure
 numbers:</p>
-<pre><code>figure_count = 0 # new variable defined at the beginning of a script
+<pre><code>figure_count = 0 // new variable defined at the beginning of a script
 
 process plot_fivep_filtering_stat {
     label &#39;r_ext&#39; // see the withLabel: bash in the nextflow config file
@@ -2834,8 +2991,11 @@ figure_count = figure_count + 1</code></pre>
 <p>This works as long as -resume is not used. Otherwise, if this process
 is not used, the incrementation below the process is executed but the
 variable is not detected as modified by the processes downstream, even
-is "val figure_count" is added in the input block of downstream
-processes.</p>
+if "val figure_count" is added in the input block of downstream
+processes. Of note, in this example, <code>\$((figure_count + 1))</code>
+is a bash expression: figure_count is used there as a bash variable, not
+as the nextflow variable, which is why its modification is not detected
+(see point 5 of section <a href="#warnings">Warnings</a>).</p>
 <p>15) Can I hard delete a file that went into a channel once I do not
 need it anymore to save space in the work dir (to avoid crash due to
 lack of space) ?</p>
@@ -2848,21 +3008,20 @@ option of nextflow run</p>
 <p>In the process that is not using the cache, check if an output file
 name has the same name than an input file name. If yes, that will
 explain the problem.</p>
-<p>17) Warning this the file names</p>
+<p>17) Warning with the file names</p>
 <p>In each process, never use an output file name identical to an input
 file name. Otherwise :</p>
 <p>1- see above the problem of cache</p>
-<p>2- an input fiel can be directly sent into a output channel.
+<p>2- an input file can be directly sent into an output channel.
 Example:</p>
-<p>input:</p>
-<p>file pos from orient_ch1 // with the name test.pos</p>
-<p>output:</p>
-<p>file "${pos.baseName}_.pos" into pos_ch1 // the test.pos is sent into
-the pos_ch1 channel</p>
+<pre><code>input:
+file pos from orient_ch1 // with the name test.pos
+output:
+file &quot;${pos.baseName}_.pos&quot; into pos_ch1 // the test.pos is sent into the pos_ch1 channel</code></pre>
 <p>This example is not a good practice because it either mean that an
 input file has been modified in a process without name change or because
 a file has been directly sent into a channel without processing (it is
-better to stay in a channel in taht case)</p>
+better to stay in a channel in that case)</p>
 <h3 id="slow-parallelization-in-wsl2"><span
 class="header-section-number">23.1</span> Slow parallelization in
 WSL2<a class="headerlink" href="#slow-parallelization-in-wsl2" title="Link to this heading"></a></h3>
@@ -2872,8 +3031,8 @@ the .wslconfig file.</p>
 class="header-section-number">23.2</span> How to deal with replacement
 in
 awk<a class="headerlink" href="#how-to-deal-with-replacement-in-awk" title="Link to this heading"></a></h3>
-<p>In the line highlighted in yellow is an example of how to replace
-square brackets or single quote, written in a process.</p>
+<p>The gsub() line below is an example of how to replace square brackets
+or single quotes, written in a process.</p>
 <pre><code>    script:
     &quot;&quot;&quot;
     #!/bin/bash -ue
@@ -2913,7 +3072,8 @@ found<a class="headerlink" href="#r-command-not-found" title="Link to this headi
 <pre><code>Command error:
   /mnt/c/Users/Gael/Documents/Git_projects/ig_clustering/bin/tree_vizu.R: line 1: $&#39;\r&#39;: command not found</code></pre>
 <p>Solution:</p>
-<p>Open the script file using notepad+ and remove all the CR (\r).</p>
+<p>Open the script file using Notepad++ and remove all the CR (\r), or
+in Linux: <code>sed -i 's/\r$//' tree_vizu.R</code>.</p>
 <h3 id="weird-behavior-of-collectfile"><span
 class="header-section-number">23.5</span> weird behavior of
 collectFile()<a class="headerlink" href="#weird-behavior-of-collectfile" title="Link to this heading"></a></h3>

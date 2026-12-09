@@ -75,17 +75,22 @@ and genetics</span></p>
           <div itemprop="articleBody">
 <!--content-start-->
 <h1 class="page-title">Java</h1>
-<p class="protocol-meta"><span>Protocol 165</span><span>revision 0</span><span>last update 2026-11-21</span></p>
+<p class="protocol-meta"><span>Protocol 165</span><span>revision 0</span><span>last update 2026-11-25</span></p>
 <h2 id="java-development-kit-jdk-distributions"><span
 class="header-section-number">1</span> Java Development Kit (JDK)
 Distributions<a class="headerlink" href="#java-development-kit-jdk-distributions" title="Link to this heading"></a></h2>
+<p>Eclipse Temurin (Adoptium): default of SDKMAN (identifiers ending
+with -tem).</p>
 <p>Amazon Corretto.</p>
 <p>Azul Platform Core (Zulu)</p>
 <p>Oracle Java Downloads.</p>
 <p>Microsoft Build of OpenJDK.</p>
 <p>SAPMachine.</p>
 <p>Azul Platform Prime (Zing)</p>
-<p>Oracle uses sdk management.</p>
+<p>Most of them, Oracle's included (but not Zing), can be installed with
+SDKMAN (<code>sdk list java</code>, see below).</p>
+<p>Long-term support (LTS) versions: 8, 11, 17, 21 and 25 (September
+2025). Last version in November 2026: 27.</p>
 <h2 id="installation"><span class="header-section-number">2</span>
 Installation<a class="headerlink" href="#installation" title="Link to this heading"></a></h2>
 <h3 id="linux-and-wsl2"><span class="header-section-number">2.1</span>
@@ -99,8 +104,8 @@ WSL2<a class="headerlink" href="#linux-and-wsl2" title="Link to this heading"></
 sudo update-alternatives --config java # if several versions of java are installed with apt-get, select the right one</code></pre>
 <p>Java install (sdk management):</p>
 <pre><code>sudo apt install unzip zip
-curl -s &quot;https://get.sdkman.io&quot; | bash # install sdk and the last version of java
-# source &quot;$HOME/.sdkman/bin/sdkman-init.sh&quot; # optional</code></pre>
+curl -s &quot;https://get.sdkman.io&quot; | bash # install sdk only (in ~/.sdkman, and adds its init line in ~/.bashrc); java is installed below
+# source &quot;$HOME/.sdkman/bin/sdkman-init.sh&quot; # instead of opening a new session</code></pre>
 <p>Close the Linux session and open a new one.</p>
 <pre><code>sdk install java # default version (25.0.5.1+2-tem, i.e., Temurin 25, in November 2026)</code></pre>
 <p>Install another version next to the default one (example: Java 21 for
@@ -109,21 +114,31 @@ nextflow 24.10.4, see <a href="152-dsl2.html#linux-and-wsl2">protocol
 <pre><code>sdk list java # available versions: identifier in the last column, installed ones marked by *, the default one by &gt;
 sdk install java 21.0.13.0+9-tem # answer n to &quot;Do you want java 21.0.13.0+9-tem to be set as default? (Y/n)&quot;
 ls -la ~/.sdkman/candidates/java # installed versions (current is the default one)</code></pre>
+<p>The identifiers change at each update and the former ones are removed
+(on 2026-11-24, <code>sdk list java</code> already shows
+<code>21.0.13.1+2-tem</code> instead of <code>21.0.13.0+9-tem</code>):
+take the one shown by <code>sdk list java</code>, and the name of the
+installed folder in NXF_JAVA_HOME below.</p>
 <p>Then, either use it in the current terminal only:</p>
 <pre><code>sdk use java 21.0.13.0+9-tem</code></pre>
 <p>or give its folder to the tool that needs it, for instance to
 nextflow (the default java is unchanged for the rest):</p>
 <pre><code>export NXF_JAVA_HOME=&quot;$HOME/.sdkman/candidates/java/21.0.13.0+9-tem&quot; # add this line at the end of the ~/.bashrc file to keep it</code></pre>
 <p>Java install (classic management):</p>
-<pre><code>sudo apt-get install openjdk-&lt;version&gt;-jdk</code></pre>
+<pre><code>sudo apt-get install openjdk-&lt;version&gt;-jdk # &lt;version&gt;: 8, 11, 17, 21 or 25 in Ubuntu 26.04</code></pre>
 <h3 id="macos"><span class="header-section-number">2.2</span>
 MacOS<a class="headerlink" href="#macos" title="Link to this heading"></a></h3>
 <p>Check Java version:</p>
-<pre><code>java -version # Check that java 8 to 18 is installed</code></pre>
-<p>Java install:</p>
-<p><a
-href="https://download.oracle.com/java/17/latest/jdk-17_macos-x64_bin.tar.gz"
-class="uri">https://download.oracle.com/java/17/latest/jdk-17_macos-x64_bin.tar.gz</a></p>
+<pre><code>java -version # check that the version is in the range required by the tool (for instance Java 17 to 26 for nextflow 26.10.x, see protocol 152)</code></pre>
+<p>Java install: either SDKMAN, as for Linux above (it also works on
+macOS), or an installer: Temurin <a
+href="https://adoptium.net/temurin/releases/?os=mac"
+class="uri">https://adoptium.net/temurin/releases/?os=mac</a>, or Oracle
+JDK 25 <a
+href="https://download.oracle.com/java/25/latest/jdk-25_macos-aarch64_bin.tar.gz"
+class="uri">https://download.oracle.com/java/25/latest/jdk-25_macos-aarch64_bin.tar.gz</a>
+(aarch64 for Apple silicon Macs, x64 instead of aarch64 for Intel Macs).
+The former link of Oracle JDK 17 no longer works.</p>
 <p>Then open the terminal and check the Java version again.</p>
 <p>If several versions are installed, it is possible to select the
 appropriate version like this:</p>
@@ -138,17 +153,17 @@ version<a class="headerlink" href="#java-install-of-an-old-version" title="Link 
 <h3 id="apt-get"><span class="header-section-number">3.1</span>
 apt-get<a class="headerlink" href="#apt-get" title="Link to this heading"></a></h3>
 <p>1) Select the Java Version installed:</p>
-<pre><code>sudo update-alternatives --config java # if several versions of java are installed, select v17 # display only le active java version all java version are installed with sdk</code></pre>
+<pre><code>sudo update-alternatives --config java # if several versions of java are installed, select v17 # displays only the versions installed with apt-get, not those installed with sdk (see below)</code></pre>
 <p>2) Check Available Versions to install</p>
 <pre><code>apt list -a &quot;openjdk*&quot;</code></pre>
 <p>3) Once you identify the version you want, you can install it using
 the apt-get command. Replace &lt;version&gt; with the desired version
 number.</p>
 <pre><code>sudo apt-get install openjdk-&lt;version&gt;-jdk</code></pre>
-<p>For example, if you want to install Java 8: sudo apt-get install
-openjdk-8-jdk</p>
+<p>For example, if you want to install Java 8:
+<code>sudo apt-get install openjdk-8-jdk</code></p>
 <p>4) Select the Java Version:</p>
-<pre><code>sudo update-alternatives --config java # if several versions of java are installed, select v17 # display only le active java version all java versions are installed with sdk</code></pre>
+<pre><code>sudo update-alternatives --config java # if several versions of java are installed, select v17 # displays only the versions installed with apt-get, not those installed with sdk (see below)</code></pre>
 <h3 id="sdk"><span class="header-section-number">3.2</span>
 sdk<a class="headerlink" href="#sdk" title="Link to this heading"></a></h3>
 <p>If you haven't installed SDKMAN yet, you can install it using the
@@ -164,8 +179,10 @@ those installed:</p>
 versions.</p>
 <p>Install OpenJDK 11:</p>
 <pre><code>sdk install java 11.0.22-amzn</code></pre>
-<p>Replace 11.0.12-amzn with the specific version you want to
-install.</p>
+<p>Replace 11.0.22-amzn with the identifier of the version you want to
+install (last column of <code>sdk list java</code>): the former
+identifiers are removed at each update, for instance Amazon Corretto 11
+is <code>11.0.33.1.1-amzn</code> on 2026-11-24.</p>
 <p>List the path and the version of java installed, and the default
 one:</p>
 <pre><code>ls -la /home/gmillot/.sdkman/candidates/java</code></pre>
@@ -183,19 +200,25 @@ management<a class="headerlink" href="#sdk-versus-apt-get-management" title="Lin
 <p>This explains why</p>
 <pre><code>sudo update-alternatives --config java</code></pre>
 <p>does not return all the installed versions of java, but only those
-using apt-get and the active java version, even installed by sdk.</p>
+installed with apt-get (registered in the alternatives system), not
+those installed with sdk. The java used is the first one found in the
+PATH: sdk puts <code>~/.sdkman/candidates/java/current/bin</code> first,
+so check with <code>which java</code> and
+<code>java -version</code>.</p>
 <p>If sudo update-alternatives --config java is showing only Java 11 and
 not Java 17, it means that the Java 17 installation may not have been
 registered with the alternatives system. To resolve this, you can
 manually add the Java 17 installation to the alternatives. Assuming
 OpenJDK 17 is installed in the /usr/lib/jvm/openjdk-17 directory, you
 can follow these steps:</p>
+<pre><code>sudo update-alternatives --install /usr/bin/java java /usr/lib/jvm/openjdk-17/bin/java 1 # link, name, path of the java to add, priority
+sudo update-alternatives --config java # then select it</code></pre>
 <p>To handle OpenJDK 17 installed with SDKMAN, you can use the sdk
 command to set the default Java version. List all available versions
 managed by SDKMAN:</p>
 <pre><code>sdk list java</code></pre>
 <p>Set OpenJDK 17 as the default version:</p>
-<pre><code>sdk default java 17.0.6-amzn</code></pre>
+<pre><code>sdk default java 17.0.6-amzn # identifier of an installed version (see ls -la ~/.sdkman/candidates/java)</code></pre>
 <!--content-end-->
           </div>
         </div>

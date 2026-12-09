@@ -76,19 +76,22 @@ workflows</li>
           <div itemprop="articleBody">
 <!--content-start-->
 <h1 class="page-title">Nextflow DSL2</h1>
-<p class="protocol-meta"><span>Protocol 152</span><span>revision 0</span><span>last update 2026-11-23</span><span class="draft-flag">draft</span></p>
+<p class="protocol-meta"><span>Protocol 152</span><span>revision 0</span><span>last update 2026-11-25</span><span class="draft-flag">draft</span></p>
 <h2 id="documentations"><span class="header-section-number">1</span>
 Documentations<a class="headerlink" href="#documentations" title="Link to this heading"></a></h2>
-<p><a href="https://www.nextflow.io/docs/latest/dsl2.html"
-class="uri">https://www.nextflow.io/docs/latest/dsl2.html</a></p>
+<p><a href="https://docs.seqera.io/nextflow/"
+class="uri">https://docs.seqera.io/nextflow/</a></p>
 <p><a href="https://carpentries-incubator.github.io/workflows-nextflow/"
 class="uri">https://carpentries-incubator.github.io/workflows-nextflow/</a></p>
 <p><a
 href="http://www.ens-lyon.fr/LBMC/intranet/services-communs/pole-bioinformatique/bioinfoclub_list/nextflow-dsl2-laurent-modolo"
-class="uri">http://www.ens-lyon.fr/LBMC/intranet/services-communs/pole-bioinformatique/bioinfoclub_list/nextflow-dsl2-laurent-modolo</a></p>
+class="uri">http://www.ens-lyon.fr/LBMC/intranet/services-communs/pole-bioinformatique/bioinfoclub_list/nextflow-dsl2-laurent-modolo</a>
+(page removed, no archived copy)</p>
 <p>Pro and con of Nextflow, comparison with snakemake:</p>
-<p><a href="https://flowdeploy.com/blog"
-class="uri">https://flowdeploy.com/blog</a></p>
+<p><a
+href="https://web.archive.org/web/20231209005335/https://flowdeploy.com/blog"
+class="uri">https://web.archive.org/web/20231209005335/https://flowdeploy.com/blog</a>
+(archived copy: the flowdeploy.com site is gone)</p>
 <p><a
 href="https://medium.com/@MarinaBioinfoStarter/bioinformatics-tools-nextflow-snakemake-how-they-are-integrated-with-ci-cd-pipeline-c9f02781ccf7"
 class="uri">https://medium.com/@MarinaBioinfoStarter/bioinformatics-tools-nextflow-snakemake-how-they-are-integrated-with-ci-cd-pipeline-c9f02781ccf7</a></p>
@@ -111,9 +114,9 @@ class="uri">https://en.wikipedia.org/wiki/Domain-specific_language</a></td>
 </tr>
 <tr>
 <td>DSL2</td>
-<td>Version 2 of Nextflow. See <a
-href="https://www.nextflow.io/blog/2020/dsl2-is-here.html"
-class="uri">https://www.nextflow.io/blog/2020/dsl2-is-here.html</a></td>
+<td>Version 2 of the Nextflow DSL. See <a
+href="https://seqera.io/blog/dsl2-is-here/"
+class="uri">https://seqera.io/blog/dsl2-is-here/</a></td>
 </tr>
 <tr>
 <td>nf</td>
@@ -130,8 +133,7 @@ works<a class="headerlink" href="#very-important-to-understand-how-nextflow-work
 class="header-section-number">3.1</span> Names of the
 files<a class="headerlink" href="#names-of-the-files" title="Link to this heading"></a></h3>
 <p>The nextflow pipeline file is named by default main.nf.</p>
-<p>The nextflow config file must are named by default
-nextflow.config.</p>
+<p>The nextflow config file is named by default nextflow.config.</p>
 <p>It is possible to modify these two names. But it will not work if the
 idea is to work from a distant repository (see section <a
 href="136-nextflow-dsl1.html#precision-when-running-a-distant-nextflow-file">Precision
@@ -139,7 +141,7 @@ when running a distant nextflow file</a> of protocol 136).</p>
 <h3 id="work-folders"><span class="header-section-number">3.2</span>
 work
 folders<a class="headerlink" href="#work-folders" title="Link to this heading"></a></h3>
-<p>Nextflow create a folder for each process of the .nf file (or each
+<p>Nextflow creates a folder for each process of the .nf file (or each
 parallelization of each process) in the work directory. For instance,
 <em>00/5bf63033e13094f180fe69c583ce3c</em>. Then, everything of the
 process is performed in this folder, which becomes the working
@@ -148,20 +150,20 @@ are imported. For the files, a <u>symbolic link</u> is created pointing
 to the initial file (in another folder of the work directory, or in a
 dataset folder). All the new files are created here. If publishDir is
 used, then the files referenced in OUTPUT are <u>copy/paste</u> into the
-designed publishDir folder.</p>
+designated publishDir folder.</p>
 <h3 id="symbolic-links"><span class="header-section-number">3.3</span>
 symbolic
 links<a class="headerlink" href="#symbolic-links" title="Link to this heading"></a></h3>
 <p>Warning, because of the symbolic links, every imported file that is
 modified by the process is not only modified in the work folder but also
-were the link point, meaning that initial input data can be modifed
-!</p>
+where the link points, meaning that initial input data can be
+modified!</p>
 <p>To prevent that:</p>
 <p>1) always use input files that are "write" protected (read and
 execute only).</p>
 <p>2) Copy the input file in the process before working:</p>
 <pre><code>input:
-file fs
+path fs
 
 script:
 &quot;&quot;&quot;
@@ -178,7 +180,7 @@ option<a class="headerlink" href="#the-resume-option" title="Link to this headin
 <p>A strong advantage of nextflow is to rerun the pipeline using the
 <code>-resume</code> option of the <code>run</code> command. In such
 case, all the processes that are <code>cache 'true'</code> are not run
-but linked to the previous same process execution, which save lots of
+but linked to the previous same process execution, which saves lots of
 time!</p>
 <p>However, all the variables of the .config used in the process must be
 declared in the input section of the process. Otherwise, nextflow will
@@ -196,11 +198,15 @@ a <code>cache 'true'</code> process using a variable modified in the
 .config file.</p>
 <h2 id="installation"><span class="header-section-number">4</span>
 Installation<a class="headerlink" href="#installation" title="Link to this heading"></a></h2>
-<p><span class="red">update using DSL1</span></p>
+<p><a href="https://docs.seqera.io/nextflow/install"
+class="uri">https://docs.seqera.io/nextflow/install</a></p>
 <p><a href="https://www.nextflow.io/"
 class="uri">https://www.nextflow.io/</a></p>
-<p>The best is to install in our home/bin/ the nextflow software and
-dependencies (java and singularity).</p>
+<p>Nextflow is a single file, the <code>nextflow</code> launcher (it
+downloads the program, a jar file, into ~/.nextflow/framework), to put
+in a folder of the PATH: /usr/local/bin below, $HOME/.local/bin in the
+official documentation. Dependencies: java and apptainer (formerly
+singularity).</p>
 <h3 id="local-linux-kernel"><span
 class="header-section-number">4.1</span> Local Linux
 kernel<a class="headerlink" href="#local-linux-kernel" title="Link to this heading"></a></h3>
@@ -221,11 +227,23 @@ nextflow version only accepts a range of Java versions:</p>
 </thead>
 <tbody>
 <tr>
+<td>20.10.0 (DSL1)</td>
+<td>8 to 15</td>
+</tr>
+<tr>
 <td>24.10.x</td>
 <td>11 to 23</td>
 </tr>
 <tr>
-<td>26.10.x</td>
+<td>25.04.x</td>
+<td>17 to 24</td>
+</tr>
+<tr>
+<td>25.10.x</td>
+<td>17 to 25</td>
+</tr>
+<tr>
+<td>26.04.x, 26.10.x</td>
 <td>17 to 26</td>
 </tr>
 </tbody>
@@ -238,7 +256,7 @@ compatible java next to it (see <a
 href="165-java.html#linux-and-wsl2">protocol 165</a>) and give it to
 nextflow only, with the NXF_JAVA_HOME variable, before installing and
 running nextflow:</p>
-<pre><code>export NXF_JAVA_HOME=&quot;$HOME/.sdkman/candidates/java/21.0.13.0+9-tem&quot; # java used by nextflow only, the default java is unchanged</code></pre>
+<pre><code>export NXF_JAVA_HOME=&quot;$HOME/.sdkman/candidates/java/21.0.13.0+9-tem&quot; # java used by nextflow only, the default java is unchanged (folder names of the installed versions: ls ~/.sdkman/candidates/java)</code></pre>
 <p>Add this line at the end of the ~/.bashrc file to set it in every new
 terminal (see <a href="140-wsl2-linux-on-windows.html#bashrc">protocol
 140</a> for the .bashrc file).</p>
@@ -251,15 +269,20 @@ nextflow -version # must display version 24.10.4</code></pre>
 <code>sudo mv</code> above. Example:</p>
 <pre><code>nextflow -version # version of the installed nextflow, for instance 26.10.6
 sudo mv /usr/local/bin/nextflow /usr/local/bin/nextflow-26.10.6 # this version is then run with the nextflow-26.10.6 command</code></pre>
-<p><span class="red">Warning</span>: nextflow 26.04 and later use the
-strict syntax by default, which refuses the code of many pipelines
-written before (for instance repertoire_profiler). For these pipelines,
-use nextflow 24.10.4, or run the recent version with the former
-syntax:</p>
-<pre><code>export NXF_SYNTAX_PARSER=v1 # v2 (strict syntax) by default</code></pre>
+<p>Warning: nextflow 26.04 and later use the strict syntax (v2 parser)
+by default, which refuses the code of many pipelines written before (for
+instance repertoire_profiler). For these pipelines, use nextflow
+24.10.4, or run the recent version with the former syntax (legacy v1
+parser, deprecated since 26.04 and to be removed in a future
+version):</p>
+<pre><code>export NXF_SYNTAX_PARSER=v1 # v2 (strict syntax) by default since 26.04 (v1 by default in 25.04 and 25.10)</code></pre>
+<p><code>nextflow lint main.nf</code> (nextflow 25.04 and later) lists
+the code refused by the strict syntax. See <a
+href="https://docs.seqera.io/nextflow/strict-syntax"
+class="uri">https://docs.seqera.io/nextflow/strict-syntax</a>.</p>
 <p>Last version of Nextflow install:</p>
 <pre><code>sudo chmod 777 /usr/local
-sudo chmod 777 /usr/local/bin
+sudo chmod 777 /usr/local/bin # lets nextflow self-update replace the nextflow file later without sudo (see Upgrade)
 cd /usr/local/bin
 sudo curl -s https://get.nextflow.io | bash
 chmod 777 nextflow</code></pre>
@@ -272,11 +295,8 @@ href="135-apptainer.html">protocol 135</a>.</p>
 <h4 id="macos"><span class="header-section-number">4.1.2</span>
 MacOS<a class="headerlink" href="#macos" title="Link to this heading"></a></h4>
 <p>Check Java version:</p>
-<pre><code>java -version # Check that java 11 to 18 is installed</code></pre>
-<p>Java install:</p>
-<p><a
-href="https://download.oracle.com/java/17/latest/jdk-17_macos-x64_bin.tar.gz"
-class="uri">https://download.oracle.com/java/17/latest/jdk-17_macos-x64_bin.tar.gz</a></p>
+<pre><code>java -version # check that the version is in the range required by nextflow (see the table in Linux and WSL2 above)</code></pre>
+<p>Java install: see <a href="165-java.html#macos">protocol 165</a>.</p>
 <p>Then open the terminal and check the Java version again.</p>
 <p>If several versions are installed, it is possible to select the
 appropriate version like this:</p>
@@ -302,6 +322,10 @@ nextflow # should display options</code></pre>
 href="135-apptainer.html">protocol 135</a>.</p>
 <h3 id="cluster"><span class="header-section-number">4.2</span>
 Cluster<a class="headerlink" href="#cluster" title="Link to this heading"></a></h3>
+<p>Obsolete: sonic, below, is the former Pasteur cluster. On maestro,
+nextflow and its dependencies are modules, for instance
+<code>module load java/13.0.2 apptainer/1.3.5 nextflow/24.10.3</code>
+(<code>module avail nextflow</code> lists the installed versions).</p>
 <p>Connect to sonic.</p>
 <p>Then</p>
 <pre><code>cd $ZEUSHOME
@@ -328,49 +352,69 @@ sudo mv nextflow /usr/local/bin/</code></pre>
 class="header-section-number">4.4</span> Installation of DSL1 together
 with DSL2 already
 installed<a class="headerlink" href="#installation-of-dsl1-together-with-dsl2-already-installed" title="Link to this heading"></a></h3>
-<p>Of note, java 11 works for both DSL1 and DSL2, but when using DSL2,
-is is better to use the last compatible java version for security
+<p>Of note, java 11 works for both nextflow 20.10.0 (DSL1) and nextflow
+24.10.x (DSL2), but not for nextflow 25.04 and later (Java 17 minimum,
+see the table in <a href="#linux-and-wsl2">Linux and WSL2</a>). With
+these recent versions, use instead nextflow 22.10.8 for DSL1 (last
+version running DSL1, Java 8 to 18): Java 17 then works for both (see <a
+href="136-nextflow-dsl1.html#installation">protocol 136</a>). When using
+DSL2, it is better to use the last compatible java version for security
 reasons.</p>
 <h4 id="classic-way"><span class="header-section-number">4.4.1</span>
 classic
 way<a class="headerlink" href="#classic-way" title="Link to this heading"></a></h4>
-<p>When nextflow (DSL2 only is already installed):</p>
+<p>When nextflow (DSL2 only) is already installed:</p>
 <pre><code>wget -qO nextflow https://github.com/nextflow-io/nextflow/releases/download/v20.10.0/nextflow # replace 20.10.0 by the desired version
+chmod +x nextflow
 sudo mv nextflow /usr/local/bin/nextflow-dsl1
 nextflow-dsl1 -v</code></pre>
 <p>Then to use the old version of nextflow (DSL1):</p>
-<pre><code>sdk default java 11.0.22-amzn #see protocol 165 for java
+<pre><code>sdk default java 11.0.33.1.1-amzn # see protocol 165 for java; identifiers change at each update: take the one shown by sdk list java
 nextflow-dsl1 run main.nf</code></pre>
-<p>To use the nex DSL2 version of nextflow:</p>
-<pre><code>sdk default java 11.0.22-amzn #see protocol 165 for java
-nextflow-dsl1 run main.nf</code></pre>
+<p>If NXF_JAVA_HOME is set (see <a href="#linux-and-wsl2">Linux and
+WSL2</a>), it overrides the java chosen with sdk: give a java of the
+range on the command line instead, for instance
+<code>NXF_JAVA_HOME="$HOME/.sdkman/candidates/java/11.0.33.1.1-amzn" nextflow-dsl1 run main.nf</code>.</p>
+<p>To use the new DSL2 version of nextflow:</p>
+<pre><code>sdk default java 21.0.13.0+9-tem # java in the range of the installed DSL2 version (see the table in Linux and WSL2), identifier from sdk list java
+nextflow run main.nf</code></pre>
 <h4 id="sdk-management"><span class="header-section-number">4.4.2</span>
 sdk
 management<a class="headerlink" href="#sdk-management" title="Link to this heading"></a></h4>
+<p>Does not work in 2026: nextflow is not an SDKMAN candidate (absent
+from <a href="https://sdkman.io/sdks"
+class="uri">https://sdkman.io/sdks</a>), so
+<code>sdk install nextflow</code> is refused. Use the classic way above,
+or the NXF_VER variable (see <a
+href="#using-environment-variables">Using Environment
+Variables</a>).</p>
 <p>Install SDKMAN if you haven't installed it yet.</p>
 <pre><code>curl -s &quot;https://get.sdkman.io&quot; | bash
 source &quot;$HOME/.sdkman/bin/sdkman-init.sh&quot;</code></pre>
 <p>Install the versions of Nextflow you want. For instance, if you want
-to install Nextflow 20.10.0 and 21.04.0, you would run the following
-commands:</p>
+to install Nextflow 20.10.0 and 23.04.4.5881, you would run the
+following commands:</p>
 <pre><code>sdk install nextflow 20.10.0
 sdk install nextflow 23.04.4.5881</code></pre>
 <p>Set the desired Nextflow version as the default. For instance, to set
 20.10.0 as the default, you would run:</p>
 <pre><code>sdk default java 11.0.22-amzn #see protocol 165 for java
 sdk default nextflow 20.10.0 # or sdk use nextflow 20.10.0</code></pre>
-<pre><code>sdk default java 11.0.22-amzn #see protocol 165 for java
-sdk default nextflow 20.10.0 # or sdk use nextflow 20.10.0</code></pre>
 <h2 id="upgrade"><span class="header-section-number">5</span>
 Upgrade<a class="headerlink" href="#upgrade" title="Link to this heading"></a></h2>
-<pre><code>nextflow -self-update</code></pre>
-<p>Update the version where it is already installed.</p>
-<p><span class="red">Warning</span>: <code>-self-update</code> always
-installs the last version, even when the installed nextflow is a
-specific version (for instance 24.10.4, installed as above for a
-pipeline that requires it). To change for another specific version,
-install it as explained in <a href="#linux-and-wsl2">Linux and
-WSL2</a>.</p>
+<pre><code>nextflow self-update # or nextflow -self-update</code></pre>
+<p>Update the version where it is already installed: the nextflow file
+that is run (for instance /usr/local/bin/nextflow) is replaced by the
+one of the last version, which fails if the user cannot write in its
+folder (see the chmod 777 of the last version install in <a
+href="#linux-and-wsl2">Linux and WSL2</a>).</p>
+<p>Warning: <code>self-update</code> always installs the last stable
+version (the last edge version with NXF_EDGE=1), even when the installed
+nextflow is a specific version (for instance 24.10.4, installed as above
+for a pipeline that requires it), and even when NXF_VER is set (ignored
+by this command, but still used by the next ones). To change for another
+specific version, install it as explained in <a
+href="#linux-and-wsl2">Linux and WSL2</a>.</p>
 <h2 id="switch-between-different-versions-of-nextflow"><span
 class="header-section-number">6</span> Switch between different versions
 of
@@ -389,7 +433,11 @@ version for a particular session. For example:</p>
 <pre><code>export NXF_VER=20.10.0
 nextflow run your_workflow.nf</code></pre>
 <p>This will set the Nextflow version to 20.10.0 for the current
-terminal session.</p>
+terminal session. The java must be accepted by the launcher and by the
+selected version (see the table in <a href="#linux-and-wsl2">Linux and
+WSL2</a>): for instance, NXF_VER=20.10.0 needs Java 8 to 15, which the
+launcher of nextflow 24.10.x accepts, but not the launcher of 25.04 and
+later (Java 17 or later whatever NXF_VER).</p>
 <h2 id="warning-efficiency-of-dsl2"><span
 class="header-section-number">7</span> Warning: efficiency of
 DSL2<a class="headerlink" href="#warning-efficiency-of-dsl2" title="Link to this heading"></a></h2>
@@ -401,10 +449,15 @@ for each job.</p>
 <h2 id="dsl1-or-dsl2-by-default"><span
 class="header-section-number">8</span> DSL1 or DSL2 by
 default<a class="headerlink" href="#dsl1-or-dsl2-by-default" title="Link to this heading"></a></h2>
-<p>As of version 22.03.0-edge Nextflow defaults to DSL 2 if no version
-is specified explicitly. You can restore the previous behavior setting
-in into your environment the following variable:</p>
+<p>As of version 22.03.0-edge Nextflow defaults to DSL2 if no version is
+specified explicitly. Up to nextflow 22.10.x, the previous behavior can
+be restored by setting the following variable in the environment:</p>
 <pre><code>export NXF_DEFAULT_DSL=1</code></pre>
+<p>DSL1 was removed in 22.12.0-edge (first stable version without DSL1:
+23.04.0) and NXF_DEFAULT_DSL is deprecated since 25.04: DSL1 pipelines
+need nextflow 22.10.x or older (see <a
+href="#installation-of-dsl1-together-with-dsl2-already-installed">Installation
+of DSL1 together with DSL2 already installed</a>).</p>
 <p>See section <a href="#dsl1-and-dsl2">DSL1 and DSL2</a>.</p>
 <h2 id="nexflow-usage"><span class="header-section-number">9</span>
 nexflow
@@ -412,9 +465,13 @@ usage<a class="headerlink" href="#nexflow-usage" title="Link to this heading"></
 <h3 id="dsl1-and-dsl2"><span class="header-section-number">9.1</span>
 DSL1 and
 DSL2<a class="headerlink" href="#dsl1-and-dsl2" title="Link to this heading"></a></h3>
-<p>Always start a .nf script by:</p>
+<p>Before nextflow 22.03.0-edge (DSL1 by default), start a DSL2 .nf
+script by:</p>
 <pre><code>nextflow.enable.dsl=2</code></pre>
-<p>With value 1 or 2 depending on the desired DSL.</p>
+<p>With value 1 or 2 depending on the desired DSL. Since 22.03.0-edge
+this line is optional (DSL2 by default), value 1 is refused since
+22.12.0-edge (DSL1 removed), and the nextflow.enable.dsl feature flag is
+deprecated since 25.04.</p>
 <h3 id="commands"><span class="header-section-number">9.2</span>
 Commands<a class="headerlink" href="#commands" title="Link to this heading"></a></h3>
 <div class="wy-table-responsive">
@@ -450,7 +507,8 @@ Commands<a class="headerlink" href="#commands" title="Link to this heading"></a>
 </tr>
 <tr>
 <td>kuberun</td>
-<td>Execute a workflow in a Kubernetes cluster (experimental)</td>
+<td>Execute a workflow in a Kubernetes cluster (experimental; removed in
+26.11.0-edge)</td>
 </tr>
 <tr>
 <td>list</td>
@@ -479,6 +537,11 @@ Commands<a class="headerlink" href="#commands" title="Link to this heading"></a>
 </tbody>
 </table>
 </div>
+<p>Other commands of nextflow 26.10 (<code>nextflow -h</code>): auth,
+fs, inspect, launch, lineage, lint (25.04 and later: checks scripts and
+config files against the strict syntax), logfile, module, plugin,
+secrets. See <a href="https://docs.seqera.io/nextflow/reference/cli"
+class="uri">https://docs.seqera.io/nextflow/reference/cli</a>.</p>
 <p>Example:</p>
 <pre><code>nextflow run main.nf</code></pre>
 <h3 id="main-options"><span class="header-section-number">9.3</span>
@@ -505,7 +568,8 @@ options<a class="headerlink" href="#main-options" title="Link to this heading"><
 </tr>
 <tr>
 <td>-d, -dockerize</td>
-<td>Launch nextflow via Docker (experimental)</td>
+<td>Launch nextflow via Docker (experimental; removed in
+23.09.0-edge)</td>
 </tr>
 <tr>
 <td>-h</td>
@@ -556,7 +620,7 @@ repository</td>
 </tr>
 <tr>
 <td>-name</td>
-<td>Assign a mnemonic name to the run pipeline</td>
+<td>Assign a mnemonic name to the pipeline run</td>
 <td></td>
 </tr>
 <tr>
@@ -572,8 +636,8 @@ be re-executed</td>
 <tr>
 <td>-r, -revision</td>
 <td>Revision of the project to run (either a git branch, tag or commit
-SHA</td>
-<td>number)</td>
+SHA number)</td>
+<td></td>
 </tr>
 <tr>
 <td>-test</td>
@@ -582,13 +646,15 @@ SHA</td>
 </tr>
 <tr>
 <td>-N, -with-notification</td>
-<td>Send a notification email on workflow completion to the
-specified</td>
-<td>recipients</td>
+<td>Send a notification email on workflow completion to the specified
+recipients</td>
+<td></td>
 </tr>
 <tr>
 <td>-with-weblog</td>
-<td>Send workflow status messages via HTTP to target URL</td>
+<td>Send workflow status messages via HTTP to target URL (no effect
+since 26.10, only a warning: add the nf-weblog plugin to the config
+instead)</td>
 <td></td>
 </tr>
 <tr>
@@ -604,9 +670,8 @@ specified</td>
 <h2 id="basic-description"><span class="header-section-number">10</span>
 Basic
 description<a class="headerlink" href="#basic-description" title="Link to this heading"></a></h2>
-<p>See <a
-href="https://www.nextflow.io/docs/latest/process.html?highlight=tuple"
-class="uri">https://www.nextflow.io/docs/latest/process.html?highlight=tuple</a></p>
+<p>See <a href="https://docs.seqera.io/nextflow/process"
+class="uri">https://docs.seqera.io/nextflow/process</a></p>
 <p><img src="../md/img/152-dsl2/image2.png" style="width:61.0%"
 loading="lazy" /></p>
 <p>Nextflow is a DSL (see section <a href="#acronyms">Acronyms</a>).</p>
@@ -615,9 +680,8 @@ loading="lazy" /></p>
 <p><a href="https://www.nature.com/articles/s41592-021-01254-9"
 class="uri">https://www.nature.com/articles/s41592-021-01254-9</a></p>
 <p>Nextflow uses the Groovy language.</p>
-<p><a
-href="https://www.nextflow.io/docs/latest/script.html#language-basics"
-class="uri">https://www.nextflow.io/docs/latest/script.html#language-basics</a></p>
+<p><a href="https://docs.seqera.io/nextflow/script"
+class="uri">https://docs.seqera.io/nextflow/script</a></p>
 <p><a href="https://groovy-lang.org/"
 class="uri">https://groovy-lang.org/</a></p>
 <p><a href="https://groovy-lang.org/syntax.html"
@@ -625,9 +689,8 @@ class="uri">https://groovy-lang.org/syntax.html</a></p>
 <p><a href="https://www.tutorialspoint.com/groovy/index.htm"
 class="uri">https://www.tutorialspoint.com/groovy/index.htm</a></p>
 <p>Regex:</p>
-<p><a
-href="https://www.nextflow.io/docs/latest/script.html#regular-expressions"
-class="uri">https://www.nextflow.io/docs/latest/script.html#regular-expressions</a></p>
+<p><a href="https://docs.seqera.io/nextflow/script#regular-expressions"
+class="uri">https://docs.seqera.io/nextflow/script#regular-expressions</a></p>
 <p><a
 href="https://web.archive.org/web/20170621185113/http://naleid.com/blog/2008/05/19/dont-fear-the-regexp/"
 class="uri">https://web.archive.org/web/20170621185113/http://naleid.com/blog/2008/05/19/dont-fear-the-regexp/</a></p>
@@ -653,8 +716,8 @@ nextflow console</code></pre>
 <p>Nice Web console:</p>
 <p><a href="https://groovyide.com/playground"
 class="uri">https://groovyide.com/playground</a></p>
-<p><a href="http://groovyconsole.appspot.com/edit/34004"
-class="uri">http://groovyconsole.appspot.com/edit/34004</a></p>
+<p><a href="https://groovyconsole.dev/"
+class="uri">https://groovyconsole.dev/</a></p>
 <h2 id="main-groovy-commands"><span
 class="header-section-number">13</span> Main groovy
 commands<a class="headerlink" href="#main-groovy-commands" title="Link to this heading"></a></h2>
@@ -670,8 +733,9 @@ specify that the x channel has to be used each time</td>
 </tr>
 <tr>
 <td><code>x.name</code></td>
-<td>take the name of the variable x. To assign the name, use
-<code>val(x.name) into y</code></td>
+<td>take the name of the variable x (file name for a path). To output
+the name, use <code>val(x.name)</code> in the output section (DSL1:
+<code>val(x.name) into y</code>)</td>
 </tr>
 <tr>
 <td><code>${x}</code></td>
@@ -688,12 +752,15 @@ function (see below)</td>
 </tr>
 <tr>
 <td><code>channel.from(1,2)</code></td>
-<td>channel for the value 1 and 2</td>
+<td>channel for the values 1 and 2. Deprecated since 19.10: use
+<code>channel.of(1,2)</code> (or <code>channel.fromList(x)</code> for
+the elements of a list x)</td>
 </tr>
 <tr>
 <td><code>Channel.fromPath("x")</code></td>
-<td>define a channel from the path x. Warning: a channel can be called
-only once, contrary to variables</td>
+<td>define a channel from the path x. In DSL1, a channel can be used
+only once, contrary to variables; in DSL2, it can be used several
+times</td>
 </tr>
 <tr>
 <td><code>Channel.fromFilePairs("x")</code></td>
@@ -742,18 +809,22 @@ wok folder is removed for instance</td>
 </tr>
 <tr>
 <td><code>tuple</code></td>
-<td>create a channel containing several info (like a list). Example:
-<code>tuple val(name), file(f1), file(f2) from data</code></td>
+<td>create a channel containing several info (like a list). Example in
+the input section: <code>tuple val(name), path(f1), path(f2)</code>
+(DSL1: <code>tuple val(name), file(f1), file(f2) from data</code>)</td>
 </tr>
 <tr>
-<td><code>val(y) from x</code></td>
-<td>recover a value from x and assign to y. Can be an integer,
-character, etc.</td>
+<td><code>val(y)</code></td>
+<td>in the <code>input:</code> section, recover a value from the channel
+given as argument of the process in <code>workflow{}</code> and assign
+to y. Can be an integer, character, etc. (DSL1:
+<code>val(y) from x</code>)</td>
 </tr>
 <tr>
-<td><code>file(y) from x</code></td>
-<td>recover a file from x and assign to y. In <code>input:</code>
-section</td>
+<td><code>path(y)</code></td>
+<td>recover a file from the channel given as argument of the process and
+assign to y. In <code>input:</code> section (DSL1:
+<code>file(y) from x</code>)</td>
 </tr>
 </tbody>
 </table>
@@ -765,7 +836,7 @@ condition<a class="headerlink" href="#condition" title="Link to this heading"></
 <tbody>
 <tr>
 <td><code>||</code></td>
-<td>ou</td>
+<td>or</td>
 </tr>
 <tr>
 <td><code>&amp;&amp;</code></td>
@@ -814,10 +885,10 @@ end of processes are not waited. For instance:</p>
     &quot;&quot;&quot;
 }
 
-igblast.out.collectFile().view()
 workflow{
     fs_ch = Channel.fromPath(&quot;/Users/Gael/f*.test&quot;, checkIfExists: false) // two files made of different nb of lines
     igblast(fs_ch)
+    igblast.out.collectFile().view()
     if( igblast.out.collectFile().countLines() != fs_ch.collectFile().countLines() ){
         error &quot;\n\n========\n\nERROR IN NEXTFLOW EXECUTION\n\nTHE NUMBER OF LINES IN THE OUTPUT OF IGBLAST IS NOT EQUAL TO THE NUMBER OF LINES IN THE SUBMITTED FILES\n========\n\n&quot;
     }
@@ -839,15 +910,15 @@ process is to use <code>subscribe()</code>. Example:</p>
     &quot;&quot;&quot;
 }
 
-igblast.out.collectFile().view()
 workflow{
     fs_ch = Channel.fromPath(&quot;/Users/Gael/f*.test&quot;, checkIfExists: false) // two files made of different nb of lines
     igblast(fs_ch)
+    igblast.out.collectFile().view()
     nblines1 = igblast.out.collectFile().countLines()
     nblines2 = fs_ch.collectFile().countLines()
     nblines1.combine(nblines2).subscribe{n1,n2 -&gt; if(n1!=n2){
         error &quot;\n\n========\n\nERROR IN NEXTFLOW EXECUTION\n\nTHE NUMBER OF LINES IN THE OUTPUT OF IGBLAST IS NOT EQUAL TO THE NUMBER OF LINES IN THE SUBMITTED FILES\n========\n\n&quot;
-    }
+    }}
 }</code></pre>
 <h2 id="main-differences-with-nextflow-dsl1"><span
 class="header-section-number">15</span> Main differences with Nextflow
@@ -855,41 +926,49 @@ DSL1<a class="headerlink" href="#main-differences-with-nextflow-dsl1" title="Lin
 <p>See <a href="136-nextflow-dsl1.html">protocol 136</a> for nextflow
 DSL1.</p>
 <p>1) Now custom functions can be designed in the .nf script. See <a
-href="https://www.nextflow.io/docs/latest/dsl2.html#function"
-class="uri">https://www.nextflow.io/docs/latest/dsl2.html#function</a></p>
+href="https://docs.seqera.io/nextflow/reference/syntax#function"
+class="uri">https://docs.seqera.io/nextflow/reference/syntax#function</a></p>
 <p>2) Process section identical except that the <code>from</code> and
 <code>into</code> channel declarations have to be omitted.</p>
 <p>3) Output section. See section <a href="#output">output</a>.</p>
 <p>4) Processes are executed using a new section
 <code>workflow{}</code>. See <a
-href="https://www.nextflow.io/docs/latest/dsl2.html#workflow"
-class="uri">https://www.nextflow.io/docs/latest/dsl2.html#workflow</a></p>
+href="https://docs.seqera.io/nextflow/workflow"
+class="uri">https://docs.seqera.io/nextflow/workflow</a></p>
 <blockquote>
-<p>3.1) Workflow inputs are always channels by definition. If a basic
+<p>4.1) Workflow inputs are always channels by definition. If a basic
 data type is provided instead, such as a number, string, list, etc, it
 is implicitly converted to a value channel.</p>
-<p>3.2) A workflow definition which does not declare any name (also
+<p>4.2) A workflow definition which does not declare any name (also
 known as implicit workflow) is the entry point of execution for the
 workflow application.</p>
-<p>3.3) Several workflow sections can be defined and then used inside
+<p>4.3) Several workflow sections can be defined and then used inside
 another workflow section.</p>
-<p>3.4) Channels can be used several times (no need to define same
+<p>4.4) Channels can be used several times (no need to define same
 channels with different names).</p>
 </blockquote>
-<p>5) Modules. See <a
-href="https://www.nextflow.io/docs/latest/dsl2.html#modules"
-class="uri">https://www.nextflow.io/docs/latest/dsl2.html#modules</a></p>
+<p>5) Modules. See <a href="https://docs.seqera.io/nextflow/modules"
+class="uri">https://docs.seqera.io/nextflow/modules</a></p>
 <p>6) Other things. See <a
-href="https://www.nextflow.io/docs/latest/dsl2.html#dsl2-migration-notes"
-class="uri">https://www.nextflow.io/docs/latest/dsl2.html#dsl2-migration-notes</a></p>
+href="https://docs.seqera.io/nextflow/migrations/dsl1"
+class="uri">https://docs.seqera.io/nextflow/migrations/dsl1</a></p>
 <p>7) Deprecation:</p>
 <blockquote>
-<p>1) <code>from</code> or <code>file()</code> use <code>path</code> or
-<code>path()</code> instead (notably in input and output processes).</p>
+<p>1) <code>file</code> or <code>file()</code>: use <code>path</code> or
+<code>path()</code> instead (notably in input and output processes),
+since 19.10.</p>
+<p>2) <code>Channel.from()</code>: use <code>channel.of()</code> or
+<code>channel.fromList()</code> instead, since 19.10.</p>
+<p>3) <code>baseDir</code>: use <code>projectDir</code> instead, since
+20.04.</p>
+<p>4) <code>Channel.</code> to call the channel factories
+(<code>Channel.of()</code>, etc.): use <code>channel.</code> instead
+(deprecated syntax: the strict parser of nextflow 25.04 and later warns
+about it).</p>
 </blockquote>
 <p>8) Values or path specified in the env{} section of the .config file
 do not have to be declared as input in processes, and as arguments of
-processes in the workflow{} section. Example in the .config file (on
+processes in the workflow{} section. Example in the .config file (one
 value and one path parameter):</p>
 <pre><code>env {
     REPLACE_SPACE_CONF=&quot;_._&quot;
@@ -909,7 +988,7 @@ workflow {
     lodscore(
     )
 }</code></pre>
-<p>However, is something is declared in the input section of a process,
+<p>However, if something is declared in the input section of a process,
 it must also be declared as argument in the core of the process in the
 workflow{} section:</p>
 <pre><code>process lodscore {
@@ -956,13 +1035,26 @@ workflow {
         DIR_ch
     )
 }</code></pre>
-<p><span class="red">10)</span></p>
-<p><span class="red">Gael MILLOT la prochaine version de nextflow
-intégrera une commande apptainer à utiliser à la place de singularity.
-Par contre, elle ne gèrera plus DSL1.</span></p>
-<p><span class="red">Si tu veux déjà tester, tu peux faire:</span></p>
+<p>10) Apptainer: supported since nextflow 22.11.0-edge (first stable
+version: 23.04.0), with its own <code>apptainer</code> config scope, to
+use instead of the <code>singularity</code> scope (see section <a
+href="#docker-images">docker images</a>). Main options:
+<code>enabled</code>, <code>autoMounts</code> (default true),
+<code>cacheDir</code>, <code>runOptions</code>,
+<code>engineOptions</code>, <code>envWhitelist</code>,
+<code>pullTimeout</code> (default 20 min), <code>libraryDir</code>,
+<code>ociAutoPull</code> (24.04 and later). See <a
+href="https://docs.seqera.io/nextflow/reference/config/apptainer"
+class="uri">https://docs.seqera.io/nextflow/reference/config/apptainer</a>.
+At the same period, DSL1 was removed (22.12.0-edge, first stable version
+without DSL1: 23.04.0): DSL1 pipelines need nextflow 22.10.x or older
+(see <a href="136-nextflow-dsl1.html">protocol 136</a>).</p>
+<p>To test a new feature before its stable release, install the last
+edge version (released monthly):</p>
 <pre><code>export NXF_EDGE=1
 nextflow self-update</code></pre>
+<p>Back to the last stable version:
+<code>NXF_EDGE=0 nextflow self-update</code>.</p>
 <h2 id="functions-and-operators"><span
 class="header-section-number">16</span> Functions and
 operators<a class="headerlink" href="#functions-and-operators" title="Link to this heading"></a></h2>
@@ -972,11 +1064,11 @@ of function usage using the x object:</p>
 print(x)</code></pre>
 <p>Most functions are from the groovy language.</p>
 <p>Custom (home made) functions:</p>
-<p><a href="https://www.nextflow.io/docs/latest/dsl2.html#function"
-class="uri">https://www.nextflow.io/docs/latest/dsl2.html#function</a></p>
+<p><a href="https://docs.seqera.io/nextflow/reference/syntax#function"
+class="uri">https://docs.seqera.io/nextflow/reference/syntax#function</a></p>
 <p>Operators allow to manipulate channels (see <a
-href="https://www.nextflow.io/docs/latest/operator.html"
-class="uri">https://www.nextflow.io/docs/latest/operator.html</a>).
+href="https://docs.seqera.io/nextflow/reference/operator"
+class="uri">https://docs.seqera.io/nextflow/reference/operator</a>).
 Example of operator usage using the x channel:</p>
 <pre><code>x = Channel.fromPath(&quot;./file.txt&quot;)
 x.view()</code></pre>
@@ -994,8 +1086,11 @@ image is set in the nextflow.config file:</p>
         memory=&#39;6G&#39;
     }
 }</code></pre>
-<p>1) Nextflow can automately convert docker images to singularity,
-using this in the nextflow.config file</p>
+<p>1) Nextflow can automatically convert docker images to singularity
+(or apptainer, with these options in an <code>apptainer {}</code> scope,
+see 10) of <a href="#main-differences-with-nextflow-dsl1">Main
+differences with Nextflow DSL1</a>), using this in the nextflow.config
+file:</p>
 <pre><code>singularity {
     enabled = true
     autoMounts = true // automatically mounts host paths in the executed container
@@ -1004,7 +1099,7 @@ using this in the nextflow.config file</p>
     }else{
         runOptions = &#39;--no-home -B /run/shm:/run/shm&#39; // --no-home prevent singularity to mount the $HOME path and thus forces singularity to work with only what is inside the container
     }
-    //runOptions = &#39;--home $HOME:/home/$USER --bind /pasteur&#39; // provide any extra command line options supported by the singularity exec. Here, fait un bind de tout /pasteur dans /pasteur du container. Sinon pas d accès
+    //runOptions = &#39;--home $HOME:/home/$USER --bind /pasteur&#39; // provide any extra command line options supported by the singularity exec. Here, binds the whole /pasteur folder to /pasteur in the container. Otherwise no access
     if(system_exec == &#39;slurm&#39;){
         cacheDir = &#39;/pasteur/zeus/projets/p01/BioIT/gmillot/singularity&#39; // name of the directory where remote Singularity images are stored. When rerun, the exec directly uses these without redownloading them. When using a computing cluster it must be a shared folder accessible to all computing nodes
     }else if(system_exec == &#39;slurm_local&#39;){
@@ -1013,9 +1108,18 @@ using this in the nextflow.config file</p>
         cacheDir = &#39;/mnt/c/Users/gmillot/singularity&#39; // &quot;$baseDir/singularity&quot; can be used but do not forget double quotes.
     }
 }</code></pre>
-<p>2) Warning: nextflow does not use the entrypoint of the images. It
-systematically uses --entrypoint bash, i.e., open the container in the
-system environment.</p>
+<p>Since nextflow 23.10, the home folder is no longer mounted in
+singularity and apptainer containers by default (<code>--no-home</code>
+is then useless; <code>NXF_SINGULARITY_HOME_MOUNT=true</code> or
+<code>NXF_APPTAINER_HOME_MOUNT=true</code> restores the mount).</p>
+<p>2) Warning: up to nextflow 22.07, docker containers were run with
+<code>--entrypoint /bin/bash</code>, i.e., without the entrypoint of the
+image. Since 22.08.0-edge (stable 22.10.0), the entrypoint is no longer
+overridden: the task command (<code>/bin/bash -ue .command.sh</code>) is
+given as arguments to the entrypoint of the image, which must accept it
+(<code>NXF_CONTAINER_ENTRYPOINT_OVERRIDE=true</code> restores the former
+behavior, deprecated). Singularity and apptainer use <code>exec</code>,
+which does not run the entrypoint (runscript) of the image.</p>
 <h2 id="process"><span class="header-section-number">18</span>
 Process<a class="headerlink" href="#process" title="Link to this heading"></a></h2>
 <h3 id="executor"><span class="header-section-number">18.1</span>
@@ -1033,7 +1137,7 @@ on the head of the cluster. If modules are imported in my session before
 using <code>nextflow run</code>, they are found. But this is not a
 proper way to work.</p>
 <pre><code>process igblast {
-    container = &quot;evolbioinfo / goalign : v0 .3.2&quot;</code></pre>
+    container = &quot;evolbioinfo/goalign:v0.3.2&quot;</code></pre>
 <h3 id="errorstrategy-and-maxretries"><span
 class="header-section-number">18.3</span> errorStrategy and
 maxRetries<a class="headerlink" href="#errorstrategy-and-maxretries" title="Link to this heading"></a></h3>
@@ -1055,7 +1159,7 @@ must be in the same order as in the input section of the process before
     ...
 
     input:
-    val(&quot;CHROMO_NB&quot;), path(&quot;DIR&quot;) // from channel x1_ch
+    tuple val(CHROMO_NB), path(DIR) // from channel x1_ch
     val x2
     ...
 }
@@ -1074,11 +1178,12 @@ Tuple<a class="headerlink" href="#tuple" title="Link to this heading"></a></h3>
 
     input:
     tuple val(region2), path(vcf) // parallelization expected for each value of region_ch
-
+    ...
+}
 
 workflow {
-    vcf_ch = Channel.fromPath(sample_path) # sample_path from the nextflow.config file
-    if(region == &#39;none&#39;){ # region from the nextflow.config file
+    vcf_ch = Channel.fromPath(sample_path) // sample_path from the nextflow.config file
+    if(region == &#39;none&#39;){ // region from the nextflow.config file
         region_ch = Channel.from(&quot;chr1&quot;, &quot;chr2&quot;, &quot;chr3&quot;, &quot;chr4&quot;, &quot;chr5&quot;, &quot;chr6&quot;, &quot;chr7&quot;, &quot;chr8&quot;, &quot;chr9&quot;, &quot;chr10&quot;, &quot;chr11&quot;, &quot;chr12&quot;, &quot;chr13&quot;, &quot;chr14&quot;, &quot;chr15&quot;, &quot;chr16&quot;, &quot;chr17&quot;, &quot;chr18&quot;, &quot;chr19&quot;, &quot;chr20&quot;, &quot;chr21&quot;, &quot;chr22&quot;, &quot;chr23&quot;, &quot;chr24&quot;, &quot;chr25&quot;, &quot;chrY&quot;, &quot;chrX&quot;, &quot;chrM&quot;)
     }else{
         if(region =~ /,/){
@@ -1093,7 +1198,7 @@ workflow {
     }
 
     fisher(
-        region_ch.combine(vcf_ch2) // combine the vcf file and each value of region_ch
+        region_ch.combine(vcf_ch) // combine the vcf file and each value of region_ch
     )
 }</code></pre>
 <h2 id="output"><span class="header-section-number">20</span>
@@ -1104,9 +1209,10 @@ quotes<a class="headerlink" href="#quotes-and-no-quotes" title="Link to this hea
 <p>Warning: in the output section, variable with no quotes means that
 the variable is a nextflow variable. Quotes mean that the output is a
 string and that glob (wildcard) can be used. Strings work for path
-outputs. However, it is not possible to add a variable created in the
-script section as val output. Only stdout can do it but forward all the
-stdout of the script section.</p>
+outputs. However, a variable created in the bash code of the script
+section cannot be a val output: use stdout, which forwards all the
+stdout of the script section, or the env output (see section <a
+href="#stdout-in-output">Stdout in output</a>).</p>
 <p>Example:</p>
 <pre><code>process igblast {
     ...
@@ -1115,9 +1221,14 @@ stdout of the script section.</p>
     path &quot;*.log&quot;
 
     script:
-    TEMPO=4</code></pre>
+    &quot;&quot;&quot;
+    TEMPO=4
+    &quot;&quot;&quot;</code></pre>
 <p>TEMPO without quotes produces an error because TEMPO is not defined
-as a nextflow variable, and TEMPO with quotes send "TEMPO".</p>
+as a nextflow variable, and TEMPO with quotes sends "TEMPO". A nextflow
+(groovy) variable assigned in the script section before the bash code
+(<code>TEMPO = 4</code> just before the <code>"""</code>) can be a val
+output.</p>
 <p>See <a
 href="https://www.nextflow.io/docs/latest/process.html?highlight=tuple#output-type-tuple"
 class="uri">https://www.nextflow.io/docs/latest/process.html?highlight=tuple#output-type-tuple</a></p>
@@ -1126,10 +1237,11 @@ this.</p>
 <h3 id="stdout-in-output"><span
 class="header-section-number">20.2</span> Stdout in
 output<a class="headerlink" href="#stdout-in-output" title="Link to this heading"></a></h3>
-<p>The only way to have a value in output, potentially sent into a
-channel is to use the stdout of the script section. Example:</p>
+<p>A way to have a value of the bash code in output, potentially sent
+into a channel, is to use the stdout of the script section. Example:</p>
 <pre><code>process standardout_test {
-    label &#39;bash&#39; // see the withLabel: bash in the nextflow config file    cache &#39;true&#39;
+    label &#39;bash&#39; // see the withLabel: bash in the nextflow config file
+    cache &#39;true&#39;
 
     input:
     path vcf_header // no parall
@@ -1153,9 +1265,14 @@ workflow{
     standardout_test.out[0].view()
 }</code></pre>
 <p>The number of lines of the vcf header is the stdout and is emitted in
-<code>vcf_header_line_nb</code></p>
+the first output channel of the process
+(<code>standardout_test.out[0]</code>).</p>
 <p>Warning: \n (end of lines) can impair the correct use of the
 variable. See trim in groovy or printf in bash to solve that.</p>
+<p>Other ways: <code>env 'TEMPO'</code> in the output section emits the
+value of the bash variable TEMPO set in the script (env output), and
+<code>eval('wc -l &lt; file.txt')</code> (nextflow 24.04 and later)
+emits the stdout of a command.</p>
 <h3 id="emit-in-channel"><span class="header-section-number">20.3</span>
 Emit in
 channel<a class="headerlink" href="#emit-in-channel" title="Link to this heading"></a></h3>
@@ -1178,7 +1295,7 @@ igblast.out[1].view() // for the second output of igblast</code></pre>
 <pre><code>igblast.out.tsv_ch1.view()
 igblast.out.log_ch.view()</code></pre>
 <p>Thus, channels in outputs are not necessarily named and
-<code>emit</code> only facilitate the use of a channel several
+<code>emit</code> only facilitates the use of a channel several
 times.</p>
 <h3 id="optional"><span class="header-section-number">20.4</span>
 Optional<a class="headerlink" href="#optional" title="Link to this heading"></a></h3>
@@ -1190,50 +1307,51 @@ Optional<a class="headerlink" href="#optional" title="Link to this heading"></a>
 <h3 id="two-different-file-names"><span
 class="header-section-number">20.5</span> two different file
 names<a class="headerlink" href="#two-different-file-names" title="Link to this heading"></a></h3>
-<p>Use this writting if the output file is either file.tsv or NULL:</p>
+<p>Use this writing if the output file is either file.tsv or NULL:</p>
 <pre><code>path &#39;{file.tsv,NULL}&#39;, includeInputs: true, emit: meta_file_ch</code></pre>
-<p>includeInputs: true means that any files with the glob of
-<code>{file.tsv,NULL}</code> will be added into the channel.</p>
+<p>includeInputs: true means that the input files matching the glob
+<code>{file.tsv,NULL}</code> (for instance an input file named NULL) are
+also added into the channel (excluded by default).</p>
 <h2 id="workflow-writing"><span class="header-section-number">21</span>
 Workflow
 writing<a class="headerlink" href="#workflow-writing" title="Link to this heading"></a></h2>
 <p>2 options:</p>
 <pre><code>process writeFiles {
-    input :
+    input:
         val odd
-    output :
-        file &quot;*. txt &quot;
-    script :
+    output:
+        path &quot;*.txt&quot;
+    script:
 &quot;&quot;&quot;
-echo &quot; Value = ${ odd }&quot; &gt; file_$ { odd }. txt
+echo &quot;Value = ${odd}&quot; &gt; file_${odd}.txt
 &quot;&quot;&quot;
 }
 workflow {
-ch = Channel .of( 1, 3, 5, 7 )
+ch = Channel.of(1, 3, 5, 7)
 oddfiles = writeFiles(ch) // equivalent to
 }</code></pre>
 <pre><code>workflow {
-    ch = Channel .of( 1, 3, 5, 7 )
+    ch = Channel.of(1, 3, 5, 7)
     writeFiles(ch)
     oddfiles = writeFiles.out[0]
 }</code></pre>
-<p>oddfiles gather all the outputs, which can be called using [0], [1],
+<p>oddfiles gathers all the outputs, which can be called using [0], [1],
 etc.</p>
 <p>oddfiles is a channel.</p>
 <p>Warning: emit is optional. It is just to give a name to the
 channel.</p>
 <pre><code>process writeFiles {
-input :
+input:
 val odd
-output :
-file &quot;*. txt &quot;, emit: out_ch
-script :
+output:
+path &quot;*.txt&quot;, emit: out_ch
+script:
 &quot;&quot;&quot;
-echo &quot; Value = ${ odd }&quot; &gt; file_$ { odd }. txt
+echo &quot;Value = ${odd}&quot; &gt; file_${odd}.txt
 &quot;&quot;&quot;
 }
 workflow {
-    ch = Channel .of( 1, 3, 5, 7 )
+    ch = Channel.of(1, 3, 5, 7)
     writeFiles(ch)
     oddfiles = writeFiles.out.out_ch
 }</code></pre>
@@ -1259,12 +1377,12 @@ execution<a class="headerlink" href="#basic-instruction-for-execution" title="Li
 Local
 running<a class="headerlink" href="#local-running" title="Link to this heading"></a></h4>
 <p>Where the instruction is executed is important. Indeed, several files
-and folders are created at this place: result, work, .nexflow, etc. Once
-the location chosen using cd, do:</p>
+and folders are created at this place: result, work, .nextflow, etc.
+Once the location chosen using cd, do:</p>
 <pre><code>nextflow run /home/gmillot/tmp/main.nf</code></pre>
 <p>The main.nf file is executed. Parameters are in the nextflow.config
 file in the same folder as main.nf.</p>
-<p>To specifiy the file name and path of the config file:</p>
+<p>To specify the file name and path of the config file:</p>
 <pre><code>nextflow run /home/gmillot/tmp/main.nf -c /home/gmillot/tmp/nextflow.config</code></pre>
 <p>See section <a href="#check-that-a-distant-server-is-mounted">Check
 that a distant server is mounted</a> if nothing happens, like:</p>
@@ -1272,14 +1390,17 @@ that a distant server is mounted</a> if nothing happens, like:</p>
 <h4 id="using-a-distant-repository"><span
 class="header-section-number">22.2.2</span> Using a distant
 repository<a class="headerlink" href="#using-a-distant-repository" title="Link to this heading"></a></h4>
-<p><u>If the linkage.nf file in a public gitlab repository</u></p>
+<p><u>If the linkage.nf file is in a public gitlab repository</u></p>
 <p>Run the following command from where you want the results:</p>
 <pre><code>nextflow run -hub pasteur gmillot/genetic_linkage -r v1.0.0</code></pre>
-<p>-r for the tagged version of the file.</p>
+<p>-r for the tagged version of the file. <code>-hub pasteur</code>
+needs the scm file described below (gitlab.pasteur.fr is not a default
+provider); otherwise give the full URL of the repository, as in <a
+href="#defaults-names">Defaults names</a>.</p>
 <p>Warning: the .config file used by default is the one present in the
 distant repository. The config file can be on the local computer but -c
 option has to be used.</p>
-<p><u>If the linkage.nf file in a private gitlab repository</u></p>
+<p><u>If the linkage.nf file is in a private gitlab repository</u></p>
 <p>Create the scm file:</p>
 <pre><code>providers {
     pasteur {
@@ -1287,7 +1408,8 @@ option has to be used.</p>
         platform = &#39;gitlab&#39;
     }
 }</code></pre>
-<p>And save it as 'scm' in the .nextflow folder. For instance in:</p>
+<p>And save it as 'scm' in the .nextflow folder of the home directory
+($HOME/.nextflow/scm). For instance in:</p>
 <p>\\wsl$\Ubuntu-20.04\home\gmillot\.nextflow</p>
 <p>Warning: ssh key must be set for gitlab, to be able to use this
 procedure.</p>
@@ -1299,9 +1421,9 @@ On
 clusters<a class="headerlink" href="#on-clusters" title="Link to this heading"></a></h4>
 <p>Warning: the workflow{} section is made of processes that are
 executed in nodes but the inter process code is executed on the node
-where the <code>nexflow run</code> command is executed. This means that
-the head od the cluster can be saturated if used for
-<code>nexflow run</code>.</p>
+where the <code>nextflow run</code> command is executed. This means that
+the head of the cluster can be saturated if used for
+<code>nextflow run</code>.</p>
 <h4 id="check-that-a-distant-server-is-mounted"><span
 class="header-section-number">22.2.4</span> Check that a distant server
 is
@@ -1342,9 +1464,9 @@ option<a class="headerlink" href="#resume-option" title="Link to this heading"><
 <h3 id="general"><span class="header-section-number">23.1</span>
 general<a class="headerlink" href="#general" title="Link to this heading"></a></h3>
 <p>The <code>-resume</code> option of nextflow has a considerable
-benefit, as it prevent the running of long processes. For instance, when
-changing a parameter in the .config file, nextflow will rerun only the
-processes that is impacted by the change and all the subsequent
+benefit, as it prevents the running of long processes. For instance,
+when changing a parameter in the .config file, nextflow will rerun only
+the processes that are impacted by the change and all the subsequent
 ones.</p>
 <p>However, this benefit comes with tricky behaviors that must be
 anticipated:</p>
@@ -1373,7 +1495,7 @@ run<a class="headerlink" href="#resume-from-the-last-run" title="Link to this he
 <h3 id="resume-from-an-old-run"><span
 class="header-section-number">23.3</span> resume from an old
 run<a class="headerlink" href="#resume-from-an-old-run" title="Link to this heading"></a></h3>
-<p>Display fisrt the nextflow log:</p>
+<p>Display first the nextflow log:</p>
 <pre><code>nextflow log</code></pre>
 <pre><code>TIMESTAMP               DURATION        RUN NAME                STATUS  REVISION ID     SESSION ID                              COMMAND
 2024-11-26 16:57:48     -               confident_bardeen       -       75061c2cbc      8706e4a5-f463-4d2e-8a18-8db7b3a04aa4    nextflow main.nf
@@ -1399,7 +1521,7 @@ processes<a class="headerlink" href="#protection-of-the-initial-files-if-modifie
 the file present in the work directory is modified. But due to the
 symbolic link, the initial file will be also modified. To prevent
 this:</p>
-<p>- NEVER modify a file using the same name. always change the mane of
+<p>- NEVER modify a file using the same name. always change the name of
 the modified file.</p>
 <p>- ALWAYS copy these files in the process that modifies the file, not
 in another process (to optimize the -resume option of nextflow run).</p>
@@ -1445,6 +1567,7 @@ channel<a class="headerlink" href="#several-directories-into-a-channel" title="L
 workflow {
     alohomora(
         splitting.out.group_dir_ch.flatten()
+    )
 }</code></pre>
 <p>The <code>flatten()</code> operator splits the list into several
 objects.</p>
@@ -1460,7 +1583,7 @@ instruction<a class="headerlink" href="#simplest-instruction" title="Link to thi
 this:</p>
 <pre><code>    output:
     path &quot;Group*&quot;, emit: group_dir_ch</code></pre>
-<p>Then the name can be recover just by using the file method
+<p>Then the name can be recovered just by using the file method
 <code>baseName</code>: in the output and in the script section:</p>
 <pre><code>process alohomora {
     ...
@@ -1475,6 +1598,8 @@ this:</p>
     &quot;&quot;&quot;
     #!/bin/bash -ue
     GROUP_NAME=${group_dir_ch.baseName}
+    ...
+    &quot;&quot;&quot;
 }
 
 workflow {
@@ -1486,8 +1611,9 @@ workflow {
 class="header-section-number">25.4.2</span> Pity but map{} does not
 work<a class="headerlink" href="#pity-but-map-does-not-work" title="Link to this heading"></a></h4>
 <p>From <a
-href="https://www.nextflow.io/docs/latest/faq.html?highlight=map#how-do-i-get-a-unique-id-based-on-the-file-name"
-class="uri">https://www.nextflow.io/docs/latest/faq.html?highlight=map#how-do-i-get-a-unique-id-based-on-the-file-name</a></p>
+href="https://web.archive.org/web/20220810180947/https://www.nextflow.io/docs/latest/faq.html#how-do-i-get-a-unique-id-based-on-the-file-name"
+class="uri">https://web.archive.org/web/20220810180947/https://www.nextflow.io/docs/latest/faq.html#how-do-i-get-a-unique-id-based-on-the-file-name</a>
+(archived: the FAQ is no longer in the documentation)</p>
 <pre><code>process splitting{
     ...
 
@@ -1509,9 +1635,10 @@ process alohomora{
 
 workflow {
     alohomora(
-        splitting.out.group_dir_ch.flatten().map{it -&gt; [it.baseName(), it]}
+        splitting.out.group_dir_ch.flatten().map{it -&gt; [it.baseName, it]}
+    )
 }</code></pre>
-<p>The <code>map{}</code> operator convert the path into a tuple
+<p>The <code>map{}</code> operator converts the path into a tuple
 according to what is written between brackets.</p>
 <pre><code>process alohomora {
     ...
@@ -1523,7 +1650,7 @@ according to what is written between brackets.</p>
     tuple val(group_dir_ch.baseName), path(&quot;Group*/merlin/c*&quot;), emit: chr_dir_ch</code></pre>
 <p>The output tuple can also be:</p>
 <pre><code>    tuple val(group_name), path(&quot;Group*/merlin/c*&quot;), emit: chr_dir_ch</code></pre>
-<p>Here the channel is complicate because it is intricated lists,
+<p>Here the channel is complicated because it is made of nested lists,
 like:</p>
 <pre><code>Channel.of(
     [&#39;a&#39;, [&#39;p&#39;, &#39;q&#39;], [&#39;u&#39;,&#39;v&#39;]],
@@ -1544,8 +1671,8 @@ writting<a class="headerlink" href="#simple-writting" title="Link to this headin
 <h2 id="config-file"><span class="header-section-number">27</span>
 config
 file<a class="headerlink" href="#config-file" title="Link to this heading"></a></h2>
-<p>Can be called by nextflow when in the same repertoire as main.nf or
-if the full path is specified with the -c option:</p>
+<p>Can be called by nextflow when in the same folder as main.nf or if
+the full path is specified with the -c option:</p>
 <pre><code>nextflow run -c /mnt/c/Users/Gael/Documents/Git_projects/repertoire_profiler/nextflow.config main.nf</code></pre>
 <p>Example of nextflow.config file:</p>
 <pre><code>/*
@@ -1582,12 +1709,12 @@ env {
     igblast_database_path = &quot;germlines/imgt/mouse/vdj&quot; // single character string of the path of the database provided by igblast indicating a folder of fasta files, WITHOUT the last /. See \\wsl$\Ubuntu-20.04\home\gael\share for the different possibilities of paths. Example: igblast_database_path=&quot;germlines/imgt/human/vdj&quot;. Warning: change this code in the .nf file &quot; MakeDb.py igblast -i \${FILE}_igblast.fmt7 -s ${fs} -r \${REPO_PATH}/imgt_human_IGHV.fasta \${REPO_PATH}/imgt_human_IGHD.fasta \${REPO_PATH}/imgt_human_IGHJ.fasta --extended&quot; if the present path is modified
     igblast_organism = &quot;mouse&quot; // single character string of the value of the --organism option of AssignGenes.py igblast. Example: igblast_organism=&quot;human&quot;. Example: igblast_organism=&quot;mouse&quot;
     igblast_loci = &quot;ig&quot; // single character string of the value of the --loci option of AssignGenes.py igblast. Example: igblast_loci=&quot;ig&quot;
-    igblast_aa = &quot;false&quot; // single character string either of the igblast protein (true) or nucleic (false) aligmnent. Either &quot;true&quot; or &quot;false&quot; in lower capitals. Warning: &quot;true&quot; means that the fasta sequences in sample_path must be aa sequences. Example: igblast_aa = &quot;false&quot;. igblast_aa = &quot;true&quot; does not work for the moment because no j data in the imgt database (compare AssignGenes.py igblast --help and AssignGenes.py igblast-aa --help). In addition, no junction data are returned by igblast-aa, which block the clone_assignment process
-    igblast_files = &quot;imgt_mouse_IGHV.fasta imgt_mouse_IGHD.fasta imgt_mouse_IGHJ.fasta&quot; // single character string of the files of igblast_database_path parameter to use (-r option of MakeDb.py igblast). Each file msut be separated by a single space. Example for human IGH: igblast_files=&quot;imgt_human_IGHV.fasta imgt_human_IGHD.fasta imgt_human_IGHJ.fasta&quot;. Example for human IGK: igblast_files=&quot;imgt_human_IGKV.fasta imgt_human_IGKJ.fasta&quot;. Example for mouse IGK: igblast_files=&quot;imgt_mouse_IGKV.fasta imgt_mouse_IGKJ.fasta&quot;. Example for human IGK + IGL: igblast_files = &quot;imgt_human_IGLV.fasta imgt_human_IGLJ.fasta imgt_human_IGKV.fasta imgt_human_IGKJ.fasta&quot;
-    clone_nb_seq = &quot;3&quot; // single character string of a positive integer value greater or equal to 3. Minimun number of non-identical sequences per clonal group for tree plotting. Example: clone_nb_seq = &quot;5&quot;. Cannot be below 3 as dowser::getTrees(clones, build=&quot;igphyml&quot;) needs at least three different sequences
-    clone_model = &quot;ham&quot; // single character string of the model used to compute the distance between sequences, before clutering them to clonal groups. Either &quot;ham&quot;, &quot;aa&quot;, &quot;hh_s1f&quot;, &quot;hh_s5f&quot;, &quot;mk_rs1nf&quot;, &quot;mk_rs5nf&quot;, &quot;m1n_compat&quot;, &quot;hs1f_compat&quot;. Warning. Must be &quot;aa&quot; if aa are used. See https://shazam.readthedocs.io/en/stable/topics/distToNearest/ and https://shazam.readthedocs.io/en/stable/vignettes/DistToNearest-Vignette/
-    clone_normalize = &quot;len&quot; // single character string of the normalization used to compute the distance between sequences, before clutering them to clonal groups. Either &quot;len&quot; or &quot;none&quot;. See the links in clone_model
-    clone_distance = &quot;0.15&quot; // single character string of a positive proportion value, setting the distance threhold that defines the appartenance of 2 sequences to a same clonal group or not. See https://shazam.readthedocs.io/en/stable/vignettes/DistToNearest-Vignette/. Example: clone_distance = &quot;0.15&quot;
+    igblast_aa = &quot;false&quot; // single character string either of the igblast protein (true) or nucleic (false) alignment. Either &quot;true&quot; or &quot;false&quot; in lower capitals. Warning: &quot;true&quot; means that the fasta sequences in sample_path must be aa sequences. Example: igblast_aa = &quot;false&quot;. igblast_aa = &quot;true&quot; does not work for the moment because no j data in the imgt database (compare AssignGenes.py igblast --help and AssignGenes.py igblast-aa --help). In addition, no junction data are returned by igblast-aa, which block the clone_assignment process
+    igblast_files = &quot;imgt_mouse_IGHV.fasta imgt_mouse_IGHD.fasta imgt_mouse_IGHJ.fasta&quot; // single character string of the files of igblast_database_path parameter to use (-r option of MakeDb.py igblast). Each file must be separated by a single space. Example for human IGH: igblast_files=&quot;imgt_human_IGHV.fasta imgt_human_IGHD.fasta imgt_human_IGHJ.fasta&quot;. Example for human IGK: igblast_files=&quot;imgt_human_IGKV.fasta imgt_human_IGKJ.fasta&quot;. Example for mouse IGK: igblast_files=&quot;imgt_mouse_IGKV.fasta imgt_mouse_IGKJ.fasta&quot;. Example for human IGK + IGL: igblast_files = &quot;imgt_human_IGLV.fasta imgt_human_IGLJ.fasta imgt_human_IGKV.fasta imgt_human_IGKJ.fasta&quot;
+    clone_nb_seq = &quot;3&quot; // single character string of a positive integer value greater or equal to 3. Minimum number of non-identical sequences per clonal group for tree plotting. Example: clone_nb_seq = &quot;5&quot;. Cannot be below 3 as dowser::getTrees(clones, build=&quot;igphyml&quot;) needs at least three different sequences
+    clone_model = &quot;ham&quot; // single character string of the model used to compute the distance between sequences, before clustering them to clonal groups. Either &quot;ham&quot;, &quot;aa&quot;, &quot;hh_s1f&quot;, &quot;hh_s5f&quot;, &quot;mk_rs1nf&quot;, &quot;mk_rs5nf&quot;, &quot;m1n_compat&quot;, &quot;hs1f_compat&quot;. Warning. Must be &quot;aa&quot; if aa are used. See https://shazam.readthedocs.io/en/stable/topics/distToNearest/ and https://shazam.readthedocs.io/en/stable/vignettes/DistToNearest-Vignette/
+    clone_normalize = &quot;len&quot; // single character string of the normalization used to compute the distance between sequences, before clustering them to clonal groups. Either &quot;len&quot; or &quot;none&quot;. See the links in clone_model
+    clone_distance = &quot;0.15&quot; // single character string of a positive proportion value, setting the distance threshold that defines the membership of 2 sequences to a same clonal group or not. See https://shazam.readthedocs.io/en/stable/vignettes/DistToNearest-Vignette/. Example: clone_distance = &quot;0.15&quot;
 }
 
 /*
@@ -1599,13 +1726,13 @@ env {
 */
 
 env {
-    meta_path = &quot;/mnt/c/Users/Gael/Documents/Git_projects/repertoire_profiler/dataset/ig_clustering_test_1/metadata.tsv&quot; // single character string of a valid path of a metadata file for adding additional info to the trees. Write &quot;NULL&quot; if no metadata to add. WARNING: the metadata .tsv table must include a first column named &quot;Label&quot; containing sequence names, i.e., the header of some of the fasta files from sample_path, without the &quot;&gt;&quot; of the header. Additionnal columns (quanti or quali) can then be added after the fisrt column to modify the leafs of the tree. For instance: &quot;KD&quot;, or Antibody name. Example: tree_meta_path = &quot;/mnt/c/Users/Gael/Documents/Git_projects/repertoire_profiler/dataset/metadata.tsv&quot;. Example: tree_meta_path = &quot;NULL&quot;
+    meta_path = &quot;/mnt/c/Users/Gael/Documents/Git_projects/repertoire_profiler/dataset/ig_clustering_test_1/metadata.tsv&quot; // single character string of a valid path of a metadata file for adding additional info to the trees. Write &quot;NULL&quot; if no metadata to add. WARNING: the metadata .tsv table must include a first column named &quot;Label&quot; containing sequence names, i.e., the header of some of the fasta files from sample_path, without the &quot;&gt;&quot; of the header. Additional columns (quanti or quali) can then be added after the first column to modify the leafs of the tree. For instance: &quot;KD&quot;, or Antibody name. Example: tree_meta_path = &quot;/mnt/c/Users/Gael/Documents/Git_projects/repertoire_profiler/dataset/metadata.tsv&quot;. Example: tree_meta_path = &quot;NULL&quot;
     meta_name_replacement = &quot;Name&quot; // single character string of the name of the columns of the table indicated in the tree_meta_path parameter. This column will be used to replace the sequence names (header of the fasta files) by more appropriate names. Write &quot;NULL&quot; if not required and if tree_meta_path is not &quot;NULL&quot;. Ignored if tree_meta_path = &quot;NULL&quot;. Ignored if tree_meta_path = &quot;NULL&quot;. Example: tree_meta_name_replacement = &quot;KD&quot;. Of note, tree_leaf_size parameter is ignored if tree_meta_name_replacement is a numeric column ,and tree_leaf_shape is ignored if the column is another mode
-    meta_legend = &quot;KD&quot; // single character string of the name of the columns of the table indicated in the tree_meta_path parameter. This column will be used to add a legend in trees, in order to visualize an additionnal parameter like KD, names, etc. Ignored if tree_meta_path = &quot;NULL&quot;. Example: tree_meta_legend = &quot;KD&quot;. Of note, tree_leaf_size parameter is ignored if tree_meta_legend is a numeric column ,and tree_leaf_shape is ignored if the column is another mode
+    meta_legend = &quot;KD&quot; // single character string of the name of the columns of the table indicated in the tree_meta_path parameter. This column will be used to add a legend in trees, in order to visualize an additional parameter like KD, names, etc. Ignored if tree_meta_path = &quot;NULL&quot;. Example: tree_meta_legend = &quot;KD&quot;. Of note, tree_leaf_size parameter is ignored if tree_meta_legend is a numeric column ,and tree_leaf_shape is ignored if the column is another mode
     tree_kind = &quot;rectangular&quot; // single character string of the kind of tree. Can be &quot;rectangular&quot;, &quot;roundrect&quot;, &quot;slanted&quot;, &quot;ellipse&quot;, &quot;circular&quot;, &quot;fan&quot;, &quot;equal_angle&quot;, &quot;daylight&quot;. See https://yulab-smu.top/treedata-book/chapter4.html#tree-layouts
-    tree_duplicate_seq = &quot;FALSE&quot; // single character string indicating if identical sequences (with difference cell or sequence names) must be removed from trees or not. Either &quot;TRUE&quot; for keeping or &quot;FALSE&quot; for removing
+    tree_duplicate_seq = &quot;FALSE&quot; // single character string indicating if identical sequences (with different cell or sequence names) must be removed from trees or not. Either &quot;TRUE&quot; for keeping or &quot;FALSE&quot; for removing
     tree_leaf_color = &quot;NULL&quot; // single character string of the color of leaf tip. Ignored if tree_meta_legend parameter is a name of a non numeric column of the tree_meta_path parameter
-    tree_leaf_shape = &quot;23&quot; // single character string of the shape of leaf tip. See http://127.0.0.1:25059/library/graphics/html/points.html
+    tree_leaf_shape = &quot;23&quot; // single character string of the shape of leaf tip. See https://stat.ethz.ch/R-manual/R-devel/library/graphics/html/points.html
     tree_leaf_size = &quot;3&quot; // single character string of the size of leafs (positive numeric value in mm, the size of the plot being 120 x 120 mm). Ignored if tree_meta_legend parameter is a name of a numeric column of the tree_meta_path parameter
     tree_label_size = &quot;2&quot; // single character string of the size of leaf labeling (positive numeric value in mm, the size of the plot being 120 x 120 mm)
     tree_label_hjust = &quot;-0.5&quot; // single character string of the adjustment of leaf labeling (numeric value)
@@ -1627,7 +1754,7 @@ env {
     donut_legend_text_size = &quot;7&quot; // single character string of the font size in mm of the legend labels (numeric value)
     donut_legend_box_size = &quot;3&quot; // single character string of the size of the legend squares in mm (numeric value)
     donut_legend_box_space = &quot;2&quot; // single character string of the space between the legend boxes in mm (numeric value)
-    donut_legend_limit = &quot;0.05&quot; // single character string of the classes displayed in the legend for which the corresponding proportion is over the mentionned proportion threshold (positive proportion). Example: donut_legend_limit = 0.4 means that only the sectors over 40% of the donut will be in the legend. Write &quot;NULL&quot; for all the sectors in the legend (no limit required).
+    donut_legend_limit = &quot;0.05&quot; // single character string of the classes displayed in the legend for which the corresponding proportion is over the mentioned proportion threshold (positive proportion). Example: donut_legend_limit = 0.4 means that only the sectors over 40% of the donut will be in the legend. Write &quot;NULL&quot; for all the sectors in the legend (no limit required).
 }
 
 /*
@@ -1654,12 +1781,12 @@ add_options = &#39; &#39; // single character string of the additional option of
 
 env{
     cute_path = &quot;https://gitlab.pasteur.fr/gmillot/cute_little_R_functions/-/raw/v12.4.0/cute_little_R_functions.R&quot; // single character string indicating the file (and absolute pathway) of the required cute_little_R_functions toolbox. With ethernet connection available, this can also be used: &quot;https://gitlab.pasteur.fr/gmillot/cute_little_R_functions/raw/v5.1.0/cute_little_R_functions.R&quot; or local &quot;C:\\Users\\Gael\\Documents\\Git_projects\\cute_little_R_functions\\cute_little_R_functions.R&quot;
-    igphylm_exe_path = &quot;/usr/local/share/igphyml/src/igphyml&quot; // single character string indicating the path of the igphyml exec file. Not it to change that path when using the containers defined below. Example: igphylm_exe_path = &quot;/usr/local/share/igphyml/src/igphyml&quot;. Example: igphylm_exe_path = &quot;\\\\wsl$\\Ubuntu-20.04\\home\\gael\\bin\\igphyml\\src\\igphyml&quot;
+    igphylm_exe_path = &quot;/usr/local/share/igphyml/src/igphyml&quot; // single character string indicating the path of the igphyml exec file. No need to change that path when using the containers defined below. Example: igphylm_exe_path = &quot;/usr/local/share/igphyml/src/igphyml&quot;. Example: igphylm_exe_path = &quot;\\\\wsl$\\Ubuntu-20.04\\home\\gael\\bin\\igphyml\\src\\igphyml&quot;
 }
 
-singularity_path = &quot;NULL&quot; // single character string of the path of the singularity folder (where all the singularity images are are pulled and stored for proper nextflow execution). Write &quot;NULL&quot; for default path (but will not work in most cases). Example: singularity_path=&#39;/pasteur/zeus/projets/p01/BioIT/gmillot/singularity&#39;. Example: singularity_path=&#39;/mnt/c/Users/gmillot/singularity&#39;. Example: singularity_path=&quot;$baseDir/singularity&quot; # do not forget double quotes
-out_path_ini = &quot;$baseDir/results&quot; // single character string of where the output files will be saved. Example out_path_ini = &#39;.&#39; for where the main.nf run is executed or out_path_ini = &quot;$baseDir/results&quot; to put the results in a result folder (created if required), $baseDir indicating where the main.nf run is executed. Example: out_path_ini = &#39;/mnt/c/Users/Gael/Desktop&#39;. Example : out_path_ini=&quot;/pasteur/zeus/projets/p01/BioIT/gmillot/project_c/results&quot;. Warning: this does not work: out_path_ini = &quot;/mnt/share/Users/gael/Desktop&quot;
-result_folder_name=&quot;repertoire_profiler&quot; // single character string.of the name of the folder where the results files are dorpped
+singularity_path = &quot;NULL&quot; // single character string of the path of the singularity folder (where all the singularity images are pulled and stored for proper nextflow execution). Write &quot;NULL&quot; for default path (but will not work in most cases). Example: singularity_path=&#39;/pasteur/zeus/projets/p01/BioIT/gmillot/singularity&#39;. Example: singularity_path=&#39;/mnt/c/Users/gmillot/singularity&#39;. Example: singularity_path=&quot;$baseDir/singularity&quot; # do not forget double quotes
+out_path_ini = &quot;$baseDir/results&quot; // single character string of where the output files will be saved. Example out_path_ini = &#39;.&#39; for where the main.nf run is executed or out_path_ini = &quot;$baseDir/results&quot; to put the results in a result folder (created if required), $baseDir indicating the folder of the main.nf file (projectDir since nextflow 20.04, baseDir being deprecated). Example: out_path_ini = &#39;/mnt/c/Users/Gael/Desktop&#39;. Example : out_path_ini=&quot;/pasteur/zeus/projets/p01/BioIT/gmillot/project_c/results&quot;. Warning: this does not work: out_path_ini = &quot;/mnt/share/Users/gael/Desktop&quot;
+result_folder_name=&quot;repertoire_profiler&quot; // single character string of the name of the folder where the results files are dropped
 
 
 /*
@@ -1706,14 +1833,14 @@ env {
 //////// Scopes
 
 // kind of execution. Either &#39;local&#39; or &#39;slurm&#39;
-// those are closures. See https://www.nextflow.io/docs/latest/script.html#closures
+// those are closures. See https://docs.seqera.io/nextflow/script#closures
 executor {
     name = &quot;${system_exec}&quot;
     queueSize = 2000
 }
 
 // create a report folder and print a html report file . If no absolute path, will be where the run is executed
-// see https://www.nextflow.io/docs/latest/config.html#config-report
+// see https://docs.seqera.io/nextflow/reference/config/report
 report {
        enabled = true
        file = &quot;${out_path}/reports/report.html&quot; // warning: here double quotes to get the nextflow variable interpretation
@@ -1747,7 +1874,7 @@ singularity {
     }else{
         runOptions = &#39;--no-home -B /run/shm:/run/shm&#39; // --no-home prevent singularity to mount the $HOME path and thus forces singularity to work with only what is inside the container
     }
-    //runOptions = &#39;--home $HOME:/home/$USER --bind /pasteur&#39; // provide any extra command line options supported by the singularity exec. Here, fait un bind de tout /pasteur dans /pasteur du container. Sinon pas d accès
+    //runOptions = &#39;--home $HOME:/home/$USER --bind /pasteur&#39; // provide any extra command line options supported by the singularity exec. Here, binds the whole /pasteur folder to /pasteur in the container. Otherwise no access
     if(singularity_path == &quot;NULL&quot;){
         if(system_exec == &#39;slurm&#39;){
             cacheDir = &#39;/pasteur/zeus/projets/p01/BioIT/gmillot/singularity&#39; // name of the directory where remote Singularity images are stored. When rerun, the exec directly uses these without redownloading them. When using a computing cluster it must be a shared folder accessible to all computing nodes
@@ -1776,7 +1903,7 @@ process {
         clusterOptions = &quot;$qos $add_options&quot;
         scratch=false
         maxRetries=3
-        errorStrategy{ task.exitStatus in 137..143 ? &#39;retry&#39; : &#39;terminate&#39; }
+        errorStrategy = { task.exitStatus in 137..143 ? &#39;retry&#39; : &#39;terminate&#39; }
     }else{
         maxRetries=0
         errorStrategy=&#39;terminate&#39;

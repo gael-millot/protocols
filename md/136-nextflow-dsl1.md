@@ -2,15 +2,21 @@
 title: Nextflow DSL1
 protocol: 136
 revision: 0
-date: 2026-11-23
+date: 2026-11-25
 category: "Clusters, containers and workflows"
 public: true
 source: "Protocol 136-rev0 NEXTFLOW DSL1.docx"
 ---
 
+Nextflow DSL1 (first syntax of nextflow, with processes connected by `from` and `into` channels) is not supported by recent nextflow versions: DSL2 is the default syntax from nextflow 22.03.0-edge (stable release 22.04.0) and DSL1 support was removed in 22.12.0-edge (stable release 23.04.0). Thus, DSL1 pipelines only run with nextflow 22.10.8 or older (22.10.8 is the last version running DSL1), with Java 8 to 18 depending on the nextflow version (Java 17 for nextflow 21.10.x to 22.10.8, Java 11 for older versions): see section [Installation](#installation).
+
+This protocol is kept as the reference for running and maintaining DSL1 pipelines. For DSL2 and recent nextflow versions, see [protocol 152](152-dsl2.md).
+
 # Documentations
 
-<https://www.nextflow.io/docs/latest/index.html>
+Current documentation (DSL2 only): <https://docs.seqera.io/nextflow>
+
+Documentation of nextflow 22.04.5, last stable version documented with the DSL1 syntax (.rst files): <https://github.com/nextflow-io/nextflow/tree/v22.04.5/docs>
 
 <https://nextflow-io.github.io/nf-hack18/training.html>
 
@@ -22,24 +28,26 @@ source: "Protocol 136-rev0 NEXTFLOW DSL1.docx"
 |------|----------------------------------------------------------------------------------------|
 | DAG  | Directed Acyclic Graph                                                                 |
 | DSL  | Domain Specific Language. See <https://en.wikipedia.org/wiki/Domain-specific_language> |
-| DSL2 | Version 2 of Nextflow. See <https://www.nextflow.io/blog/2020/dsl2-is-here.html>       |
+| DSL2 | Version 2 of Nextflow. See <https://seqera.io/blog/dsl2-is-here/>       |
 | nf   | nextflow                                                                               |
 
 # Very important to understand how nextflow works
 
 ## Names of the files
 
-The nextflow pipeline file are named by default main.nf.
+The nextflow pipeline file is named by default main.nf.
 
-The nextflow config file must are named by default nextflow.config.
+The nextflow config file is named by default nextflow.config.
 
 It is possible to modify these two names. But it will not work if the idea is to work from a distant repository (see section [Precision when running a distant nextflow file](#precision-when-running-a-distant-nextflow-file)).
 
 ## work folders
 
-Nextflow create a folder for each process of the .nf file (or each parallelization of each process) in the work directory. For instance *00/5bf63033e13094f180fe69c583ce3c*. Then, everything of the process is perform in this folder, which becomes the working environment (a kind of home). If INPUT is present, then files or values are imported. For the files, a [symbolic link]{.underline} is created pointing to the initial file (in another folder of the work directory, or in a dataset folder). All the new files are created here. If publishDir is used, then the files referenced in OUTPUT are [copy/paste]{.underline} into the designed publishDir folder.
+Nextflow creates a folder for each process of the .nf file (or each parallelization of each process) in the work directory. For instance *00/5bf63033e13094f180fe69c583ce3c*. Then, everything of the process is performed in this folder, which becomes the working environment (a kind of home). If INPUT is present, then files or values are imported. For the files, a [symbolic link]{.underline} is created pointing to the initial file (in another folder of the work directory, or in a dataset folder). All the new files are created here. If publishDir is used, then the files referenced in OUTPUT are [copied]{.underline} (with `mode: 'copy'`, otherwise symbolic links, see section [publishDir](#publishdir)) into the designated publishDir folder.
 
 Execution files are also hosted here. Example in the work folder work/1c/8b95199cc174e6590288faf07f3658:
+
+.command.begin : Created (empty file) when the task starts running
 
 .command.err : Content of STDERR
 
@@ -57,7 +65,7 @@ Execution files are also hosted here. Example in the work folder work/1c/8b95199
 
 ## symbolic links
 
-Warning, because of the symbolic links, every imported file that is modified by the process is not only modified in the work folder but also were the link point, meaning that initial input data can be modifed !
+Warning, because of the symbolic links, every imported file that is modified by the process is not only modified in the work folder but also where the link points, meaning that initial input data can be modified!
 
 To prevent that :
 
@@ -80,25 +88,25 @@ See also section [Very important to understand](#very-important-to-understand) f
 
 ## The resume option
 
-A strong advantage of nextflow is to rerun the pipeline using the `-resume` option of the `run` command. In such case, all the processes that are `cache 'true'` are not run but linked to the previous same process execution, which save lots of time !
+A strong advantage of nextflow is to rerun the pipeline using the `-resume` option of the `run` command. In such case, all the processes that are `cache 'true'` are not run but linked to the previous same process execution, which saves lots of time!
 
-However, all the variables of the .config used in the process must be declared in the input section of the process. Otherwise, nextflow will not rerun a `cache 'true'` process using a variable modified in the .config file.
+However, a variable of the .config file used in a process must be declared in the input section of the process, or written as a nextflow variable in its script block (`${x}`, `${params.x}`), to be checked by `-resume`. Otherwise (bash variable `\$x`, for instance a variable of the `env{}` scope of the .config file), nextflow will not rerun a `cache 'true'` process using a variable modified in the .config file (see point 5 of section [Warnings](#warnings)).
 
 ## Variable declaration in processes
 
-The scope of a process is such that if a variable is not in the input section, it looks for variables in the working environment of nextflow, which has notably sourced the `env{}` environment of the config file. Thus, it is not mandatory to use the input section to declare variables. [However]{.underline}, in that case, nextflow will not rerun a `cache 'true'` process using a variable modified in the .config file.
+The scope of a process is such that if a variable is not in the input section, it looks for variables in the working environment of nextflow, which has notably sourced the `env{}` environment of the config file. Thus, it is not mandatory to use the input section to declare variables. [However]{.underline}, in that case, nextflow reruns a `cache 'true'` process using a variable modified in the .config file only if this variable is written as a nextflow variable in the script block (`${x}`), not as a bash variable (`\$x`) (see point 5 of section [Warnings](#warnings)).
 
-# nexflow usage
+# nextflow usage
 
 ## DSL1 and DSL2
 
-Always start a .nf script by:
+Always start a DSL1 .nf script by:
 
 ```
-nextflow.enable.dsl=2
+nextflow.enable.dsl=1
 ```
 
-With value 1 or 2 depending on the desired DSL.
+With value 1 or 2 depending on the desired DSL (`nextflow.enable.dsl` exists from nextflow 20.07.1; before, DSL1 is the default syntax). Recommended with nextflow 22.03.0-edge to 22.10.8, where DSL2 is the default (alternatives with nextflow 22.04.0 to 22.10.8: `nextflow run main.nf -dsl1`, or `export NXF_DEFAULT_DSL=1` before `nextflow run`). Nextflow 22.12.0-edge and later cannot run DSL1 (see [protocol 152](152-dsl2.md) for DSL2).
 
 ## Commands
 
@@ -153,11 +161,11 @@ nextflow -v
 | -cache | Enable/disable processes caching |  |
 | -h, -help | Print the command usage | Default: false |
 | -main-script | The script file to be executed when launching a project directory or repository |  |
-| -name | Assign a mnemonic name to the a pipeline run |  |
-| -resume | Execute the script using the cached results, useful to continue executions that was stopped by an error. Warning: s soon as a cache = false in a process, all the process that uses a channel from this process will be re-executed. Thus, if the first process is cache = false and that it channels toward the second process, then every process would be re-executed |  |
-| -r, -revision | Revision of the project to run (either a git branch, tag or commit SHA | number) |
+| -name | Assign a mnemonic name to the pipeline run |  |
+| -resume | Execute the script using the cached results, useful to continue executions that were stopped by an error. Warning: as soon as a cache = false in a process, all the process that uses a channel from this process will be re-executed. Thus, if the first process is cache = false and that it channels toward the second process, then every process would be re-executed |  |
+| -r, -revision | Revision of the project to run (either a git branch, tag or commit SHA number) |  |
 | -test | Test a script function with the name specified |  |
-| -N, -with-notification | Send a notification email on workflow completion to the specified | recipients |
+| -N, -with-notification | Send a notification email on workflow completion to the specified recipients |  |
 | -with-weblog | Send workflow status messages via HTTP to target URL |  |
 | -w, -work-dir | Directory where intermediate result files are stored |  |
 
@@ -169,7 +177,17 @@ nextflow run main.nf -resume
 
 # Installation
 
-<https://www.nextflow.io/docs/latest/getstarted.html#requirements>
+Requirements of nextflow 22.10 (last version running DSL1): Bash 3.2 or later and Java 11 to 18 (<https://github.com/nextflow-io/nextflow/blob/v22.10.8/docs/getstarted.rst>). Current requirements: <https://docs.seqera.io/nextflow/install#requirements>.
+
+Java versions accepted by the nextflow versions that run DSL1 (check made by the nextflow launcher):
+
+| Nextflow | Java |
+| --- | --- |
+| 20.10.0 to 21.04.x | 8 to 15 |
+| 21.10.x | 8 to 17 |
+| 22.04.x to 22.10.8 | 8 to 18 (11 to 18 recommended) |
+
+Java 17 runs nextflow 21.10.x to 22.10.8 and also the recent nextflow versions (DSL2, see [protocol 152](152-dsl2.md)). Java 11 runs all the versions of the table.
 
 The best is to install in our home/bin/ the nextflow software and dependencies (java and singularity).
 
@@ -177,7 +195,11 @@ The best is to install in our home/bin/ the nextflow software and dependencies (
 
 ### Linux and WSL2
 
-Java install: see [protocol 165](165-java.md).
+Java install: see [protocol 165](165-java.md). If the default java is not in the range of the table above (for instance Java 25), install a compatible java next to it, for instance Java 17 (`sdk install java 17.0.21.1+2-tem`, identifier given by `sdk list java`, see [protocol 165](165-java.md)), and give it to nextflow only, with the NXF_JAVA_HOME variable:
+
+```
+export NXF_JAVA_HOME="$HOME/.sdkman/candidates/java/17.0.21.1+2-tem" # java used by nextflow only, the default java is unchanged
+```
 
 Nextflow install:
 
@@ -187,22 +209,25 @@ cd /usr/local/bin
 sudo curl -s https://get.nextflow.io | bash
 ```
 
+Warning: this installs the last version of nextflow, which cannot run DSL1 pipelines. For DSL1, install a version up to 22.10.8, as below or as explained in section [Old version / previous release](#old-version-previous-release).
+
 Of note, this is specified but Fred Lemoine confirmed that does not work:
 
 ```
-wget -qO- https://github.com/nextflow-io/nextflow/releases/download/v21.04.1/nextflow-21.04.1-all
+wget -qO- https://github.com/nextflow-io/nextflow/releases/download/v21.04.1/nextflow-21.04.1-all # -qO- writes the downloaded file to the terminal (standard output) instead of saving it
 ```
 
 However, this works:
 
 ```
-wget -qO nextflow https://github.com/nextflow-io/nextflow/releases/download/v21.04.1/nextflow
+wget -qO nextflow https://github.com/nextflow-io/nextflow/releases/download/v21.04.1/nextflow # launcher of nextflow 21.04.1: replace 21.04.1 by the desired version (22.10.8 at most for DSL1)
+chmod +x nextflow # then move it into a folder of the PATH, for instance /usr/local/bin
 ```
 
 Or:
 
 ```
-curl -s https://get.nextflow.io | bash -s -- -v 20.10.0 # replace 20.10.0 by the desired version
+curl -s https://get.nextflow.io | NXF_VER=20.10.0 bash # replace 20.10.0 by the desired version (22.10.8 at most for DSL1). Of note, bash -s -- -v 20.10.0 installs the last version
 ```
 
 Then, update the .bashrc if this path is not already present
@@ -258,7 +283,7 @@ curl -s https://get.nextflow.io | bash
 Of note, this is specified but Fred Lemoine confirmed that does not work:
 
 ```
-wget -qO- https://github.com/nextflow-io/nextflow/releases/download/v21.04.1/nextflow-21.04.1-all
+wget -qO- https://github.com/nextflow-io/nextflow/releases/download/v21.04.1/nextflow-21.04.1-all # -qO- writes the downloaded file to the terminal (standard output) instead of saving it
 ```
 
 Then, update the for_sonic.profile and for_sonic.bashrc
@@ -278,11 +303,21 @@ Java install: see [protocol 165](165-java.md).
 Then:
 
 ```
-wget -qO nextflow https://github.com/nextflow-io/nextflow/releases/download/v20.10.0/nextflow
-sudo mv nextflow /usr/local/bin/nextflow
+wget -qO nextflow https://github.com/nextflow-io/nextflow/releases/download/v20.10.0/nextflow # replace 20.10.0 by the desired version (22.10.8 at most for DSL1)
+chmod +x nextflow
+sudo mv nextflow /usr/local/bin/nextflow # or /usr/local/bin/nextflow-dsl1, to keep the nextflow command of a recent version (DSL2)
+nextflow -version # first run: downloads the jar file of this version (needs a compatible java, see section Installation)
+```
+
+Alternatively, without installing it, use any installed nextflow with the NXF_VER variable (see also [protocol 152](152-dsl2.md)):
+
+```
+NXF_VER=22.10.8 nextflow run main.nf # downloads and runs nextflow 22.10.8 (Java 17 is accepted by both 22.10.8 and the recent nextflow launchers)
 ```
 
 ### sdk management
+
+Warning: in November 2026, nextflow is not available in SDKMAN (absent from the list of SDKMAN candidates): use the classic way above, or the NXF_VER variable.
 
 Java install: see [protocol 165](165-java.md).
 
@@ -305,17 +340,19 @@ sdk install nextflow 20.10.0
 nextflow -self-update
 ```
 
-Update the version where it is already installed
+Update the version where it is already installed.
+
+Warning: `-self-update` installs the last version of nextflow, which cannot run DSL1 pipelines (DSL1 support removed in 22.12.0-edge). To change the version of a DSL1 nextflow, install the desired version as explained in section [Old version / previous release](#old-version-previous-release).
 
 # Basic description
 
-See <https://www.nextflow.io/docs/latest/process.html?highlight=tuple>
+See <https://docs.seqera.io/nextflow/process>
 
 ![](img/136-nextflow-dsl1/image1.png){width="61%"}
 
 Nextflow is a DSL (see section [Acronyms](#acronyms)).
 
-Comarison with other workflow managers:
+Comparison with other workflow managers:
 
 ![](img/136-nextflow-dsl1/image2.png)
 
@@ -323,7 +360,7 @@ Comarison with other workflow managers:
 
 Nextflow uses the Groovy language
 
-<https://www.nextflow.io/docs/latest/script.html#language-basics>
+<https://docs.seqera.io/nextflow/script>
 
 <https://groovy-lang.org/>
 
@@ -333,7 +370,7 @@ Nextflow uses the Groovy language
 
 Regex:
 
-<https://www.nextflow.io/docs/latest/script.html#regular-expressions>
+<https://docs.seqera.io/nextflow/script#regular-expressions>
 
 <https://web.archive.org/web/20170621185113/http://naleid.com/blog/2008/05/19/dont-fear-the-regexp/>
 
@@ -354,7 +391,7 @@ nextflow console
 
 Web console:
 
-<http://groovyconsole.appspot.com/edit/34004>
+<https://groovyconsole.dev/>
 
 # Main groovy commands
 
@@ -380,14 +417,14 @@ x.mix(y, z)
 |  |  |
 |----|----|
 | `x.flatten()` | split a list of file inside a single channel x into several channels with one file per channel |
-| `publishDir "x/", mode: 'copy'` | copy the output files defined in the output section into the x folder. The `, mode: 'copy'` precises that we do not want a symbolic file into the x folder pointing to the work folder (default) but that we want a real copy. This avoid to break symbolic links if the wok folder is removed for instance |
+| `publishDir "x/", mode: 'copy'` | copy the output files defined in the output section into the x folder. The `, mode: 'copy'` specifies that we do not want a symbolic file into the x folder pointing to the work folder (default) but that we want a real copy. This avoids breaking symbolic links if the work folder is removed for instance |
 | `tuple` | create a channel containing several info (like a list). Example: `tuple val(name), file(f1), file(f2) from data` |
 | `val(y) from x` | recover a value from x and assign to y. Can be an integer, character, etc. |
 | `file(y) from x` | recover a file from x and assign to y. In `input:` section |
 
 # Script start
 
-Every nexflow script start by at least one channel or one variable that must be defined.
+Every nextflow script starts by at least one channel or one variable that must be defined.
 
 ## Channel
 
@@ -435,12 +472,12 @@ Warning: the `into` operator should be used to connect two or more target channe
 To print the content of a channel:
 
 ```
-tempo_ch.view { "tempo_ch: $it" } // tempo_ch is the name of the channel. The implicit variable "it" means iteration as it takes all the values from 1 to ... it will successively take the values 1, 2, and 3 as iterations go. To complete the answer a bit: any closure {} has the the implicit variable "it". {x->} has no implicit "it" variable, but an explicit "x". {->} has not implicit "it" variable and no explicit variable
+tempo_ch.view { "tempo_ch: $it" } // tempo_ch is the name of the channel. The implicit variable "it" means iteration as it takes all the values from 1 to ... it will successively take the values 1, 2, and 3 as iterations go. To complete the answer a bit: any closure {} has the implicit variable "it". {x->} has no implicit "it" variable, but an explicit "x". {->} has not implicit "it" variable and no explicit variable
 ```
 
 ### Queue and value channels
 
-See <https://www.nextflow.io/docs/latest/channel.html#channel-types>
+See <https://docs.seqera.io/nextflow/workflow>
 
 [Queue channel : single use]{.underline}
 
@@ -512,7 +549,7 @@ See section [Variable scope](#variable-scope) for the scope of the variables.
 
 See <http://groovy-lang.org/groovy-dev-kit.html#Collections-Ranges>
 
-A range is like a Python xrange type, i.e., a range of integers. See <https://fr.wikiversity.org/wiki/Python/Les_types_de_base>
+A range is like a Python range type (xrange in Python 2), i.e., a range of integers. See <https://docs.python.org/3/builtins/stdtypes.html#range>
 
 Example:
 
@@ -527,7 +564,7 @@ assert range[2] == 7
 
 See <http://groovy-lang.org/groovy-dev-kit.html#Collections-Lists>
 
-A list is like a Python list type, i.e., an ordered collection of elements, but it seems that in groovy, they are of same mode. See <https://fr.wikiversity.org/wiki/Python/Les_types_de_base>
+A list is like a Python list type, i.e., an ordered collection of elements, that can be of different types (e.g. `[1, 'a', true]`). See <https://docs.python.org/3/builtins/stdtypes.html#list>
 
 Example:
 
@@ -547,7 +584,7 @@ assert emptyList.size() == 1
 
 See <http://groovy-lang.org/groovy-dev-kit.html#Collections-Maps>
 
-A map is like Python dictionnary type, i.e., an unordered collection of objects. See <https://fr.wikiversity.org/wiki/Python/Les_types_de_base>
+A map is like a Python dictionary type, i.e., a collection of key-value pairs (a java.util.LinkedHashMap by default, which keeps the insertion order). See <https://docs.python.org/3/builtins/stdtypes.html#dict>
 
 Example:
 
@@ -568,9 +605,9 @@ assert emptyMap.get("foo") == 5
 
 ### Tuple
 
-See <https://www.nextflow.io/docs/latest/process.html#output-tuple-of-values>
+See <https://docs.seqera.io/nextflow/process#output-tuples-tuple>
 
-A tuple is like Python tuple type, i.e., an unordered collection of objects. See <https://fr.wikiversity.org/wiki/Python/Les_types_de_base>
+A tuple is like a Python tuple type, i.e., an ordered collection of objects. See <https://docs.python.org/3/builtins/stdtypes.html#tuple>
 
 The tuple qualifier allows you to send multiple values into a single channel. This feature is useful when you need to group together the results of multiple executions of the same process, as shown in the following example:
 
@@ -581,8 +618,8 @@ species_ch = Channel.from 'human', 'cow', 'horse'
 process blast {
 
 input:
-  val query from query_ch
-  file species  from species_ch
+  file query from query_ch
+  val species from species_ch
 
 output:
   tuple val(species), file('result') into blastOuts
@@ -600,9 +637,9 @@ In the above example a BLAST task is executed for each pair of species and query
 
 See <http://groovy-lang.org/groovy-dev-kit.html#_reading_files>
 
-<https://www.nextflow.io/docs/latest/script.html#basic-read-write>
+<https://docs.seqera.io/nextflow/working-with-files#reading-and-writing>
 
-<https://www.nextflow.io/docs/latest/script.html#read-a-file-line-by-line>
+<https://docs.seqera.io/nextflow/working-with-files>
 
 Warning:
 
@@ -610,11 +647,11 @@ Warning:
 file1 = file("fasta/nCov_ampliseq_up.fasta")
 ```
 
-[]{#_Ref88241790}Does not create a file if does not exists, nor read a file, file() create a path object than can then be used to manipulate the path.
+[]{#_Ref88241790}Does not create the file if it does not exist, nor read it: file() creates a path object that can then be used to manipulate the path.
 
 ## Implicit (reserved) variables
 
-<https://www.nextflow.io/docs/latest/script.html#implicit-variables>
+<https://docs.seqera.io/nextflow/script>
 
 Very important variables:
 
@@ -622,14 +659,14 @@ Very important variables:
 |----|----|
 | `launchDir` | The directory where the workflow is run (requires version 20.04.0 or later). |
 | `projectDir` | The directory where the main .nf script is located (requires version 20.04.0 or later). Warning: `baseDir` is deprecated |
-| `workDir` | The directory where tasks temporary files are created. See |
+| `workDir` | The directory where tasks temporary files are created. See section [The work directory](#the-work-directory). |
 
 Dictionary like implicit variables (cannot be easily printed):
 
 |  |  |
 |----|----|
 | `params` | Dictionary like object holding workflow parameters specifing in the config file or as command line options. |
-| `workflow` | Dictionary like object representing workflow information (see See also <https://www.nextflow.io/docs/latest/metadata.html#workflow-introspection>). |
+| `workflow` | Dictionary like object representing workflow information (see <https://docs.seqera.io/nextflow/reference/stdlib-namespaces/workflow>). |
 | `nextflow` | Dictionary like object representing nextflow runtime information (see Nextflow metadata). |
 
 Other variables:
@@ -641,7 +678,7 @@ To use one of this variable:
 ```
 config_file = workflow.configFiles[0] // to get the config file (as a file, not a path string)
 
-out_path_ini = "$baseDir/results"
+out_path_ini = "$projectDir/results" // rather than the deprecated $baseDir
 ```
 
 To print one of this variable:
@@ -668,7 +705,7 @@ nextflow run tutorial.nf --str 'Bonjour le monde'
 
 The string specified on the command line will override the default value of the parameter.
 
-As of version 20.11.0-edge any . (dot) character in a parameter name is interpreted as the delimiter or nested scope e.g. --foo.bar Hello will be accessible from the script as params.foo.bar. If you want to have a parameter name including a . (dot) character escape it using the back-slash character e.g. --foo\\.bar Hello
+As of version 20.11.0-edge any . (dot) character in a parameter name is interpreted as the delimiter of a nested scope e.g. --foo.bar Hello will be accessible from the script as params.foo.bar. If you want to have a parameter name including a . (dot) character escape it using the back-slash character e.g. --foo\\.bar Hello
 
 the variable can be used as it is in the nextflow script:
 
@@ -712,7 +749,7 @@ process <NAME> {
 }
 ```
 
-Can start with directives as `publishDir.`
+Can start with directives as `publishDir`.
 
 And then is made of blocks, like:
 
@@ -725,35 +762,33 @@ And then is made of blocks, like:
 
 If the channel has several values, the process is parallelized.
 
-Full structure :
+Full structure:
 
-process \< name \> { \[ directives \]
+```
+process < name > {
+  [ directives ]
 
-input:
+  input:
+  < process inputs >
 
-\< process inputs \>
+  output:
+  < process outputs >
 
-output:
+  when:
+  < condition >
 
-\< process outputs \>
-
-when :
-
-\< condition \>
-
-\[ script\| shell\| exec \]:
-
-\< user script to be executed \>
-
+  [ script | shell | exec ]:
+  < user script to be executed >
 }
+```
 
 ## Variable scope
 
-Nextflow first check if the variable is present 1) in the script of the execution block of a process, 2) in the execution block of a process, but before the script, 3) in the channel, then in the nextflow script, and then in the system (\$PATH for instance).
+Nextflow first checks if the variable is present 1) in the script of the execution block of a process, 2) in the execution block of a process, but before the script, 3) in the channel, then in the nextflow script, and then in the system (\$PATH for instance).
 
 ![](img/136-nextflow-dsl1/image3.png){width="40%"}
 
-Single quotes in the execution block scoops the scope and goes directly into the system environment if the variable is not defined between the quotes. See <https://www.nextflow.io/docs/latest/process.html#script>.
+Single quotes in the execution block skip the nextflow scope: a variable not defined between the quotes is taken from the system environment (bash). See <https://docs.seqera.io/nextflow/process#script>.
 
 Example: copy-paste the following code into the file /mnt/c/Users/Gael/Desktop/caca.nf
 
@@ -761,7 +796,7 @@ Example: copy-paste the following code into the file /mnt/c/Users/Gael/Desktop/c
 x=4
 
 process A {
-x=3 # variable cannot be defined inside process but outside of the execution block
+x=3 // variable cannot be defined inside process but outside of the execution block
 
 output:
 "res.txt"
@@ -770,7 +805,7 @@ script:
 x=2
 """
 x=1
-echo "Result is:" \$x > res.txt # if $x is used, it is replaced during the writting into the work/.../.command.sh file before execution of this file
+echo "Result is:" \$x > res.txt # if $x is used, it is replaced during the writing into the work/.../.command.sh file before execution of this file
 """
 }
 ```
@@ -803,7 +838,7 @@ With no inactivation, the replacement of \$x is performed before the writing of 
 echo "Result is:" $x > res.txt
 ```
 
-With `//x=2`, the replacement of \$x is performed before the writing of `.command.sh`, and the result is 4, because a ariable cannot be defined inside process but outside of the execution block.
+With `//x=2`, the replacement of \$x is performed before the writing of `.command.sh`, and the result is 4, because a variable cannot be defined inside process but outside of the execution block.
 
 ```
 //x=4
@@ -874,7 +909,7 @@ process configBackup {
 }
 ```
 
-The directory work\\b0\\2f59852ea304ebe335edfdf3fd9d68 is created and the file config_file (which is by default `"${projectDir}/nextflow.config"` except if -c option of nextflow run is used) is, added, using a symbolic link (warning: not seen through Windows OS windows):
+The directory work\\b0\\2f59852ea304ebe335edfdf3fd9d68 is created and the file config_file (which is by default `"${projectDir}/nextflow.config"` except if -c option of nextflow run is used) is added, using a symbolic link (warning: not seen through Windows OS windows):
 
 ![](img/136-nextflow-dsl1/image4.png)
 
@@ -890,33 +925,33 @@ Then, the file is copied into the `publishDir` folder using a symbolic link (war
 
 ![](img/136-nextflow-dsl1/image5.png)
 
-Now if in (1) `publishDir "${out_path}", mode: 'copy`' is used at the beginning of the process, then the file is copied hard into the `publishDir` folder:
+Now if in (1) `publishDir "${out_path}", mode: 'copy'` is used at the beginning of the process, then the file is copied hard into the `publishDir` folder:
 
 ![](img/136-nextflow-dsl1/image6.png)
 
-Now if in (1) `publishDir "${out_path}", mode: 'copy' overwrite: false` is used at the beginning of the process, then the file is copied into the `publishDir` folder according to the mode, but only if the file is not already in the `publishDir` folder, whatever the form.
+Now if in (1) `publishDir "${out_path}", mode: 'copy', overwrite: false` is used at the beginning of the process, then the file is copied into the `publishDir` folder according to the mode, but only if the file is not already in the `publishDir` folder, whatever the form.
 
-If an input file is modified in a process, we could imagine than only the file present in the work directory is modified. But due to the symbolic link, the initial file will be also modified. To prevent this:
+If an input file is modified in a process, we could imagine that only the file present in the work directory is modified. But due to the symbolic link, the initial file will be also modified. To prevent this:
 
-\- NEVER modify a file using the same name. always change the mane of the modified file.
+\- NEVER modify a file using the same name. always change the name of the modified file.
 
 \- ALWAYS copy these files in the process that modifies the file, not in another process (to optimize the -resume option of nextflow run).
 
 ## Directives
 
-<https://www.nextflow.io/docs/latest/process.html#directives>
+<https://docs.seqera.io/nextflow/process#directives>
 
 |  |  |
 |----|----|
 | `publishDir` | where to publish the output files. Example: `publishDir "${results}/", mode: 'copy'` |
-| `cache` | store the process results to a local cache. When the cache is enabled and the pipeline is launched with the -resume option, any following attempt to execute the process, along with the same inputs, will cause the process execution to be skipped, producing the stored data as the actual results. Example: `cache 'false'`. The `'deep'` or `'lenient'` value can be used instead of `'true'` or `'false'`. See <https://www.nextflow.io/docs/latest/process.html?highlight=deep#cache> |
+| `cache` | store the process results to a local cache. When the cache is enabled and the pipeline is launched with the -resume option, any following attempt to execute the process, along with the same inputs, will cause the process execution to be skipped, producing the stored data as the actual results. Example: `cache 'false'`. The `'deep'` or `'lenient'` value can be used instead of `'true'` or `'false'`. See <https://docs.seqera.io/nextflow/reference/process> |
 | `executor` | where processes are executed. By default a process uses the executor defined globally in the nextflow.config file. Example: `executor 'local'` |
 | `tag` | associate each process execution with a custom label, so that it will be easier to identify them in the log file or in the trace execution report. Example: `tag "${name}"` |
 | `label` | connect the current process with the withLabel: . Example: `label 'bwa'` |
 
 ### publishDir
 
-See <https://www.nextflow.io/docs/latest/process.html#publishdir>.
+See <https://docs.seqera.io/nextflow/reference/process>.
 
 The `publishDir` directive copies output files of the output block into a folder. Example:
 
@@ -953,11 +988,11 @@ To get several output in folders (not into channels), use publishDir:
 
 ## Input
 
-<https://www.nextflow.io/docs/latest/process.html#inputs>
+<https://docs.seqera.io/nextflow/process#inputs>
 
-Warning: only channels can be specified in this block, even is it is not specified by "from" (which means in that case that the input name is the same as the channel name).
+Warning: only channels (or values, converted into value channels, see section [Queue and value channels](#queue-and-value-channels)) can be specified in this block, even if it is not specified by "from" (which means in that case that the input name is the same as the channel name).
 
-Warning: it is possible to use variables in the script block that does not come from a channel (see section [Variable scope](#variable-scope)). But not recommanded, notably to benefit from the -resume option if cache 'true'. Indeed, if a variable is modified, the -resume option + cache 'true' will not detect it and will rerun the process.
+Warning: it is possible to use variables in the script block that do not come from a channel (see section [Variable scope](#variable-scope)). But not recommended, notably to benefit from the -resume option if cache 'true'. Indeed, if such a variable is used as a bash variable (`\$x`) and is modified, the -resume option + cache 'true' will not detect it and will not rerun the process (see point 5 of section [Warnings](#warnings)).
 
 Warning: a list in the input block, example
 
@@ -970,7 +1005,7 @@ process foo {
 
 results in a script run for each element of the list, independently. The parallelized processes are isolated from the others.
 
-Warning: a list of files in the input block for which we would except a parallelization, is not parallelized if another input has a unique file: only one of the files is processed.
+Warning: a list of files in the input block for which we would expect a parallelization, is not parallelized if another input has a unique file: only one of the files is processed.
 
 ```
 input:
@@ -979,7 +1014,7 @@ input:
     file "report.rmd" from log_ch14.first() // a single file in log_ch14
 ```
 
-In this example, the three channels `dup_ch`, `bowtie2_ch` and `q20_ch` are assembled into a single one. The file_name variable is single but has no influence on the parallized process. However, `report.rmd` is a single file. If written as `file "report.rmd" from log_ch14`, the process takes only one of the three files from `dup_ch.mix(bowtie2_ch, q20_ch)` for the process. The `first()` operator is a trick to let nextflow believe that there are three files in `log_ch14`, which allow the parallelization. Warning, at that stage, the single `report.rmd` file are in three channels. In addition, the printing of the process shows that only one process is performed, while in fact 3. (See the .nextflow.log for the path of the three parallelized process). Thus, the `first()` strategy is not recommanded. It is better to have a correct definition of the parallelization.
+In this example, the three channels `dup_ch`, `bowtie2_ch` and `q20_ch` are assembled into a single one. The file_name variable is single but has no influence on the parallelized process. However, `report.rmd` is a single file. If written as `file "report.rmd" from log_ch14`, the process takes only one of the three files from `dup_ch.mix(bowtie2_ch, q20_ch)` for the process. The `first()` operator is a trick to let nextflow believe that there are three files in `log_ch14`, which allow the parallelization. Warning, at that stage, the single `report.rmd` file are in three channels. In addition, the printing of the process shows that only one process is performed, while in fact 3. (See the .nextflow.log for the path of the three parallelized process). Thus, the `first()` strategy is not recommended. It is better to have a correct definition of the parallelization.
 
 Nextflow processes are isolated from each other but can communicate between themselves sending values through channels. The input block defines from which channels the process expects to receive data. You can only define one input block at a time and it must contain one or more input declarations. The input block follows the syntax shown below:
 
@@ -991,7 +1026,7 @@ input:
 Example:
 
 ```
-    Input:
+    input:
     file tempo1 from file1
 ```
 
@@ -1015,11 +1050,19 @@ variable that will contain the data from the channel
 
 [source channel]{.underline}
 
-Name of the channel to use. Must be preceeded by the keyword "from".
+Name of the channel to use. Must be preceded by the keyword "from".
 
-[[attribute]{.underline}]{.red}
+[attribute]{.underline}
 
-[input optional attributes. Example ?]{.red}
+Optional. Name of the file staged in the work directory, given by the `name` attribute (`file` qualifier) or the `stageAs` option (`path` qualifier). Examples (DSL1 syntax, nextflow 22.04.5 documentation):
+
+```
+input:
+file query_file name 'query.fa' from proteins // the file is staged as query.fa in the work directory and called query_file in the script block
+path x, stageAs: 'data.txt' from '/some/data/file.txt' // idem with the path qualifier
+```
+
+Shorter syntax, the staged name being also used in the script block: `file 'query.fa' from proteins`.
 
 [Example]{.underline}
 
@@ -1066,7 +1109,7 @@ process basicExample {
   """
 ```
 
-Warning: if num is made of several values, while ref is made of only one, but that both have to be used in the process, `.first()` has to be used.
+Warning: if num is made of several values, while time is made of only one, but that both have to be used in the process, `.first()` has to be used.
 
 Warning with the scope of nextflow (see section [Variable scope](#variable-scope)). Examples:
 
@@ -1083,7 +1126,7 @@ script:
 x=2
 """
 x=1
-echo "Result is:" $x > res.txt # if $x is used, it is replaced during the writting into the work/.../.command.sh file before execution of this file
+echo "Result is:" $x > res.txt # if $x is used, it is replaced during the writing into the work/.../.command.sh file before execution of this file
 """
 }
 num=Channel.from(5)
@@ -1098,7 +1141,7 @@ script:
 //x=2
 """
 x=1
-echo "Result is:" $x > res.txt # if $x is used, it is replaced during the writting into the work/.../.command.sh file before execution of this file
+echo "Result is:" $x > res.txt # if $x is used, it is replaced during the writing into the work/.../.command.sh file before execution of this file
 """
 }
 ```
@@ -1116,11 +1159,11 @@ process dsrc2gz {
 	tuple val(name), file(r1), file(r2) from dsrc
 ```
 
-The dsrc channel is an object a bit like a list, made of 8 compartments, one for each file name, each compartment having 3 values: a name (corresponding to \*), and two file names (corresponding to \*\_1.fq.gz and \*\_2.fq.gz)
+The dsrc channel is an object a bit like a list, made of 8 compartments, one for each file name, each compartment having 3 values: a name (corresponding to \*), and two file names (corresponding to \*\_R1.fastq.dsrc and \*\_R2.fastq.dsrc)
 
 With repeated inputs:
 
-<https://www.nextflow.io/docs/latest/process.html#input-repeaters>
+<https://docs.seqera.io/nextflow/process#input-repeaters-each>
 
 With fasta files:
 
@@ -1129,19 +1172,19 @@ With fasta files:
     set  id, seqString from fasta_ch.splitFasta(record:[header: true, seqString: true]) // warning: several data -> parall expected
 ```
 
-splitFasta(record:\[header: true, seqString: true\]) split a fasta files in records (one per sequence), each record with two items: the first is the header and the second the seq string. See <https://www.nextflow.io/docs/latest/operator.html#splitfasta>
+splitFasta(record:\[header: true, seqString: true\]) split a fasta files in records (one per sequence), each record with two items: the first is the header and the second the seq string. See <https://docs.seqera.io/nextflow/reference/operator#splitfasta>
 
-set takes the first and second items of the record
+set takes the first and second items of the record (of note, `set` is deprecated: use `tuple` instead)
 
 ## Output
 
-<https://www.nextflow.io/docs/latest/process.html#outputs>
+<https://docs.seqera.io/nextflow/process#outputs>
 
-Warning: it is not possible to send a variable, a value, string, etc., from a complex script into channels. Only files works. The only way to get a variable is if the script return a single thing, which can be capted by the stdout qualifier.
+Warning: it is not possible to send into channels a variable, a value, string, etc., computed by the bash script, with the `val` qualifier (which only sends nextflow variables). Only files work, or bash variables with the `env` qualifier (see the output qualifier table below). Otherwise, the only way to get a variable is if the script returns a single thing, which can be captured by the stdout qualifier.
 
 Warning: to get an output file of a script into a result directory, we must 1) declare the output file into the output block (whatever sent into a channel or not), and 2) use the publishDir directive (see section [Directives](#directives)).
 
-Warning: if an an output file of a script is not declared in the output block, it will never be present in the result directory. If it is present in the output block, it will depend of what is written in the publishDir directive.
+Warning: if an output file of a script is not declared in the output block, it will never be present in the result directory. If it is present in the output block, it will depend of what is written in the publishDir directive.
 
 The output declaration block allows you to define the channels used by the process to send out the results produced. You can only define one output block at a time and it must contain one or more output declarations.
 
@@ -1157,29 +1200,29 @@ If not `into` used, a channel with the same name is created (as for the input bl
 Example:
 
 ```
-    Output:
+    output:
     file "example1.txt" into tempo2,tempo3
 ```
 
 Several channels can be created here
 
-Global pattern can be used to specify several file names (see [protocol 44](044-bash.md)):
+Glob pattern can be used to specify several file names (see [protocol 44](044-bash.md)):
 
 ```
-    Output:
+    output:
     file "{head,table}*.txt" into tempo2
 ```
 
 [Output qualifier]{.underline}
 
-Declares the type of data to be received
+Declares the type of data to be sent
 
 |  |  |
 |----|----|
 | `val` | send variables with the name specified over the output channel |
-| `env` | send a file defined in the process environment with the name specified over the output channel |
+| `env` | send the variable defined in the process environment (bash variable) with the name specified over the output channel |
 | `file` | send a file produced by the process with the name specified over the output channel |
-| `path` | [idem]{.red} `file` |
+| `path` | idem `file` (`path` replaces `file` from nextflow 19.10.0), but `:` is not a path separator: `path 'foo:bar'` sends a single file named foo:bar, while `file 'foo:bar'` sends two files named foo and bar |
 | `stdout` | send the executed process `stdout` over the output channel |
 | `tuple` | send multiple values over the same output channel |
 
@@ -1189,11 +1232,19 @@ variable that will be sent into the channel
 
 [target channel]{.underline}
 
-Name of the channel to use. Must be preceeded by the keyword "into".
+Name of the channel to use. Must be preceded by the keyword "into".
 
-[[attribute]{.underline}]{.red}
+[attribute]{.underline}
 
-[output optional attributes. Example ?]{.red}
+Optional. Examples (DSL1 syntax, nextflow 22.04.5 documentation):
+
+```
+output:
+file("output.txt") optional true into outChannel // the process does not fail if output.txt is not created (outChannel only receives the output.txt files of the tasks that created one)
+file 'chunk_*' into letters mode flatten // each file matching chunk_* is sent separately into the letters channel, instead of a single list of files (DSL1 only)
+```
+
+Other attributes of the file outputs: `glob false` (the name is not a glob pattern), `hidden true` (hidden files included), `followLinks false`, `type 'dir'` (or `'file'`, `'any'`), `maxDepth 1` (number of directory levels visited), `includeInputs true` (input files matching the glob pattern included). Example: `file "*.txt" hidden true into txt_ch`.
 
 [Example]{.underline}
 
@@ -1249,7 +1300,7 @@ process indexRef {
 
 `val(x.Name)` take the name of the variable x that is a file, and take it as character using val()
 
-See also <https://www.nextflow.io/docs/latest/script.html#check-file-attributes> where:
+See also <https://docs.seqera.io/nextflow/working-with-files> where:
 
 |  |  |
 |----|----|
@@ -1269,11 +1320,11 @@ To get several output in folders (not into channels), use publishDir:
 
 ## When
 
-<https://www.nextflow.io/docs/latest/process.html#when>
+<https://docs.seqera.io/nextflow/process#when>
 
 ## Execution block
 
-<https://www.nextflow.io/docs/latest/process.html>
+<https://docs.seqera.io/nextflow/process>
 
 A process contains one and only one script or shell or exec block, and it must be the last statement when the process contains input and output declarations. The entered string is executed as a Bash script in the host system. It can be any command, script or combination of them, that you would normally use in terminal shell or in a common Bash script.
 
@@ -1291,7 +1342,7 @@ A process contains one and only one script or shell or exec block, and it must b
     """
 ```
 
-3\) When using files to run in the `script` section, located in the ./bin folder, always precise the executing file to use with the shebang. Example with a .R file. The `script` section is:
+3\) When using files to run in the `script` section, located in the ./bin folder, always specify the executing file to use with the shebang. Example with a .R file. The `script` section is:
 
 ```
     script:
@@ -1333,11 +1384,11 @@ We can also use the absolute path of the executing file:
     """
 ```
 
-5\) It is possible to use variables that are not declared in the input block. But not recommanded, notably to help the -resume option if cache 'true' [(it might be possible that the -resume option check the modifications of variables in channel but not other variables ?)]{.red}.
+5\) It is possible to use variables that are not declared in the input block. But not recommended, notably to help the -resume option if cache 'true'. Indeed, the cache key (hash) of a task, compared by -resume, includes the inputs, the script, the container and the scripts of the bin folder used by the task, and also the value of the nextflow variables written in the script block, even if not declared in the input block (variables of the .nf file, `${params.x}`, variables of the `env{}` scope of the config file written `${x}`): if one of them is modified, the task is rerun. But it does not include the bash variables (`\$x`), for instance the environment variables of the `env{}` scope of the config file used as bash variables: if such a variable is modified, -resume does not rerun the task. See <https://docs.seqera.io/nextflow/cache-and-resume#task-hash> (same in nextflow 20.10 to 22.10).
 
 6\) The number of character must not be too long in that section. Otherwise, weird messages can appear (see section [Weird message (with process run but no output)](#weird-message-with-process-run-but-no-output)).
 
-7\) Every messages and warnings coming from this section are not displayed in the executing window. Only error are returned by nextflow. The other messages are in the .command.log and .command.out files, in the work folder of the process:
+7\) Every messages and warnings coming from this section are not displayed in the executing window. Only errors are returned by nextflow. The other messages are in the .command.log and .command.out files, in the work folder of the process:
 
 ![](img/136-nextflow-dsl1/image7.png){width="48%"}
 
@@ -1352,6 +1403,8 @@ parseDb_filtering.out.unproductive_ch.count().subscribe{
     }
 }
 ```
+
+Of note, `workflow{}` and `.out` are DSL2 syntax (in DSL1, write this code outside of the processes, with the name of the output channel). In addition, `count()` sends a number, not the file: the file has to be copied with a `subscribe{it -> it.copyTo(...)}` on the channel of the file (see section [weird behavior of collectFile()](#weird-behavior-of-collectfile)).
 
 8\) The use of `|& tee -a file.log` prevents the arrest of the nextflow execution and error message display. Example :
 
@@ -1372,7 +1425,7 @@ parseDb_filtering.out.unproductive_ch.count().subscribe{
 
 With such script section, the error message is printed into the file_assembly.log file, but not in the console. And the process is not interrupted.
 
-Removing `|& tee -a file_assembly.log` solves the problem.
+Removing `|& tee -a file_assembly.log` solves the problem. Reason: the exit status of a pipe is the one of its last command (here tee, which succeeds). To keep both the log file and the error, add `set -o pipefail` at the beginning of the script section (the exit status of the pipe is then the last non-zero one).
 
 ### Script
 
@@ -1406,7 +1459,7 @@ No nextflow variable evaluation and single line -\> single quote or triple singl
   '''
 ```
 
-In this example PATH is not subtituted before sending the script to bash (default).
+In this example PATH is not substituted before sending the script to bash (default).
 
 No nextflow variable evaluation and multiple lines -\> triple single quote. Example:
 
@@ -1437,7 +1490,7 @@ Nextflow variable evaluation and multiple lines -\> triple double quote. Example
   """
 ```
 
-Here, the quotes inside the script are inactivated using `\.`
+Here, the quotes inside the script are inactivated using `\`.
 
 Another example
 
@@ -1447,7 +1500,7 @@ Another example
   """
 ```
 
-Here, the \\n inside the script is inactivated using `\.`
+Here, the \\n inside the script is inactivated using `\`.
 
 Full example
 
@@ -1468,7 +1521,7 @@ The shebang is used to force the execution using bash (another language can be u
 
 The `$` of `num` is not inactivated because we need the variable substitution before sending the code to bash. However, the `$((` has to be inactivated using `\`, because it has to be interpreted only during bash execution.
 
-Warning, some implicit variables of nextflow, like (see section [0](#_Ref88241790)) cannot be printed easily since it contains \$ that should be inactivated.
+Warning, some implicit variables of nextflow (see section [Implicit (reserved) variables](#implicit-reserved-variables)) cannot be printed easily since they contain \$ that should be inactivated.
 
 ### Shell
 
@@ -1523,15 +1576,15 @@ To execute native codes.
 
 See
 
-<https://www.nextflow.io/docs/latest/process.html#native-execution>
+<https://docs.seqera.io/nextflow/process#native-execution>
 
-<https://www.nextflow.io/docs/latest/script.html#language-basics>
+<https://docs.seqera.io/nextflow/script>
 
 # Operators
 
 ## Nextflow
 
-<https://www.nextflow.io/docs/latest/operator.html>
+<https://docs.seqera.io/nextflow/reference/operator>
 
 ## Groovy
 
@@ -1539,7 +1592,9 @@ See
 
 # Closure functions
 
-See <https://www.nextflow.io/docs/latest/script.html#closures>
+See <https://docs.seqera.io/nextflow/script#closures>
+
+Of note, in the config file, a scope like `executor` is written as a closure:
 
 ```
 executor {
@@ -1552,7 +1607,7 @@ executor {
 
 ## Defaults names
 
-Nextflow recognize main.nf and nextflow.config as the two nf and config files by default.
+Nextflow recognizes main.nf and nextflow.config as the two nf and config files by default.
 
 When using `nextflow run`, this means that:
 
@@ -1572,7 +1627,7 @@ nextflow run https://gitlab.pasteur.fr/gmillot/project_a -r master
 
 ### Local running
 
-Where the instruction is executed is important. Indeed, several files and folders are created at this place: result, work, .nexflow, etc. Once the location chosen using cd, do:
+Where the instruction is executed is important. Indeed, several files and folders are created at this place: result, work, .nextflow, etc. Once the location chosen using cd, do:
 
 ```
 nextflow run /home/gael/tmp/main.nf
@@ -1594,7 +1649,7 @@ See section [Check that a distant server is mounted](#check-that-a-distant-serve
 
 See section [Precision when running a distant nextflow file](#precision-when-running-a-distant-nextflow-file).
 
-[If the linkage.nf file in a public gitlab repository]{.underline}
+[If the linkage.nf file is in a public gitlab repository]{.underline}
 
 Run the following command from where you want the results:
 
@@ -1606,7 +1661,7 @@ nextflow run -hub pasteur gmillot/genetic_linkage -r v1.0.0
 
 Warning : the .config file used by default is the one present in the distant repository. The config file can be on the local computer but -c option has to be used.
 
-[If the linkage.nf file in a private gitlab repository]{.underline}
+[If the linkage.nf file is in a private gitlab repository]{.underline}
 
 Create the scm file:
 
@@ -1667,8 +1722,7 @@ The `.nextflow/assets` folder is not used.
 
 Start with:
 
-````
-```{bash, eval = FALSE}
+```
 EXEC_PATH="/pasteur/zeus/projets/p01/BioIT/gmillot/project_a" # where the bin folder of the main.nf script is located
 export CONF_BEFORE=/opt/gensoft/exe # on maestro
 export JAVA_CONF=java/13.0.2
@@ -1685,7 +1739,6 @@ MODULES="${CONF_BEFORE}/${JAVA_CONF}/${JAVA_CONF_AFTER},${CONF_BEFORE}/${SINGU_C
 # chmod 755 ${EXEC_PATH}/bin/*.* # not required when using the gitlab repo to run the script. Neither required if no bin folder
 module load ${JAVA_CONF} ${SINGU_CONF} ${GIT_CONF} ${GRAPHVIZ_CONF}
 ```
-````
 
 Then run like this:
 
@@ -1703,7 +1756,7 @@ Adapted code:
 
 ```
 HOME_INI=$HOME
-HOME="${ZEUSHOME}/genetic_linkage/" # $HOME changed to allow the creation of .nextflow into /$ZEUSHOME/genetic_linkage/, for instance. See NFX_HOME in the nextflow software script
+HOME="${ZEUSHOME}/genetic_linkage/" # $HOME changed to allow the creation of .nextflow into /$ZEUSHOME/genetic_linkage/, for instance. See NXF_HOME in the nextflow software script
 trap '' SIGINT
 nextflow run --modules ${MODULES} linkage.nf -c linkage.config
 HOME=$HOME_INI
@@ -1716,7 +1769,7 @@ If an error message appears, like:
 Unknown error accessing project `gmillot/project_a` -- Repository may be corrupted: /pasteur/sonic/homes/gmillot/.nextflow/assets/gmillot/project_a
 ```
 
-Use to purge the
+Purge the local copy of the repository using:
 
 ```
 rm -rf /pasteur/sonic/homes/gmillot/.nextflow/assets/gmillot*
@@ -1803,15 +1856,15 @@ nextflow run /home/gael/tmp/main.nf -resume # the last one
 
 ## Precision when running a distant nextflow file
 
-See <https://www.nextflow.io/docs/latest/sharing.html#running-a-pipeline>
+See <https://docs.seqera.io/nextflow/sharing>
 
 Warning:
 
-1\) Does not work if main.nf and nextflow.config are not named like this.
+1\) Does not work if main.nf and nextflow.config are not named like this (for main.nf, except with the `-main-script` option of `nextflow run`, or `mainScript` in the `manifest` scope of nextflow.config).
 
 2\) It seems that the -r option (section [The -r option](#the--r-option)) does not work if no main.nf and nextflow.config are present in the master branch. See <https://github.com/nextflow-io/nextflow/issues/1591>
 
-3\) When executing a distant .nf file, nextflow first pulls the repo to the .nextflow\\assets\\ folder, where the nextflow run command is executed. If the folder already exists, nextflow does not compare the distant repo with the local pulled one. It goes directly to the local one. Thus, if the folder is corrupted or empty, an error message will appear, even if the distant repo is ok.
+3\) When executing a distant .nf file, nextflow first pulls the repo to the \$HOME/.nextflow/assets folder (see section [On clusters](#on-clusters)), not where the nextflow run command is executed. If the folder already exists, nextflow does not compare the distant repo with the local pulled one. It goes directly to the local one. Thus, if the folder is corrupted or empty, an error message will appear, even if the distant repo is ok.
 
 See section [Check that a distant server is mounted](#check-that-a-distant-server-is-mounted) if nothing happens, like:
 
@@ -1833,7 +1886,7 @@ Note that `gael-millot/project_a` is called the "qualified name". The qualified 
 
 [Pre-registered repo]{.underline}
 
-First, precise the repo thanks to the -hub option, then the user account thanks to the -user option, then the name of the project:
+First, specify the repo thanks to the -hub option, then the user account thanks to the -user option, then the name of the project:
 
 ```
 nextflow run -hub github -user gael-millot project_a
@@ -1865,7 +1918,7 @@ Warning: see section [Precision when running a distant nextflow file](#precision
 
 About the SCM file:
 
-<https://www.nextflow.io/docs/latest/sharing.html#scm-configuration-file>
+<https://docs.seqera.io/nextflow/git>
 
 See the site of Remi Planel:
 
@@ -1902,7 +1955,7 @@ nextflow run -hub pasteur -user gmillot project_a
 
 See also:
 
-<https://www.nextflow.io/blog/2021/configure-git-repositories-with-nextflow.html>
+<https://seqera.io/blog/configure-git-repositories-with-nextflow/>
 
 ### The -r option
 
@@ -1942,9 +1995,7 @@ nextflow run -hub pasteur gmillot/project_a -r v1.0.0 -c /pasteur/appa/homes/gmi
 
 ### Several nextflow execution
 
-[Does not work]{.red}
-
-The determinant factor is the .nextflow file: only one can be used per ongoing run. The idea is thus to create a new .nextflow folder in different tmp folders:
+Two runs executed at the same time must not be launched from the same folder: the .nextflow folder of a run (cache and history, used by -resume), its .nextflow.log file and its work folder are created in the folder where `nextflow run` is executed, and must not be shared by two ongoing runs (see <https://training.nextflow.io/2.2/basic_training/cache_and_resume/>). Thus, the procedure below, which creates a new \$HOME/.nextflow folder for each run, is not enough if the runs are launched from the same folder: \$HOME/.nextflow (NXF_HOME) only contains the pulled pipelines (assets folder), the scm file and the nextflow program. Launch each run from its own folder (cd into it before `nextflow run`). A separate \$HOME/.nextflow (better set with `export NXF_HOME=<path>` than by changing \$HOME) is only required to run at the same time two revisions (-r) of the same distant pipeline, because the assets folder contains a single copy of each pipeline:
 
 ```
 mkdir $ZEUSHOME/project_a/temp1
@@ -1955,7 +2006,7 @@ nextflow run --modules ${MODULES} -hub pasteur gmillot/project_a -r v7.1.0 -c $H
 HOME="/pasteur/appa/homes/gmillot/"
 ```
 
-Another important thing is to execute the command where the singularity folder is present to prevent pulling docker images each time. Example of procedure for slurm:
+Another important thing is to execute the command where the singularity folder is present to prevent pulling docker images each time (or better, give the absolute path of the folder of the singularity images with cacheDir in the singularity scope, or with the NXF_SINGULARITY_CACHEDIR variable, see section [singularity](#singularity)). Example of procedure for slurm:
 
 ```
 cd $ZEUSHOME/project_a
@@ -2119,9 +2170,9 @@ See trace in section [Parameter and execution report](#parameter-and-execution-r
 
 # Config file
 
-<https://www.nextflow.io/docs/latest/config.html#configuration-file>
+<https://docs.seqera.io/nextflow/config>
 
-<https://carpentries-incubator.github.io/workflows-nextflow/08-configuration/index.html>
+<https://carpentries-incubator.github.io/workflows-nextflow/09-configuration.html>
 
 ## Name and location of the config file
 
@@ -2133,15 +2184,15 @@ in the same folder as the main.nf file.
 
 ## Priorities of variables
 
-<https://www.nextflow.io/docs/latest/config.html?highlight=params#configuration-file>
+<https://docs.seqera.io/nextflow/config>
 
-When a pipeline script is launched, Nextflow looks for configuration files in multiple locations. Since each configuration file can contain conflicting settings, the sources are ranked to decide which settings to are applied. All possible configuration sources are reported below, listed in order of priority:
+When a pipeline script is launched, Nextflow looks for configuration files in multiple locations. Since each configuration file can contain conflicting settings, the sources are ranked to decide which settings are applied. All possible configuration sources are reported below, listed in order of priority:
 
 Parameters specified on the command line (--something value)
 
 Parameters provided using the -params-file option
 
-Config file specified using the -C my_config option
+Config file specified using the -c my_config option
 
 The config file named nextflow.config in the current directory
 
@@ -2159,7 +2210,7 @@ Three main sections inside a config file: variables, scopes and directives
 
 ## Variables
 
-Variables can be defined at the begining of the config file
+Variables can be defined at the beginning of the config file
 
 1\) variables that will be used in the main.nf file.
 
@@ -2171,7 +2222,7 @@ The following sections cannot be used in nextflow scripts, only in config files.
 
 ### env
 
-This scope allows to declare variables that will be used in the main executed nf file.
+This scope allows to declare variables that will be used in the main executed nf file (they are also exported as environment variables in the tasks).
 
 See an example of how to write variables in env:
 
@@ -2179,17 +2230,17 @@ See an example of how to write variables in env:
 
 ### executor
 
-<https://www.nextflow.io/docs/latest/config.html#scope-executor>
+<https://docs.seqera.io/nextflow/reference/config>
 
 ### singularity
 
-<https://www.nextflow.io/docs/latest/config.html#scope-singularity>
+<https://docs.seqera.io/nextflow/reference/config>
 
 To understand how singularity is used by nextflow instead of docker :
 
-<https://www.nextflow.io/docs/latest/singularity.html#singularity-page>
+<https://docs.seqera.io/nextflow/container>
 
-See notably <https://www.nextflow.io/docs/latest/singularity.html#singularity-docker-hub>
+See notably <https://docs.seqera.io/nextflow/container>
 
 Warning: python can have problems with singularity. The error message is:
 
@@ -2236,7 +2287,7 @@ cacheDir The directory where remote Singularity images are stored. When using a 
 
 In singularity, there is no entrypoint to manage.
 
-Remember that Nextflow use singularity exec and not singularity run (see protocol ).
+Remember that Nextflow uses singularity exec and not singularity run (see [protocol 135](135-apptainer.md)).
 
 ### Docker
 
@@ -2249,21 +2300,21 @@ docker{
 }
 ```
 
-runOptions This attribute can be used to provide any extra command line options supported by the docker exec.
+runOptions This attribute can be used to provide any extra command line options supported by the docker run command.
 
 > --entrypoint "" Overwrite the default entrypoint set by the image of the container, so that it uses the system (bash for instance).
 
-<https://www.nextflow.io/docs/latest/config.html#scope-docker>
+<https://docs.seqera.io/nextflow/reference/config>
 
 ### process
 
-<https://www.nextflow.io/docs/latest/config.html#scope-process>
+<https://docs.seqera.io/nextflow/reference/config>
 
 # Info about the run
 
 ## Run metadata
 
-<https://www.nextflow.io/docs/latest/metadata.html#workflow-introspection>
+<https://docs.seqera.io/nextflow/reference/stdlib-namespaces/workflow>
 
 The `workflow` object contains many info about the run that are listed in the link above. To get them, use for instance:
 
@@ -2272,26 +2323,26 @@ println "Project : $workflow.projectDir"
 println "Git info: $workflow.repository - $workflow.revision [$workflow.commitId]"
 println "Cmd line: $workflow.commandLine"
 println "configFiles: $workflow.configFiles"
-println "configFiles: $workflow.configFiles[0]"
+println "configFiles: ${workflow.configFiles[0]}"
 
 config_file = workflow.configFiles[0] // to get the config file (as a file, not a path string)
 ```
 
 ## Parameter and execution report
 
-<https://www.nextflow.io/docs/latest/config.html#config-scopes>
+<https://docs.seqera.io/nextflow/reference/config#config-scopes>
 
 Several scopes are interesting:
 
 |  |  |
 |----|----|
-| report | <https://www.nextflow.io/docs/latest/config.html#scope-report> |
+| report | <https://docs.seqera.io/nextflow/reference/config> |
 | trace | provide information about each process execution, including the path in the work directory where to find all the execution report files. Somehow, similar to the printing during nextflow execution. See section [The work directory](#the-work-directory). |
 | timeline | time line of each process |
 
 ![](img/136-nextflow-dsl1/image11.png){width="75%"}
 
-dag graph in the dot format of the workflow. Graphviz software (<https://graphviz.org/download/>) is required to see the graph. For formats other than dot, see <https://www.nextflow.io/docs/latest/tracing.html#dag-visualisation>. To install graphviz: <http://www.graphviz.org/download/>
+dag graph in the dot format of the workflow. Graphviz software (<https://graphviz.org/download/>) is required to see the graph. For formats other than dot, see <https://docs.seqera.io/nextflow/reports>. To install graphviz: <http://www.graphviz.org/download/>
 
 ```
 sudo apt install graphviz
@@ -2299,11 +2350,11 @@ sudo apt install graphviz
 
 Parameters of the report scope:
 
-<https://www.nextflow.io/docs/latest/config.html#config-report>
+<https://docs.seqera.io/nextflow/reference/config>
 
 ## The work directory
 
-During each worflow execution, a working directory is created in the work directory for each process. The full path is indicated in the trace file (section [Parameter and execution report](#parameter-and-execution-report)). Example of trace content:
+During each workflow execution, a working directory is created in the work directory for each process. The full path is indicated in the trace file (section [Parameter and execution report](#parameter-and-execution-report)). Example of trace content:
 
 ![](img/136-nextflow-dsl1/image12.png)
 
@@ -2311,27 +2362,26 @@ Example of the content of the corresponding task 2:
 
 ![](img/136-nextflow-dsl1/image13.png)
 
-The tmp file contains all the files indicated in the input and output blocks of the process (see that the Pool-B2699_S1_L001_R1_001.fastq.gz file is a symbolic link), and also the following files:
-
-[.command.begin]{.red}
+The tmp folder contains all the files indicated in the input and output blocks of the process (see that the Pool-B2699_S1_L001_R1_001.fastq.gz file is a symbolic link), and also the following files:
 
 |  |  |
 |----|----|
+| .command.begin | created (empty file) when the task starts running |
 | .command.err | content of STDERR |
 | .command.log | STDOUT + STDERR |
 | .command.out | content of STDOUT |
-| .command.run | Nextflow generated commands torun the script (cloud, etc.) |
+| .command.run | Nextflow generated commands to run the script (cloud, etc.) |
 | .command.sh | Script of the task ("script:" in process definition). Warning : the files indicated are not with absolute path because it is the file from the work tmp directory that is called (see section [The work directory](#the-work-directory)) |
 | .command.trace | Memory/CPU/Disk footprint of the task |
 | .exitcode | Exit status of the task (0, ok; other, error) |
 
 ## Manifest
 
-<https://www.nextflow.io/docs/latest/metadata.html?highlight=workflow%20manifest%20version>
+<https://docs.seqera.io/nextflow/reference/stdlib-namespaces/workflow#manifest>
 
 # Problem of path
 
-It is difficult to work with absolute paths with nextflow, because the idea of nextflow is precisely to do not depend on that (see section [Very important to understand](#very-important-to-understand)) by creating the work tmp directory (see section [The work directory](#the-work-directory)).
+It is difficult to work with absolute paths with nextflow, because the idea of nextflow is precisely not to depend on that (see section [Very important to understand](#very-important-to-understand)) by creating the work tmp directory (see section [The work directory](#the-work-directory)).
 
 Example of how path can be used :
 
@@ -2458,7 +2508,7 @@ try {
     if(nb.toInteger()<3){
         throw new Exception("Integer not >=3")
     }else{
-        println("Entier > 3")
+        println("Integer >= 3")
     }
 } catch(Exception e) {
     println "Problem with nb parameter: "+e.message
@@ -2498,7 +2548,7 @@ process WorkflowVersion {
     """
 echo "Project: " \$(git -C ${projectDir} remote -v | head -n 1) > Run_info.txt # works only if the main script run is located in a directory that has a .git folder, i.e., that is connected to a distant repo
 echo "Git info: " \$(git -C ${projectDir} describe --abbrev=10 --dirty --always --tags) >> Run_info.txt # idem. Provide the small commit number of the script and nextflow.config used in the execution
-echo "Cmd line: ${workflow.commandLine}" >> Run_info.txt // provide the command line used
+echo "Cmd line: ${workflow.commandLine}" >> Run_info.txt # provide the command line used
 echo "Manifest's pipeline version: ${workflow.manifest.version}" >> Run_info.txt
 echo "result path: ${out_path}" >> Run_info.txt
 echo "nextflow version: ${nextflow.version}" >> Run_info.txt
@@ -2508,13 +2558,15 @@ echo -e "\\n\\nSCRIPT VARIABLES:\\n\\ngit_path: ${git_path}\\nin_path: ${in_path
 }
 ```
 
-The two first lines are very important in reproductibility, as they connect the executed script with the commited version to a distant repo. But it works only if the the main script run is located in a directory that has a .git folder, i.e., that is connected to a distant repo.
+The two first lines are very important for reproducibility, as they connect the executed script with the committed version to a distant repo. But it works only if the main script run is located in a directory that has a .git folder, i.e., that is connected to a distant repo.
 
-To recover the url of the commit number indicated in "Git info:"
+To recover the url of the commit number indicated in "Git info:" (the part after -g in a value like v1.0.0-2-g1b05c85463, or the whole value if it is not a tag):
 
 ```
-git
+git -C <folder of the local repo> rev-parse <commit number> # full commit number
 ```
+
+The url of the commit is then <url of the repo>/-/commit/<full commit number> (GitLab) or <url of the repo>/commit/<full commit number> (GitHub).
 
 ## Backup the nextflow.config file into the result folder
 
@@ -2561,63 +2613,62 @@ Command:
 
 ```
 singularity pull --docker-login docker://nfcore/hic
-nextflow run nf-core/hic -r 1.2.2 -profile singularity --input 'SRR11893084_{1,2}.fastq' --fasta ../fa/scer_288_2mu.fa --bwt2_idx ../fa/scer_288_2mu --dnase --bin-size '
-200,1000' -c ~/pasteur.config -with-singularity ../hic_latest.sif
+nextflow run nf-core/hic -r 1.2.2 -profile singularity --input 'SRR11893084_{1,2}.fastq' --fasta ../fa/scer_288_2mu.fa --bwt2_idx ../fa/scer_288_2mu --dnase --bin-size '200,1000' -c ~/pasteur.config -with-singularity ../hic_latest.sif
 ```
 
 # Errors handling
 
-For the list of error exit status, sse the corresponding environnement (slurm for instance).
+For the list of error exit status, see the corresponding environment (slurm for instance).
 
 # Troubleshootings
 
 1\) How to run nextflow on maestro and be able to quit the session without killing the process ?
 
-Use Tmux (see protocol )
+Use Tmux (see protocol 145)
 
-2\) How to run the same nextflow on two independent sessions. It seems that there is a problem inside the .nexflow folder.
+2\) How to run the same nextflow on two independent sessions. It seems that there is a problem inside the .nextflow folder.
 
-scope singularity avec cachedir ou NXF_SINGULARITY_CACHEDIR defined in the .profile
+Use the singularity scope with cacheDir, or NXF_SINGULARITY_CACHEDIR defined in the .profile.
 
-This force with an absolute path where nextflow has to seek for singularity images. scope singularity with cachedir overrides the NXF_SINGULARITY_CACHEDIR variable
+This forces, with an absolute path, where nextflow has to look for the singularity images. The cacheDir of the singularity scope overrides the NXF_SINGULARITY_CACHEDIR variable.
 
 3\) The variable problem that I still have to deal with Fred in nf_column_reorder
 
 4\) The problem with subscribe that I still have to deal with Fred in nf_column_reorder
 
-5\) Dockerfile : I suceeded to recover the log of the building process (see r extended dockerfile v1.0). But how to recover all the prints? Some are missing, notably during compilation of R packages
+5\) Dockerfile : I succeeded to recover the log of the building process (see r extended dockerfile v1.0). But how to recover all the prints? Some are missing, notably during compilation of R packages
 
 6\) In docker, is it important to force the versions to install, in order to have a better chance to recreate the same image from the dockerfile, if ever the image is lost ?
 
 7\) How to use docker instead of singularity
 
-J'ai un truc bizarre. Quand je remplace mon engin singularity:
+Weird behavior: when I replace my singularity engine:
 
+```
 singularity {
-
-enabled = true
-
-autoMounts = true
-
-cacheDir = 'singularity'
-
+    enabled = true
+    autoMounts = true
+    cacheDir = 'singularity'
 }
+```
 
-par
+by:
 
+```
 docker {
-
-enabled = true
-
+    enabled = true
 }
+```
 
-J'ai le message d'erreur suivant:
+I get the following error message:
 
+```
 Cannot enable more than one container engine -- Choose either one of: docker, singularity
+```
 
-Alors que je n'ai aboslument plus de mot 'singularity' dans le config ou le main file.
+While there is absolutely no more 'singularity' word in the config or main file.
 
-Salut Gael, peut être sur la ligne de commande?
+Answer: Hi Gael, maybe on the command line?
 
 8\) Why cache = TRUE is sometimes not respected? Why -resume is not respected ?
 
@@ -2643,7 +2694,7 @@ Nope. No way
   file bam from bowtie2_ch2.concat(q20_ch3, dup_ch1) // warning: several files
   file read_nb from bow_read_nb_ch.concat(q20_read_nb_ch, dup_read_nb_ch)
 
-tuple file(bam), file(readnb) from bowtie2_ch2.combine(bow_read.nb_ch).concat(q20-ch3.combine(q20_read_nb_ch)).concat(dup_ch1.combine(dup_read_nb_ch))
+tuple file(bam), file(readnb) from bowtie2_ch2.combine(bow_read_nb_ch).concat(q20_ch3.combine(q20_read_nb_ch)).concat(dup_ch1.combine(dup_read_nb_ch))
 ```
 
 combine() creates a list and concat() creates a channel
@@ -2652,32 +2703,38 @@ combine() creates a list and concat() creates a channel
 
 trimgalore
 
-13\) Quand je définie ces deux listes:
-
-categ = \["leading0", "leading16", "lagging0", "lagging16"\]
-
-grep_pattern = \["LEADING_0", "LEADING_16", "LAGGING_0", "LAGGING_16"\]
-
-Comment assembler les éléments deux à deux dans l'input de sorte que 4 parallélization du process ?
-
-tuple val("categ"), val("grep_pattern") from categ.phase(grep_pattern) ne fonctionne pas par exemple.
-
-tuple val(grep_pattern), val(cat) from grep_pattern.merge(categ)
-
-Ou
-
-categ = Channel.from(\["leading0", "LEADING_0"\], \["leading16", "LEADING_16"\], …)
-
-Et tu l’utilises directement:
-
-Input:
-
-tuple val(categ), val(grep) from categ
-
-14\) Warning: everything written outside of processes and that is not channel, will not be detected if modified when -resume is used. Thus, it is very dangerous to use such way of writting in nextflow scripts. In other words, only variable that will never change can be written outside of channels. Example of mistake with the incrementation of figure numbers:
+13\) When I define these two lists:
 
 ```
-figure_count = 0 # new variable defined at the beginning of a script
+categ = ["leading0", "leading16", "lagging0", "lagging16"]
+grep_pattern = ["LEADING_0", "LEADING_16", "LAGGING_0", "LAGGING_16"]
+```
+
+How to assemble the elements two by two in the input, so that the process is parallelized 4 times? For instance, `tuple val("categ"), val("grep_pattern") from categ.phase(grep_pattern)` does not work.
+
+Answer:
+
+```
+tuple val(grep_pattern), val(cat) from grep_pattern.merge(categ)
+```
+
+Or:
+
+```
+categ = Channel.from(["leading0", "LEADING_0"], ["leading16", "LEADING_16"], …)
+```
+
+And use it directly:
+
+```
+input:
+tuple val(categ), val(grep) from categ
+```
+
+14\) Warning: everything written outside of processes and that is not channel, will not be detected if modified when -resume is used. Thus, it is very dangerous to use such way of writing in nextflow scripts. In other words, only variable that will never change can be written outside of channels. Example of mistake with the incrementation of figure numbers:
+
+```
+figure_count = 0 // new variable defined at the beginning of a script
 
 process plot_fivep_filtering_stat {
     label 'r_ext' // see the withLabel: bash in the nextflow config file
@@ -2699,7 +2756,7 @@ process plot_fivep_filtering_stat {
 figure_count = figure_count + 1
 ```
 
-This works as long as -resume is not used. Otherwise, if this process is not used, the incrementation below the process is executed but the variable is not detected as modified by the processes downstream, even is "val figure_count" is added in the input block of downstream processes.
+This works as long as -resume is not used. Otherwise, if this process is not used, the incrementation below the process is executed but the variable is not detected as modified by the processes downstream, even if "val figure_count" is added in the input block of downstream processes. Of note, in this example, `\$((figure_count + 1))` is a bash expression: figure_count is used there as a bash variable, not as the nextflow variable, which is why its modification is not detected (see point 5 of section [Warnings](#warnings)).
 
 15\) Can I hard delete a file that went into a channel once I do not need it anymore to save space in the work dir (to avoid crash due to lack of space) ?
 
@@ -2711,23 +2768,22 @@ Not yet possible, and hard to implement due to the structure of nextflow. Can be
 
 In the process that is not using the cache, check if an output file name has the same name than an input file name. If yes, that will explain the problem.
 
-17\) Warning this the file names
+17\) Warning with the file names
 
 In each process, never use an output file name identical to an input file name. Otherwise :
 
 1- see above the problem of cache
 
-2- an input fiel can be directly sent into a output channel. Example:
+2- an input file can be directly sent into an output channel. Example:
 
+```
 input:
-
 file pos from orient_ch1 // with the name test.pos
-
 output:
+file "${pos.baseName}_.pos" into pos_ch1 // the test.pos is sent into the pos_ch1 channel
+```
 
-file "\${pos.baseName}\_.pos" into pos_ch1 // the test.pos is sent into the pos_ch1 channel
-
-This example is not a good practice because it either mean that an input file has been modified in a process without name change or because a file has been directly sent into a channel without processing (it is better to stay in a channel in taht case)
+This example is not a good practice because it either mean that an input file has been modified in a process without name change or because a file has been directly sent into a channel without processing (it is better to stay in a channel in that case)
 
 ## Slow parallelization in WSL2
 
@@ -2735,7 +2791,7 @@ See [protocol 140](140-wsl2-linux-on-windows.md) to set the .wslconfig file.
 
 ## How to deal with replacement in awk
 
-In the line highlighted in yellow is an example of how to replace square brackets or single quote, written in a process.
+The gsub() line below is an example of how to replace square brackets or single quotes, written in a process.
 
 ```
     script:
@@ -2786,7 +2842,7 @@ Command error:
 
 Solution:
 
-Open the script file using notepad+ and remove all the CR (\\r).
+Open the script file using Notepad++ and remove all the CR (\\r), or in Linux: `sed -i 's/\r$//' tree_vizu.R`.
 
 ## weird behavior of collectFile()
 

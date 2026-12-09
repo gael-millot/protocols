@@ -2,7 +2,7 @@
 title: Windows Subsystem for Linux (WSL)
 protocol: 140
 revision: 0
-date: 2026-11-09
+date: 2026-11-25
 category: "Linux, shells and editors"
 public: true
 source: "Protocol 140-rev0 WSL2 LINUX ON WINDOWS.docx"
@@ -10,13 +10,15 @@ source: "Protocol 140-rev0 WSL2 LINUX ON WINDOWS.docx"
 
 # Documentations
 
+<https://learn.microsoft.com/en-us/windows/wsl/>
+
 # Description
 
 It is different from PowerShell which is the successor of CMD:
 
 <https://en.wikipedia.org/wiki/PowerShell>
 
-<https://www.nextinpact.com/article/30305/107973-windows-10-mai-2020-nouveau-sous-systeme-linux-wsl-2-est-la-comment-installer-et-utiliser>
+<https://next.ink/5970/107973-windows-10-mai-2020-nouveau-sous-systeme-linux-wsl-2-est-la-comment-installer-et-utiliser/>
 
 ![windows wsl linux ubuntu bash](img/140-wsl2-linux-on-windows/image1.jpeg){width="73%"}
 
@@ -36,15 +38,15 @@ Optional:
 
 If the version is 5, then install version 7:
 
-<https://learn.microsoft.com/en-us/powershell/scripting/whats-new/migrating-from-windows-powershell-51-to-powershell-7?view=powershell-7.3>
+<https://learn.microsoft.com/en-us/powershell/scripting/whats-new/migrating-from-windows-powershell-51-to-powershell-7>
 
-In windows 11, WSL2 is pre-installed as it is in the terminal.
+In windows 11, the `wsl` command is available in the terminal, but WSL itself is not installed: install it as below.
 
 Open the terminal as administrator and see the main commands of WSL:
 
-<https://learn.microsoft.com/fr-fr/windows/wsl/basic-commands>
+<https://learn.microsoft.com/en-us/windows/wsl/basic-commands>
 
-See also :<https://learn.microsoft.com/fr-fr/windows/wsl/install>
+See also: <https://learn.microsoft.com/en-us/windows/wsl/install>
 
 Open the terminal as administrator.
 
@@ -54,7 +56,7 @@ Then write :
 wsl --list --online
 ```
 
-This display the different distribution of linux that can be installed. Any other command of WSL at that time returns the help of wsl, because no distribution of linux is installed.
+This displays the different distributions of linux that can be installed. Any other command of WSL at that time returns the help of wsl, because no distribution of linux is installed.
 
 Install wsl functions without linux distributions:
 
@@ -66,10 +68,10 @@ Then, check the version:
 
 ```
 wsl --status
-wsl --version # sometimes does not work
+wsl --version # does not work with the old inbox version of WSL: update it with wsl --update
 ```
 
-The second one does not correspond to the version 1 or 2 of wsl
+The second one gives the version of the WSL package, which does not correspond to the version 1 or 2 of wsl
 
 Check also the distribution already installed with which version of wsl:
 
@@ -83,7 +85,7 @@ At that time:
 wsl ~
 ```
 
-`d`oes not work, because no distribution of linux is installed
+Does not work, because no distribution of linux is installed
 
 Restart the computer.
 
@@ -103,7 +105,9 @@ Install:
 wsl --install --distribution Ubuntu-20.04
 ```
 
-If the linux session open, write :
+Ubuntu-20.04 is no longer in the list of `wsl --list --online` (2026): install a listed version instead, e.g. `wsl --install --distribution Ubuntu-24.04` (or Ubuntu-26.04), and use its name in place of Ubuntu-20.04 in the commands below.
+
+If the linux session opens, write:
 
 ```
 exit
@@ -119,27 +123,35 @@ wsl --list --verbose
 
 ![](img/140-wsl2-linux-on-windows/image4.png)
 
-If not the case, set the default distrib to open using the terminal:
+If VERSION is not 2, convert the distribution to WSL 2:
 
 ```
 wsl --set-version Ubuntu-20.04 2
 ```
 
-Normally, the ubuntu distrib does not appear on the terminal distrib :
+To set the default distribution (the one opened by `wsl`):
+
+```
+wsl --set-default Ubuntu-20.04
+```
+
+Normally, the ubuntu distrib does not appear in the menu of the terminal (here, a terminal opened before the installation):
 
 ![](img/140-wsl2-linux-on-windows/image5.png){width="93%"}
 
-However, opening ubuntu put, as the corresponding opened window, a terminal icon in the taskbar.
+Of note, Windows Terminal automatically creates a profile for each installed WSL distribution (<https://learn.microsoft.com/en-us/windows/terminal/dynamic-profiles>): close and reopen the terminal to see it in this menu.
+
+However, opening ubuntu (start menu) opens it in a terminal window, with a terminal icon in the taskbar.
 
 Do not use this process for the moment :
 
 > In firefox, go to the microsoft store webpage:
 >
-> <https://apps.microsoft.com/store>
+> <https://apps.microsoft.com/home>
 >
-> Choose ubuntu 20.04 LST
+> Choose ubuntu 20.04 LTS
 >
-> <https://apps.microsoft.com/store/detail/ubuntu-20046-lts/9MTTCL66CPXJ>
+> <https://apps.microsoft.com/detail/9MTTCL66CPXJ>
 >
 > Click on "obtain"
 >
@@ -151,9 +163,11 @@ Do not use this process for the moment :
 
 ## old way (windows 10)
 
-Use the manual installation described in <https://docs.microsoft.com/en-us/windows/wsl/install-win10>
+Windows 10 reached its end of support on October 14, 2025: prefer Windows 11.
 
-Check the version of windows 10 (see protocol 117). For For x64 systems, it must be Version 1903 or higher, with Build 18362 or higher.
+Use the manual installation described in <https://learn.microsoft.com/en-us/windows/wsl/install-manual>
+
+Check the version of windows 10 (see protocol 117). For x64 systems, it must be Version 1903 or higher, with Build 18362.1049 or higher (ARM64 systems: Version 2004 or higher, with Build 19041 or higher).
 
 Open PowerShell as Administrator and run:
 
@@ -177,7 +191,7 @@ Then write :
 wsl --list --online
 ```
 
-This display the different distribution of linux that can be installed. Any other command of WSL at that time returns the help of wsl, because no distribution of linux is installed.
+This displays the different distributions of linux that can be installed. Any other command of WSL at that time returns the help of wsl, because no distribution of linux is installed.
 
 Install wsl functions without linux distributions:
 
@@ -189,10 +203,10 @@ Then, check the version:
 
 ```
 wsl --status
-wsl --version # sometimes does not work
+wsl --version # does not work with the old inbox version of WSL: update it with wsl --update
 ```
 
-The second one does not correspond to the version 1 or 2 of wsl
+The second one gives the version of the WSL package, which does not correspond to the version 1 or 2 of wsl
 
 Check also the distribution already installed with which version of wsl:
 
@@ -206,11 +220,11 @@ At that time:
 wsl ~
 ```
 
-`d`oes not work, because no distribution of linux is installed
+Does not work, because no distribution of linux is installed
 
 Check that windows subsystem for linux is activated:
 
-Go in menu System/Fonctionalités facultatives, click on the top rigth "Plus de fonctionalités windows".
+Go to the menu System/Optional features, click on "More Windows features" at the top right.
 
 check this for WSL:
 
@@ -226,7 +240,9 @@ Then write :
 wsl --install --distribution Ubuntu-20.04
 ```
 
-If the linux session open, write :
+Ubuntu-20.04 is no longer in the list of `wsl --list --online` (2026): install a listed version instead (e.g. Ubuntu-24.04).
+
+If the linux session opens, write:
 
 ```
 exit
@@ -248,11 +264,11 @@ In the terminal:
 wsl --set-default-version 2
 ```
 
-Open the [Microsoft Store](https://aka.ms/wslstore) and select your favorite Linux distribution.
+Open the Microsoft Store and select your favorite Linux distribution (Store links of the distributions: <https://learn.microsoft.com/en-us/windows/wsl/install-manual#step-6---install-your-linux-distribution-of-choice>).
 
 Take Ubuntu 20.04 LTS
 
-<https://apps.microsoft.com/store/detail/ubuntu-20046-lts/9MTTCL66CPXJ>
+<https://apps.microsoft.com/detail/9MTTCL66CPXJ>
 
 Click on "obtain"
 
@@ -268,21 +284,28 @@ It is now installed:
 
 ## install several ubuntu versions
 
-See <https://ubuntu.com/tutorials/install-ubuntu-on-wsl2-on-windows-11-with-gui-support#3-download-ubuntu> for more description about how to 1) deal with the different version of ubuntu installed, 2) install several versions, etc.
+See <https://ubuntu.com/wsl/docs/stable/howto/install-ubuntu-wsl2/> for more description about how to 1) deal with the different versions of ubuntu installed, 2) install several versions, etc.
 
 # uninstall WSL
 
 <https://www.groovypost.com/howto/uninstall-linux-from-windows-11/>
 
+With the wsl command (PowerShell):
+
+```
+wsl --unregister Ubuntu-20.04 # removes this distribution and ALL its files
+wsl --uninstall # removes the WSL package
+```
+
 # .wslconfig
 
 This file is optional. It sets some settings for WSL.
 
-It must be present in the Windows home:
+It must be present in the Windows home (`%UserProfile%\.wslconfig`):
 
 C:\\Users\\gmillot
 
-Settings can be memory, CPU, etc.
+Settings can be memory, CPU, etc. They can also be changed with the WSL Settings application (start menu), recommended by Microsoft (<https://learn.microsoft.com/en-us/windows/wsl/wsl-config>).
 
 To test the memory allocated to WSL, open WSL and:
 
@@ -314,19 +337,21 @@ swap=30GB     # How much swap space to use (e.g., 8GB)
 localhostForwarding=true # Enable or disable localhost forwarding
 ```
 
+Default values: memory, 50% of the Windows memory; processors, all the logical processors; swap, 25% of the Windows memory (rounded up to the nearest GB); localhostForwarding, true (ignored when `networkingMode=mirrored`).
+
 Of note:
 
 localhostForwarding:
 
 by default, WSL2 uses a virtual network adapter to provide network connectivity, which means that services running inside WSL2 are usually accessed via a separate IP address from the Windows host. However, with localhostForwarding set to true, WSL2 will forward network requests from localhost on the Windows host to the WSL2 environment, allowing you to use localhost to access services running inside WSL2 as if they were running directly on Windows.
 
-swape:
+swap:
 
 swap space that WSL2 is allowed to use. Swap space is a form of virtual memory that allows the operating system to use hard disk space to store data that does not fit into physical RAM. If the system runs out of physical memory, less frequently used data can be moved to the swap space to free up RAM for more immediate tasks.
 
 Then save and close this file.
 
-Open a windows powershell windows in admin mode.
+Open a windows powershell window in admin mode.
 
 Type:
 
@@ -334,7 +359,7 @@ Type:
 wsl --shutdown
 ```
 
-Just closing all the WSL windows does not seem sufficient.
+Just closing all the WSL windows is not sufficient at once: WSL keeps running a few seconds after the last window is closed, and the new settings are only read at the next start ("8 second rule" of the documentation above). `wsl --list --running` says "There are no running distributions." when WSL is stopped.
 
 # Home of WSL
 
@@ -343,6 +368,8 @@ Just closing all the WSL windows does not seem sufficient.
 The home absolute path is (windows):
 
 `\\wsl$\Ubuntu-20.04\home\gmillot`
+
+(Recent Windows versions write `\\wsl.localhost\` in place of `\\wsl$\`: both work.)
 
 And Linux (WSL2):
 
@@ -372,7 +399,7 @@ Warning:
 /mnt/wsl
 ```
 
-is a dead end (empty file).
+is a dead end (almost empty folder, shared by the WSL distributions; the Windows drives are in /mnt/c, /mnt/d, etc.).
 
 # .bashrc and .profile
 
@@ -465,7 +492,7 @@ if [ -d "$HOME/.local/bin" ] ; then
 fi
 
 
-export PATH="/usr/local/go/bin:${PATH}:${GOPATH}/bin" # for singularity
+export PATH="/usr/local/go/bin:${PATH}:${HOME}/go/bin" # for singularity (${HOME}/go/bin is ${GOPATH}/bin, GOPATH being only set below)
 export PATH="/usr/local/bin:$PATH" # for nextflow
 export PATH="/home/gmillot/bin/scripts:$PATH" # for IMGT tools
 export PATH="/home/gmillot/bin/igphyml/src:$PATH" # for igphyml tools
@@ -491,8 +518,8 @@ export CHOME="/mnt/c/Users/gmillot/Documents/"
 export PROJECT="/mnt/c/Users/gmillot/Documents/Git_projects/project_a/"
 export GIT="/mnt/c/Users/gmillot/Documents/Git_projects/"
 export GOPATH=${HOME}/go # for singularity
-export DISPLAY=$(ip route list default | awk '{print $3}'):0 # for X11 via vcxsrv
-export LIBGL_ALWAYS_INDIRECT=1 # for X11 via vcxsrv
+export DISPLAY=$(ip route list default | awk '{print $3}'):0 # for X11 via vcxsrv (not with WSLg: see section X11)
+export LIBGL_ALWAYS_INDIRECT=1 # for X11 via vcxsrv (not with WSLg: see section X11)
 
 
 ######################
@@ -687,6 +714,8 @@ Write :
 trap '' SIGINT # or trap '' 2
 ```
 
+Warning: the commands launched from this shell inherit the ignored SIGINT, so Ctrl+C does not stop them either (e.g. `sleep 100`). To restore Ctrl+C: `trap - SIGINT`.
+
 To see the list of the kill numbers and detect the number of SIGINT
 
 ```
@@ -695,7 +724,7 @@ kill -l
 
 # Open a session
 
-Clic on the icon in the start menu
+Click on the icon in the start menu (or open the profile of the distribution in Windows Terminal, or type `wsl` in PowerShell)
 
 ![](img/140-wsl2-linux-on-windows/image9.png)
 
@@ -703,7 +732,7 @@ Clic on the icon in the start menu
 
 DrvFs is a filesystem plugin to WSL that was designed to support interop between WSL and the Windows filesystem. DrvFs enables WSL to mount drives with supported file systems under /mnt, such as /mnt/c, /mnt/d, etc.
 
-You can learn more about DrvFs and the WSL filesystem in a previous blog post from June 2016, [WSL File System Support](https://blogs.msdn.microsoft.com/wsl/2016/06/15/wsl-file-system-support/), which covers the Linux filesystem as it pertains to WSL and compares it to the Windows filesystem.
+You can learn more about DrvFs and the WSL filesystem in a previous blog post from June 2016, [WSL File System Support](https://learn.microsoft.com/en-us/archive/blogs/wsl/wsl-file-system-support), which covers the Linux filesystem as it pertains to WSL and compares it to the Windows filesystem.
 
 # Go into mounted volums
 
@@ -731,7 +760,7 @@ sudo umount /mnt/$volum
 # if "target is busy" message, get out of /mnt/$volum (go back to home for instance)
 ```
 
-[[Warning: never use rm -r after]{.mark}]{.mark} `mkdir /mnt/$volum`, because it remove all the distant files !
+[Warning: never use rm -r after]{.mark} `mkdir /mnt/$volum`, because it removes all the remote files!
 
 With:
 
@@ -762,7 +791,9 @@ sudo mount -t drvfs "$FOLDER" /mnt/share
 
 # Preferences
 
-[Right-click an empty part of the title bar and select "Properties"]{.red}
+In Windows Terminal (the default terminal since Windows 11 22H2): Settings (`Ctrl+,`, or the down arrow of the tab bar) > Profiles > the distribution (e.g. Ubuntu) > Appearance (font, color scheme, cursor, etc.), then Save. Settings > Startup > Default profile opens the distribution in each new terminal.
+
+In the former console window (Windows Console Host, e.g. Windows 10, or when Ubuntu opens in its own console window): right-click an empty part of the title bar and select "Properties":
 
 ![](img/140-wsl2-linux-on-windows/image10.png){width="45%"}
 
@@ -776,7 +807,13 @@ echo $(lsb_release -cs)
 
 focal means "Ubuntu 20.04.6 LTS"
 
-jammy means "Ubuntu 22.04.6 LTS"
+jammy means "Ubuntu 22.04.5 LTS"
+
+noble means "Ubuntu 24.04 LTS"
+
+resolute means "Ubuntu 26.04 LTS"
+
+Full version: `lsb_release -a` or `cat /etc/os-release`.
 
 # Where to install applications
 
@@ -794,7 +831,7 @@ jammy means "Ubuntu 22.04.6 LTS"
 
 1\) OS Ubuntu Installation
 
-2\) List of the packages in the [distant repository]{.underline} of the OS:
+2\) List of the packages installed in the OS (`dpkg -l`), or present in the [distant repository]{.underline} of the OS (`apt list`, below):
 
 `dpkg` (Debian package) low level tool managing the packages for Debian. Do not manage dependencies, contrary to apt. <https://doc.ubuntu-fr.org/dpkg>
 
@@ -830,13 +867,13 @@ sudo apt-get update --fix-missing
 sudo apt-get upgrade
 ```
 
-Warning: this does not update the already installed packages. For that, use :
+Warning: `upgrade` installs the new versions of the packages already installed, but never removes a package nor installs a new one: the upgrades that need it are kept back (`sudo apt-get dist-upgrade`, or `sudo apt full-upgrade`, also does these). To install or upgrade a single package, use :
 
 ```
 sudo apt-get install gawk
 ```
 
-### Installation of all the available packages not already installed
+### Upgrade of all the installed packages
 
 ```
 sudo apt-get update --fix-missing
@@ -852,7 +889,8 @@ sudo apt-get install gawk
 With a specific version, use :
 
 ```
-dpkg -l gawk # --list
+apt list -a gawk # all the available versions (--all-versions)
+dpkg -l gawk # --list, version installed
 ```
 
 To get the list. Then:
@@ -863,7 +901,7 @@ sudo apt-get install gawk=1:5.0.1+dfsg-1
 
 ### Installation of a metapackage
 
-build-essential is a metapackage taht install lots of essential packages. See <https://packages.debian.org/fr/sid/build-essential>
+build-essential is a metapackage that installs lots of essential packages (compilers, make, etc.). See <https://packages.debian.org/sid/build-essential>
 
 ## APT
 
@@ -875,11 +913,11 @@ This library of package is managed by the `apt` and `apt-get` commands.
 
 ## apt command
 
-<https://manpages.debian.org/stretch/apt/apt.8.en.html>
+<https://manpages.ubuntu.com/manpages/noble/man8/apt.8.html>
 
 |                |                                                                                     |
 |----------------|-------------------------------------------------------------------------------------|
-| `list`         | list packages based on package names. `-a` for all. Example: `sudo apt list -a git` |
+| `list`         | list packages based on package names. `-a` (`--all-versions`) for all the available versions. Example: `sudo apt list -a git` |
 | `search`       | search in package descriptions                                                      |
 | `show`         | show package details                                                                |
 | `install`      | install packages                                                                    |
@@ -900,9 +938,9 @@ See <https://linux.die.net/man/8/apt-get>
 |----|----|
 | `apt-get update` | downloads the package lists from the repositories and "updates" them to get information on the newest versions of packages and their dependencies. It will do this for all repositories and PPAs. In other words, used to re-synchronize the package index files from their sources. The indexes of available packages are fetched from the location(s) specified in /etc/apt/sources.list(5). An update should always be performed before an upgrade. `--fix-missing` Ignore missing packages. If packages cannot be retrieved or fail the integrity check after retrieval (corrupted package files), hold back those packages and handle the result |
 | `apt-get upgrade` | Used to install the newest versions of all packages currently installed on the system from the sources enumerated in /etc/apt/sources.list(5). Packages currently installed with new versions available are retrieved and upgraded; under no circumstances are currently installed packages removed, nor are packages that are not already installed retrieved and installed. New versions of currently installed packages that cannot be upgraded without changing the install status of another package will be left at their current version. An update must be performed first so that apt-get knows that new versions of packages are available |
-| `apt-get install` | install packages. `-y` to say yes each time. Example: `apt-get install -y coreutils`. With version: `apt-get install -y coreutils=-3ubuntu2` |
+| `apt-get install` | install packages. `-y` to say yes each time. Example: `apt-get install -y coreutils`. With version: `apt-get install -y coreutils=8.30-3ubuntu2` |
 | `apt-get autoremove` | remove those dependencies that were installed with applications and are no longer used by anything else on the system. `-y` to say yes each time |
-| `apt-get clean` | clears out the local repository of retrieved package files.It removes everything but the lock file from /var/cache/apt/archives/ and /var/cache/apt/archives/partial/ |
+| `apt-get clean` | clears out the local repository of retrieved package files. It removes everything but the lock file from /var/cache/apt/archives/ and /var/cache/apt/archives/partial/ |
 
 ## Installation of packages
 
@@ -924,6 +962,8 @@ sudo apt-get upgrade
 sudo apt-get install -y coreutils=8.30-3ubuntu2 gawk=1:5.0.1+dfsg-1ubuntu0.1 bc=1.07.1-2build1 git=1:2.25.1-1ubuntu3.11 zip
 ```
 
+These versions exist only in a given Ubuntu release (here 20.04): check the ones available with `apt list -a <package>`.
+
 # Permissions
 
 ## sudo
@@ -932,15 +972,15 @@ sudo apt-get install -y coreutils=8.30-3ubuntu2 gawk=1:5.0.1+dfsg-1ubuntu0.1 bc=
 
 Open cmd.exe
 
-Type wsl -u root
+Type `wsl -u root` (`wsl -d <DistroName> -u root` for a distribution that is not the default one)
 
-Type passwd username and change the password
+Type `passwd username` and change the password
 
-Type exit
+Type `exit`
 
-Type wsl
+Type `wsl`
 
-Type sudo echo hi to confirm the new password works.
+Type `sudo echo hi` to confirm the new password works.
 
 ## Program files
 
@@ -954,7 +994,7 @@ sudo chmod u=rwx /mnt/c/Program\ Files/tor
 
 For each program folder, tor for instance:
 
-Right clic on the folder
+Right click on the folder
 
 Select the Security tab and click on Advanced settings.
 
@@ -1030,13 +1070,21 @@ In wsl add your username to a sudo config file.
 
 Replace MY_USERNAME below to your username name.
 
+```
 sudo nano /etc/sudoers.d/MY_USERNAME
+```
 
 add the following line:
 
+```
 MY_USERNAME ALL=(ALL) NOPASSWD:ALL
+```
 
-If you don't replace MY_USERNAME with the target username you will receive an error no valid sudoers sources found.
+If you don't replace MY_USERNAME with the target username, the line is still valid but applies to nobody (sudo keeps asking for the password); a placeholder such as `<username>` is a syntax error. Check the syntax of the file with:
+
+```
+sudo visudo -cf /etc/sudoers.d/MY_USERNAME
+```
 
 # C drive not available (question marks in ls -la)
 
@@ -1052,7 +1100,7 @@ This should solve the problem when opening a new WSL2 session.
 
 ## Via the windows explorer
 
-In the adress bar of a window, type:
+In the address bar of a window, type:
 
 `\\wsl$\Ubuntu-20.04\home\gmillot`
 
@@ -1062,7 +1110,7 @@ In the adress bar of a window, type:
 
 Only this command is possible:
 
-\\\\wsl\$\\Ubuntu-20.04
+`\\wsl$\Ubuntu-20.04`
 
 ![](img/140-wsl2-linux-on-windows/image16.png){width="55%"}
 
@@ -1086,6 +1134,8 @@ read.table("\\\\wsl$\\Ubuntu-20.04\\home\\gmillot\\20211126_project_e\\dataset\\
 
 # X11
 
+With WSLg (Windows 11, or Windows 10 Build 19044+, with an up-to-date WSL), linux GUI applications work without any X server nor setting: WSL sets `DISPLAY=:0` itself (check with `echo $DISPLAY`), and a .profile or .bashrc that changes DISPLAY prevents the applications from opening (<https://github.com/microsoft/wslg/wiki/Diagnosing-%22cannot-open-display%22-type-issues-with-WSLg>). The mobaXterm way below is for older systems.
+
 Install mobaXterm (see protocol 124).
 
 Install xterm (not sure that it is mandatory when we already have mobaXterm):
@@ -1097,7 +1147,7 @@ sudo apt install xterm
 Optional but important (If a x11 window pops up, authorize):
 
 ```
-pip install cairosvg # to convert .svg based icons
+sudo apt install python3-cairosvg # to convert .svg based icons (pip install cairosvg is refused outside a virtual environment on recent ubuntu, PEP 668)
 sudo apt install imagemagick # to have an additional opportunity to convert appropriate icon files if other methods fail
 ```
 
@@ -1118,21 +1168,22 @@ If problems, try this:
 
 # Llama files
 
-See <https://github.com/Mozilla-Ocho/llamafile>.
+See <https://github.com/mozilla-ai/llamafile> and the documentation <https://docs.mozilla.ai/llamafile>.
 
 Import any llama file from the page:
 
-<https://github.com/Mozilla-Ocho/llamafile#other-example-llamafiles>
+<https://docs.mozilla.ai/llamafile/getting-started/pre-built-llamafiles>
 
 Then execute simply like this:
 
 ```
- ./llava-v1.5-7b-q4.llamafile
+chmod +x llava-v1.5-7b-q4.llamafile
+./llava-v1.5-7b-q4.llamafile
 ```
 
-A web browser page open in which we can make requests:
+A web browser page opens, in which we can make requests.
 
-For some llama files (not llava), this must be executed (<https://github.com/Mozilla-Ocho/llamafile#gotchas>):
+For some llama files (not llava), this must be executed (<https://docs.mozilla.ai/llamafile/reference/troubleshooting>):
 
 ```
 sudo wget -O /usr/bin/ape https://cosmo.zip/pub/cosmos/bin/ape-$(uname -m).elf
@@ -1144,7 +1195,25 @@ sudo sh -c "echo -1 > /proc/sys/fs/binfmt_misc/WSLInterop"
 
 Otherwise, error messages like "invalid argument" are returned.
 
-[Still a problem to activate GPU.]{.red}
+The last line disables the Windows interop (Windows programs such as `explorer.exe` can no longer be launched from WSL) until WSL restarts. In recent WSL versions, the entry can be named `WSLInterop-late` instead of `WSLInterop` (see `ls /proc/sys/fs/binfmt_misc/`).
+
+GPU (NVIDIA):
+
+1\) Install only the NVIDIA driver on Windows (<https://www.nvidia.com/drivers/>): it provides CUDA to WSL. Never install a linux NVIDIA driver in WSL (no `cuda-drivers` nor `nvidia-open` package).
+
+2\) Check in WSL that the GPU is seen (`nvidia-smi` is provided by WSL in /usr/lib/wsl/lib):
+
+```
+nvidia-smi
+```
+
+3\) Run the llama file with the GPU offload option (on Linux, the CUDA library bundled in recent llama files only needs the driver; <https://docs.mozilla.ai/llamafile/reference/support>):
+
+```
+./llava-v1.5-7b-q4.llamafile -ngl 999
+```
+
+To compile CUDA programs (nvcc), install the CUDA toolkit in WSL from the NVIDIA repository of the distribution (`sudo apt install cuda-toolkit`; the former WSL-Ubuntu repository is deprecated): see <https://docs.nvidia.com/cuda/wsl-user-guide/index.html>.
 
 # Troubleshooting
 
@@ -1152,11 +1221,13 @@ Otherwise, error messages like "invalid argument" are returned.
 
 Example of message :
 
-Error: ipv4: FIB tables does not exist
+`Error: ipv4: FIB table does not exist.`
 
 Or ping does not work:
 
+```
 ping www.google.com
+```
 
 [Solution]{.underline}
 
@@ -1164,14 +1235,16 @@ Open powershell.
 
 type:
 
+```
 wsl --shutdown
+```
 
 Reopen ubuntu
 
 ## the \> prompt
 
-When this prompt appears :"\>", it means that that we are inside a command prompt or shell, and the system is waiting for us to enter a command.
+When this prompt appears: "\>", it means that the command typed is not complete (e.g. a quote or a parenthesis not closed): this secondary prompt of bash (PS2) waits for the end of the command.
 
 [Solution]{.underline}
 
-If Ctrl-C does not work, Ctrl-D should (it depends on the shell and settings used).
+Complete the command (e.g. close the quote), or cancel it with Ctrl-C. If Ctrl-C does not work (e.g. SIGINT ignored, see section [Inactivate ctrl+C](#inactivate-ctrlc)), Ctrl-D should (it depends on the shell and settings used).

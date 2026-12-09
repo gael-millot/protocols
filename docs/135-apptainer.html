@@ -41,7 +41,7 @@ Python and Java</span></p>
 containers and workflows</span></p>
         <ul class="current">
           <li class="toctree-l1"><a class="reference internal" href="134-docker.html"><span class="nav-num">134</span>Docker</a></li>
-          <li class="toctree-l1 current"><a class="reference internal current" href="135-apptainer.html"><span class="nav-num">135</span>Apptainer</a><ul class="page-toc"><li class="toctree-l2"><a class="reference internal" href="#apptainer-vs-singularity"><span class="sec-num">1</span>Apptainer vs Singularity</a></li><li class="toctree-l2"><a class="reference internal" href="#documentation"><span class="sec-num">2</span>Documentation</a></li><li class="toctree-l2"><a class="reference internal" href="#acronyms-and-definitions"><span class="sec-num">3</span>Acronyms and definitions</a></li><li class="toctree-l2"><a class="reference internal" href="#main-commands"><span class="sec-num">4</span>Main commands</a></li><li class="toctree-l2"><a class="reference internal" href="#installation"><span class="sec-num">5</span>Installation</a><ul><li class="toctree-l3"><a class="reference internal" href="#on-linux"><span class="sec-num">5.1</span>On linux</a><ul><li class="toctree-l4"><a class="reference internal" href="#ubuntu-26.04-apt"><span class="sec-num">5.1.1</span>Ubuntu 26.04 (apt)</a></li><li class="toctree-l4"><a class="reference internal" href="#any-linux-from-source"><span class="sec-num">5.1.2</span>Any linux (from source)</a></li></ul></li><li class="toctree-l3"><a class="reference internal" href="#on-windows"><span class="sec-num">5.2</span>On windows</a></li><li class="toctree-l3"><a class="reference internal" href="#onmac"><span class="sec-num">5.3</span>OnMac</a></li></ul></li><li class="toctree-l2"><a class="reference internal" href="#container-handling"><span class="sec-num">6</span>Container handling</a><ul><li class="toctree-l3"><a class="reference internal" href="#definition-file-eq-of-dockerfile"><span class="sec-num">6.1</span>Definition file (eq of dockerfile)</a></li><li class="toctree-l3"><a class="reference internal" href="#options-of-the-definition-file"><span class="sec-num">6.2</span>Options of the definition file</a><ul><li class="toctree-l4"><a class="reference internal" href="#overview"><span class="sec-num">6.2.1</span>Overview</a></li><li class="toctree-l4"><a class="reference internal" href="#header"><span class="sec-num">6.2.2</span>Header</a></li><li class="toctree-l4"><a class="reference internal" href="#body"><span class="sec-num">6.2.3</span>Body</a></li><li class="toctree-l4"><a class="reference internal" href="#best-practices"><span class="sec-num">6.2.4</span>Best practices</a></li></ul></li><li class="toctree-l3"><a class="reference internal" href="#image-building"><span class="sec-num">6.3</span>Image building</a></li><li class="toctree-l3"><a class="reference internal" href="#image-building-from-a-docker-image"><span class="sec-num">6.4</span>Image building from a docker image</a></li><li class="toctree-l3"><a class="reference internal" href="#image-managing"><span class="sec-num">6.5</span>Image managing</a></li><li class="toctree-l3"><a class="reference internal" href="#image-running"><span class="sec-num">6.6</span>Image running</a></li><li class="toctree-l3"><a class="reference internal" href="#container-managing"><span class="sec-num">6.7</span>container managing</a></li></ul></li><li class="toctree-l2"><a class="reference internal" href="#apptainer-repositories"><span class="sec-num">7</span>Apptainer repositories</a></li><li class="toctree-l2"><a class="reference internal" href="#apptainer-files-repositories"><span class="sec-num">8</span>Apptainer files repositories</a></li><li class="toctree-l2"><a class="reference internal" href="#apptainer-on-the-cluster"><span class="sec-num">9</span>Apptainer on the cluster</a></li><li class="toctree-l2"><a class="reference internal" href="#examples"><span class="sec-num">10</span>Examples</a><ul><li class="toctree-l3"><a class="reference internal" href="#coreutils"><span class="sec-num">10.1</span>Coreutils</a><ul><li class="toctree-l4"><a class="reference internal" href="#definition-file-from-dockerhub"><span class="sec-num">10.1.1</span>Definition file from dockerhub</a></li><li class="toctree-l4"><a class="reference internal" href="#definition-file-from-scratch"><span class="sec-num">10.1.2</span>Definition file from scratch</a></li><li class="toctree-l4"><a class="reference internal" href="#next"><span class="sec-num">10.1.3</span>Next</a></li></ul></li><li class="toctree-l3"><a class="reference internal" href="#r"><span class="sec-num">10.2</span>R</a></li></ul></li></ul></li>
+          <li class="toctree-l1 current"><a class="reference internal current" href="135-apptainer.html"><span class="nav-num">135</span>Apptainer</a><ul class="page-toc"><li class="toctree-l2"><a class="reference internal" href="#apptainer-vs-singularity"><span class="sec-num">1</span>Apptainer vs Singularity</a></li><li class="toctree-l2"><a class="reference internal" href="#documentation"><span class="sec-num">2</span>Documentation</a></li><li class="toctree-l2"><a class="reference internal" href="#acronyms-and-definitions"><span class="sec-num">3</span>Acronyms and definitions</a></li><li class="toctree-l2"><a class="reference internal" href="#main-commands"><span class="sec-num">4</span>Main commands</a></li><li class="toctree-l2"><a class="reference internal" href="#installation"><span class="sec-num">5</span>Installation</a><ul><li class="toctree-l3"><a class="reference internal" href="#on-linux"><span class="sec-num">5.1</span>On linux</a><ul><li class="toctree-l4"><a class="reference internal" href="#ubuntu-26.04-apt"><span class="sec-num">5.1.1</span>Ubuntu 26.04 (apt)</a></li><li class="toctree-l4"><a class="reference internal" href="#any-linux-from-source"><span class="sec-num">5.1.2</span>Any linux (from source)</a></li></ul></li><li class="toctree-l3"><a class="reference internal" href="#on-windows"><span class="sec-num">5.2</span>On windows</a></li><li class="toctree-l3"><a class="reference internal" href="#on-mac"><span class="sec-num">5.3</span>On Mac</a></li></ul></li><li class="toctree-l2"><a class="reference internal" href="#container-handling"><span class="sec-num">6</span>Container handling</a><ul><li class="toctree-l3"><a class="reference internal" href="#definition-file-eq-of-dockerfile"><span class="sec-num">6.1</span>Definition file (eq of dockerfile)</a></li><li class="toctree-l3"><a class="reference internal" href="#options-of-the-definition-file"><span class="sec-num">6.2</span>Options of the definition file</a><ul><li class="toctree-l4"><a class="reference internal" href="#overview"><span class="sec-num">6.2.1</span>Overview</a></li><li class="toctree-l4"><a class="reference internal" href="#header"><span class="sec-num">6.2.2</span>Header</a></li><li class="toctree-l4"><a class="reference internal" href="#body"><span class="sec-num">6.2.3</span>Body</a></li><li class="toctree-l4"><a class="reference internal" href="#best-practices"><span class="sec-num">6.2.4</span>Best practices</a></li></ul></li><li class="toctree-l3"><a class="reference internal" href="#image-building"><span class="sec-num">6.3</span>Image building</a></li><li class="toctree-l3"><a class="reference internal" href="#image-building-from-a-docker-image"><span class="sec-num">6.4</span>Image building from a docker image</a></li><li class="toctree-l3"><a class="reference internal" href="#image-managing"><span class="sec-num">6.5</span>Image managing</a></li><li class="toctree-l3"><a class="reference internal" href="#image-running"><span class="sec-num">6.6</span>Image running</a></li><li class="toctree-l3"><a class="reference internal" href="#container-managing"><span class="sec-num">6.7</span>container managing</a></li></ul></li><li class="toctree-l2"><a class="reference internal" href="#apptainer-repositories"><span class="sec-num">7</span>Apptainer repositories</a></li><li class="toctree-l2"><a class="reference internal" href="#apptainer-files-repositories"><span class="sec-num">8</span>Apptainer files repositories</a></li><li class="toctree-l2"><a class="reference internal" href="#apptainer-on-the-cluster"><span class="sec-num">9</span>Apptainer on the cluster</a></li><li class="toctree-l2"><a class="reference internal" href="#examples"><span class="sec-num">10</span>Examples</a><ul><li class="toctree-l3"><a class="reference internal" href="#coreutils"><span class="sec-num">10.1</span>Coreutils</a><ul><li class="toctree-l4"><a class="reference internal" href="#definition-file-from-dockerhub"><span class="sec-num">10.1.1</span>Definition file from dockerhub</a></li><li class="toctree-l4"><a class="reference internal" href="#definition-file-from-scratch"><span class="sec-num">10.1.2</span>Definition file from scratch</a></li><li class="toctree-l4"><a class="reference internal" href="#next"><span class="sec-num">10.1.3</span>Next</a></li></ul></li><li class="toctree-l3"><a class="reference internal" href="#r"><span class="sec-num">10.2</span>R</a></li></ul></li></ul></li>
           <li class="toctree-l1"><a class="reference internal" href="136-nextflow-dsl1.html"><span class="nav-num">136</span>Nextflow
 DSL1</a></li>
           <li class="toctree-l1"><a class="reference internal" href="152-dsl2.html"><span class="nav-num">152</span>Nextflow
@@ -76,7 +76,7 @@ workflows</li>
           <div itemprop="articleBody">
 <!--content-start-->
 <h1 class="page-title">Apptainer</h1>
-<p class="protocol-meta"><span>Protocol 135</span><span>revision 0</span><span>last update 2026-11-21</span></p>
+<p class="protocol-meta"><span>Protocol 135</span><span>revision 0</span><span>last update 2026-11-25</span></p>
 <h2 id="apptainer-vs-singularity"><span
 class="header-section-number">1</span> Apptainer vs
 Singularity<a class="headerlink" href="#apptainer-vs-singularity" title="Link to this heading"></a></h2>
@@ -92,18 +92,18 @@ user's perspective, very little, if anything, changes.</p>
 <p>You should switch your command lines eg:
 <code>singularity build|run|exec ...</code> to
 <code>apptainer build|run|exec ...</code></p>
-<p>NB all <code>SINGULARITY_</code> prefix environement  variables are
+<p>NB all <code>SINGULARITY_</code> prefix environment  variables are
 now translated to <code>APPTAINER_</code> prefix ones. 
 <code>SINGULARITY_</code> prefix variables are still recognized but will
 generate a warning.</p>
 <p>See apptainer-1.0.0 changelog for more information:</p>
 <p><a href="https://github.com/apptainer/apptainer/releases/tag/v1.0.0"
 class="uri">https://github.com/apptainer/apptainer/releases/tag/v1.0.0</a></p>
-<p>We encourage you to use <code>apptainer</code> module instead of the
-<code>singularity</code> ones as soon as possible. We welcome any
-feedback. Please note that in the near future we plan to remove all
-<code>singularity</code> modules and keep only <code>apptainer</code>
-ones.</p>
+<p>Pasteur cluster announcement: "We encourage you to use
+<code>apptainer</code> module instead of the <code>singularity</code>
+ones as soon as possible. We welcome any feedback. Please note that in
+the near future we plan to remove all <code>singularity</code> modules
+and keep only <code>apptainer</code> ones."</p>
 <h2 id="documentation"><span class="header-section-number">2</span>
 Documentation<a class="headerlink" href="#documentation" title="Link to this heading"></a></h2>
 <p><a href="https://apptainer.org/docs/user/main/"
@@ -169,14 +169,18 @@ container that contains shell commands. If the file is present (and
 executable) then this command will execute that file within the
 container automatically. All arguments following the container name will
 be passed directly to the runscript). Example:
-<code>apptainer exec [exec options...] &lt;container&gt;</code>. See the
-difference with <code>exec</code> in section <a
+<code>apptainer run [run options...] &lt;container&gt; [args...]</code>.
+See the difference with <code>exec</code> in section <a
 href="#image-running">Image running</a></td>
 </tr>
 <tr>
-<td><code>shell -- writable</code></td>
+<td><code>shell</code></td>
 <td>enter into the image environment. The prompt becomes
-<code>Apptainer&gt;</code>. exit to leave</td>
+<code>Apptainer&gt;</code>. exit to leave.
+<code>sudo apptainer shell --writable &lt;IMAGE&gt;</code> to modify a
+sandbox image (see section <a
+href="#image-building-from-a-docker-image">Image building from a docker
+image</a>)</td>
 </tr>
 </tbody>
 </table>
@@ -222,26 +226,28 @@ class="header-section-number">5.1.2</span> Any linux (from
 source)<a class="headerlink" href="#any-linux-from-source" title="Link to this heading"></a></h4>
 <p>Uninstall singularity</p>
 <pre><code>sudo apt-get remove singularity # or sudo apt-get purge --auto-remove singularity</code></pre>
-<p>Installation of dependencies:</p>
+<p>Installation of dependencies (list of the INSTALL.md of apptainer
+v1.5.5, plus, on the last line, the tools of the former list, installed
+with apt instead of being compiled as described in INSTALL.md):</p>
 <pre><code>sudo apt-get update
 
 # reminder: \ means that the line has a EL but is not finished. WARNING: no space allowed after \
 sudo apt-get install -y \
     build-essential \
     libseccomp-dev \
-    pkg-config \
+    libtalloc-dev \
+    libattr1-dev \
+    libprotobuf-c-dev \
     uidmap \
-    squashfs-tools \
-    squashfuse \
-    fuse2fs \
-    fuse-overlayfs \
     fakeroot \
     cryptsetup \
-    curl wget git</code></pre>
+    tzdata \
+    dh-apparmor \
+    curl wget git
+sudo apt-get install -y pkg-config squashfs-tools squashfuse fuse2fs fuse-overlayfs</code></pre>
 <p>Installation of GO:</p>
-<p>Retrieve the Linux version of GO <a
-href="https://golang.org/doc/install"
-class="uri">https://golang.org/doc/install</a>, by selection the
+<p>Retrieve the Linux version of GO <a href="https://go.dev/doc/install"
+class="uri">https://go.dev/doc/install</a>, by selecting the
 <strong>Linux</strong> tab below "Go install":</p>
 <p><img src="../md/img/135-apptainer/image1.png" loading="lazy" /></p>
 <p>The Download button switches to the Linux version.</p>
@@ -251,8 +257,7 @@ page opens.</p>
 <p>Download the file:</p>
 <p>go1.27.4.linux-amd64.tar.gz</p>
 <p>For older version, use</p>
-<p><a href="https://golang.org/dl/"
-class="uri">https://golang.org/dl/</a></p>
+<p><a href="https://go.dev/dl/" class="uri">https://go.dev/dl/</a></p>
 <p>And take the go1.27.4.linux-amd64.tar.gz version.</p>
 <p>Then:</p>
 <pre><code>sudo rm -rf /usr/local/go # remove the precedent version of go
@@ -268,6 +273,7 @@ details about .profile update.</p>
 <pre><code>cd # because it seems that singu can only be installed from the $HOME, where the go folder is present, after install of go in the /usr/local/ directory
 git clone https://github.com/apptainer/apptainer.git
 cd apptainer
+git checkout v1.5.5 # last release on 2026-11-24 (see https://github.com/apptainer/apptainer/releases). Otherwise, the development version (main branch) is installed
 ./mconfig
 cd ./builddir
 make
@@ -281,15 +287,15 @@ class="uri">https://github.com/rfjakob/gocryptfs?tab=readme-ov-file#installation
 <p>Go is already installed, so skip the first step.</p>
 <h3 id="on-windows"><span class="header-section-number">5.2</span> On
 windows<a class="headerlink" href="#on-windows" title="Link to this heading"></a></h3>
-<p>It is not possible to install it on Windows directly, only via
-WLS2.</p>
+<p>It is not possible to install it on Windows directly, only via WSL2
+(<a href="140-wsl2-linux-on-windows.html">protocol 140</a>).</p>
 <p><a
 href="https://apptainer.org/docs/admin/main/installation.html#installation-on-windows-or-mac"
 class="uri">https://apptainer.org/docs/admin/main/installation.html#installation-on-windows-or-mac</a></p>
-<h3 id="onmac"><span class="header-section-number">5.3</span>
-OnMac<a class="headerlink" href="#onmac" title="Link to this heading"></a></h3>
+<h3 id="on-mac"><span class="header-section-number">5.3</span> On
+Mac<a class="headerlink" href="#on-mac" title="Link to this heading"></a></h3>
 <p>It is not possible to install it on Mac. The only way is to use a
-Linux virtual Machine.</p>
+Linux virtual machine (the Apptainer documentation recommends Lima).</p>
 <p><a
 href="https://apptainer.org/docs/admin/main/installation.html#installation-on-windows-or-mac"
 class="uri">https://apptainer.org/docs/admin/main/installation.html#installation-on-windows-or-mac</a></p>
@@ -299,14 +305,15 @@ handling<a class="headerlink" href="#container-handling" title="Link to this hea
 <h3 id="definition-file-eq-of-dockerfile"><span
 class="header-section-number">6.1</span> Definition file (eq of
 dockerfile)<a class="headerlink" href="#definition-file-eq-of-dockerfile" title="Link to this heading"></a></h3>
-<p>Also called recipy.</p>
+<p>Also called recipe.</p>
 <p>Must have this format:</p>
 <pre><code>Bootstrap: docker
 From: ubuntu:20.04
 
 %post
-apt-get install openjdk-8-jre-headless
-apt-get install wget unzip perl
+apt-get update
+apt-get install -y openjdk-8-jre-headless
+apt-get install -y wget unzip perl
 wget https://www.bioinformatics.babraham.ac.uk/projects/fastqc/fastqc_v0.11.9.zip
 unzip fastqc_v0.11.9.zip
 chmod 755 /FastQC/fastqc
@@ -316,7 +323,7 @@ export PATH=/FastQC:$PATH
 
 %runscript
 exec fastqc &quot;$@&quot;</code></pre>
-<p>To create a recipy, goes into:</p>
+<p>To create a recipe, go into:</p>
 <p><code>C:\Users\gmillot\Documents\Git_projects\apptainer_files</code></p>
 <p>And create a new fastqc file.</p>
 <p>Then copy-paste the code above into that file.</p>
@@ -336,7 +343,7 @@ class="uri">https://apptainer.org/docs/user/main/definition_files.html#definitio
 software installation, environment setup, and copying files into the
 container from host system, etc.</p>
 <p>Example:</p>
-<pre><code>Bootstrap: library
+<pre><code>Bootstrap: docker
 From: ubuntu:18.04
 Stage: gael_build
 
@@ -384,7 +391,7 @@ Stage: gael_build
     supported sections.</code></pre>
 <p>In this example, the header, made of <code>Bootstrap</code>,
 <code>From</code> and <code>Stage</code>, tells Apptainer to use a base
-Ubuntu 16.04 image from the Container Library.</p>
+Ubuntu 18.04 image from Docker Hub.</p>
 <p>The stage section just names the section initiated by the header,
 since several headers (stages) can be in a single definition file. See
 <a
@@ -407,16 +414,16 @@ order.</p>
 <table>
 <tbody>
 <tr>
-<td><code>library</code></td>
-<td>images hosted on the Container Library</td>
-</tr>
-<tr>
 <td><code>docker</code></td>
-<td>images hosted on Docker Hub</td>
+<td>images hosted on Docker Hub or compatible registry</td>
 </tr>
 <tr>
-<td><code>shub</code></td>
-<td>deprecated</td>
+<td><code>oras</code></td>
+<td>images from OCI registries that support storing artifacts</td>
+</tr>
+<tr>
+<td><code>localimage</code></td>
+<td>images saved on your machine</td>
 </tr>
 <tr>
 <td><code>scratch</code></td>
@@ -425,6 +432,12 @@ order.</p>
 </tbody>
 </table>
 </div>
+<p>Other agents include <code>library</code> (images hosted on Library
+API registries, such as the Container Library of Sylabs; none is
+configured by default in Apptainer, hence
+<code>FATAL: Unable to get library client configuration: remote has no library client</code>)
+and <code>shub</code> (Singularity Hub, archived, see section <a
+href="#apptainer-repositories">Apptainer repositories</a>).</p>
 <p>See <a
 href="https://apptainer.org/docs/user/main/definition_files.html#preferred-bootstrap-agents"
 class="uri">https://apptainer.org/docs/user/main/definition_files.html#preferred-bootstrap-agents</a></p>
@@ -442,7 +455,7 @@ executed with elevated privileges. Can alter and potentially damage the
 host</td>
 </tr>
 <tr>
-<td><code>%file</code></td>
+<td><code>%files</code></td>
 <td>copy files into the container (greater safety than using the
 <code>%setup</code> section)</td>
 </tr>
@@ -460,7 +473,7 @@ container at runtime</td>
 <tr>
 <td><code>%runscript</code></td>
 <td>this content is written to a file within the container that is
-executed when the container image is run (either via the singularity run
+executed when the container image is run (either via the apptainer run
 command or by executing the container directly as a command)</td>
 </tr>
 <tr>
@@ -496,6 +509,10 @@ Image
 building<a class="headerlink" href="#image-building" title="Link to this heading"></a></h3>
 <pre><code>cd /home/gael/apptainer_files/
 sudo apptainer build fastqc.img fastqc</code></pre>
+<p>Without <code>sudo</code>, apptainer builds with fakeroot, which
+requires <code>newuidmap</code> (package uidmap, not installed with the
+apptainer package of Ubuntu 26.04, hence
+<code>FATAL: newuidmap was not found in PATH</code>).</p>
 <p>Contrary to Docker (<a href="134-docker.html">protocol 134</a>), the
 image location is easy to know, as it is specified:</p>
 <p><img src="../md/img/135-apptainer/image2.png" loading="lazy" /></p>
@@ -505,6 +522,12 @@ class="uri">https://apptainer.org/docs/user/main/build_a_container.html</a></p>
 class="header-section-number">6.4</span> Image building from a docker
 image<a class="headerlink" href="#image-building-from-a-docker-image" title="Link to this heading"></a></h3>
 <pre><code>apptainer build --sandbox my_container.img docker://ubuntu:latest</code></pre>
+<p><code>--sandbox</code>: the image is a writable folder (here named
+my_container.img), not a single .sif file. For a .sif file:
+<code>apptainer build ubuntu.sif docker://ubuntu:latest</code>, or
+<code>apptainer pull docker://ubuntu:latest</code> (creates
+ubuntu_latest.sif). No <code>sudo</code> is needed to build a .sif file
+from a docker image.</p>
 <h3 id="image-managing"><span class="header-section-number">6.5</span>
 Image
 managing<a class="headerlink" href="#image-managing" title="Link to this heading"></a></h3>
@@ -536,7 +559,7 @@ exit)</td>
 </tr>
 <tr>
 <td><code>run</code></td>
-<td>launch a Apptainer container from the indicated image and execute a
+<td>launch an Apptainer container from the indicated image and execute a
 runscript if one is defined for that container. The runscript is a
 metadata file within the container that contains shell commands. If the
 file is present (and executable) then this command will execute that
@@ -545,9 +568,13 @@ container name will be passed directly to the runscript. Use exit to
 quit the container env</td>
 </tr>
 <tr>
-<td><code>shell -- writable</code></td>
+<td><code>shell</code></td>
 <td>enter into the image environment. The prompt becomes
-<code>Apptainer&gt;</code>. exit to leave</td>
+<code>Apptainer&gt;</code>. exit to leave.
+<code>sudo apptainer shell --writable &lt;IMAGE&gt;</code> to modify a
+sandbox image (see section <a
+href="#image-building-from-a-docker-image">Image building from a docker
+image</a>)</td>
 </tr>
 </tbody>
 </table>
@@ -563,7 +590,15 @@ corresponding image. Once opened, we can work inside it. Example:</p>
 <pre><code>apptainer run fastqc.img</code></pre>
 <p>To mount a folder, the syntax is the same as for docker:</p>
 <pre><code>apptainer run -B $PWD:$PWD fastqc.img</code></pre>
-<p>With -B /src, it directly creates the /src path in the container.</p>
+<p>With -B /src (no colon), the /src folder of the host is mounted at
+the same path in the container, where it is created if needed (/src must
+exist on the host, otherwise
+<code>mount source /src doesn't exist</code> error).</p>
+<p>Of note, contrary to docker, apptainer mounts by default the home
+folder (<code>$HOME</code>), the current folder (<code>$PWD</code>),
+/tmp and /var/tmp of the host into the container (<a
+href="https://apptainer.org/docs/user/main/bind_paths_and_mounts.html"
+class="uri">https://apptainer.org/docs/user/main/bind_paths_and_mounts.html</a>).</p>
 <p>$PWD is the pwd displayed in the console before running the image.
 Here it means: 1) before the colon, mount that path inside the container
 and 2) after the colon, create inside the image a path (by creating all
@@ -585,9 +620,10 @@ the local folder.</p>
 <td>run the default command set for containers based on the specified
 image. This default command is set within the image metadata when the
 image is built. You do not specify a command to run when using apptainer
-run, you simply specify the image file name. As we saw earlier, you can
-use the apptainer inspect command to see what command is run by default
-when starting a new container based on an image.</td>
+run, you simply specify the image file name. You can use
+<code>apptainer inspect --runscript &lt;image file name&gt;</code> to
+see what command is run by default when starting a new container based
+on an image.</td>
 </tr>
 <tr>
 <td>apptainer exec</td>
@@ -603,12 +639,33 @@ run.</td>
 <h3 id="container-managing"><span
 class="header-section-number">6.7</span> container
 managing<a class="headerlink" href="#container-managing" title="Link to this heading"></a></h3>
-<p><span class="red">No container to manage ?</span></p>
+<p>No container to manage, contrary to docker: apptainer has no daemon,
+and <code>apptainer run</code>, <code>exec</code> or <code>shell</code>
+runs the container as a simple process of the user, that disappears when
+the command ends (nothing like <code>docker ps -a</code> or
+<code>docker rm</code>). Only the image file remains.</p>
+<p>The exception is the instances, i.e., containers running in the
+background (services, see <a
+href="https://apptainer.org/docs/user/main/running_services.html"
+class="uri">https://apptainer.org/docs/user/main/running_services.html</a>):</p>
+<pre><code>apptainer instance start fastqc.img instance1 # start the container instance1 in the background
+apptainer instance list # list the running instances
+apptainer exec instance://instance1 &lt;COMMAND&gt; # run a command in the running instance (also run and shell)
+apptainer instance stop instance1 # stop it (--all to stop all the instances)</code></pre>
+<p>Of note, the images downloaded from docker:// by <code>pull</code>
+and <code>build</code> are also cached (in ~/.apptainer/cache by
+default): <code>apptainer cache list</code> to see the space used,
+<code>apptainer cache clean</code> to free it.</p>
 <h2 id="apptainer-repositories"><span
 class="header-section-number">7</span> Apptainer
 repositories<a class="headerlink" href="#apptainer-repositories" title="Link to this heading"></a></h2>
-<p><a href="https://singularityhub.github.io/"
-class="uri">https://singularityhub.github.io/</a> seems deprecated.</p>
+<p>Singularity Hub (<a href="https://singularityhub.github.io/"
+class="uri">https://singularityhub.github.io/</a>) is archived: its
+containers remain available in the Singularity Hub Archive, but no new
+image is built there. Use the docker images instead
+(<code>docker://</code>, see section <a
+href="#image-building-from-a-docker-image">Image building from a docker
+image</a>).</p>
 <h2 id="apptainer-files-repositories"><span
 class="header-section-number">8</span> Apptainer files
 repositories<a class="headerlink" href="#apptainer-files-repositories" title="Link to this heading"></a></h2>
@@ -649,7 +706,7 @@ From: ubuntu:16.04
 %post
     apt-get update --fix-missing
     # update apt-get
-    apt-get upgrade
+    apt-get upgrade -y
     apt-get install -y wget tar xz-utils make gcc dpkg libblkid1 libreadline6
     # install the required dependencies
     cd /usr/local/

@@ -31,7 +31,7 @@ shells and editors</span></p>
           <li class="toctree-l1"><a class="reference internal" href="044-bash.html"><span class="nav-num">44</span>Bash</a></li>
           <li class="toctree-l1 current"><a class="reference internal current" href="140-wsl2-linux-on-windows.html"><span class="nav-num">140</span>Windows
 Subsystem for Linux
-(WSL)</a><ul class="page-toc"><li class="toctree-l2"><a class="reference internal" href="#documentations"><span class="sec-num">1</span>Documentations</a></li><li class="toctree-l2"><a class="reference internal" href="#description"><span class="sec-num">2</span>Description</a></li><li class="toctree-l2"><a class="reference internal" href="#installation-of-wsl2"><span class="sec-num">3</span>Installation of WSL2</a><ul><li class="toctree-l3"><a class="reference internal" href="#new-way-windows-11"><span class="sec-num">3.1</span>New way (windows 11)</a></li><li class="toctree-l3"><a class="reference internal" href="#old-way-windows-10"><span class="sec-num">3.2</span>old way (windows 10)</a></li><li class="toctree-l3"><a class="reference internal" href="#install-several-ubuntu-versions"><span class="sec-num">3.3</span>install several ubuntu versions</a></li></ul></li><li class="toctree-l2"><a class="reference internal" href="#uninstall-wsl"><span class="sec-num">4</span>uninstall WSL</a></li><li class="toctree-l2"><a class="reference internal" href="#wslconfig"><span class="sec-num">5</span>.wslconfig</a></li><li class="toctree-l2"><a class="reference internal" href="#home-of-wsl"><span class="sec-num">6</span>Home of WSL</a></li><li class="toctree-l2"><a class="reference internal" href="#bashrc-and-.profile"><span class="sec-num">7</span>.bashrc and .profile</a><ul><li class="toctree-l3"><a class="reference internal" href="#bashrc"><span class="sec-num">7.1</span>.bashrc</a></li><li class="toctree-l3"><a class="reference internal" href="#profile"><span class="sec-num">7.2</span>.profile</a></li><li class="toctree-l3"><a class="reference internal" href="#inactivate-ctrlc"><span class="sec-num">7.3</span>Inactivate ctrl+C</a></li></ul></li><li class="toctree-l2"><a class="reference internal" href="#open-a-session"><span class="sec-num">8</span>Open a session</a></li><li class="toctree-l2"><a class="reference internal" href="#drvfs"><span class="sec-num">9</span>DrvFs</a></li><li class="toctree-l2"><a class="reference internal" href="#go-into-mounted-volums"><span class="sec-num">10</span>Go into mounted volums</a><ul><li class="toctree-l3"><a class="reference internal" href="#mounting-local-drives"><span class="sec-num">10.1</span>Mounting local drives</a></li><li class="toctree-l3"><a class="reference internal" href="#mounting-network-locations"><span class="sec-num">10.2</span>Mounting network locations</a></li></ul></li><li class="toctree-l2"><a class="reference internal" href="#preferences"><span class="sec-num">11</span>Preferences</a></li><li class="toctree-l2"><a class="reference internal" href="#version-of-ubuntu"><span class="sec-num">12</span>Version of ubuntu</a></li><li class="toctree-l2"><a class="reference internal" href="#where-to-install-applications"><span class="sec-num">13</span>Where to install applications</a></li><li class="toctree-l2"><a class="reference internal" href="#management-of-packages"><span class="sec-num">14</span>Management of packages</a><ul><li class="toctree-l3"><a class="reference internal" href="#in-summary"><span class="sec-num">14.1</span>In summary</a><ul><li class="toctree-l4"><a class="reference internal" href="#primary-operating-system-installation"><span class="sec-num">14.1.1</span>Primary Operating System installation</a></li><li class="toctree-l4"><a class="reference internal" href="#installation-of-all-the-available-packages-not-already-installed"><span class="sec-num">14.1.2</span>Installation of all the available packages not already installed</a></li><li class="toctree-l4"><a class="reference internal" href="#installation-of-a-specific-package"><span class="sec-num">14.1.3</span>Installation of a specific package</a></li><li class="toctree-l4"><a class="reference internal" href="#installation-of-a-metapackage"><span class="sec-num">14.1.4</span>Installation of a metapackage</a></li></ul></li><li class="toctree-l3"><a class="reference internal" href="#apt"><span class="sec-num">14.2</span>APT</a></li><li class="toctree-l3"><a class="reference internal" href="#apt-command"><span class="sec-num">14.3</span>apt command</a></li><li class="toctree-l3"><a class="reference internal" href="#apt-get-command"><span class="sec-num">14.4</span>apt-get command</a></li><li class="toctree-l3"><a class="reference internal" href="#installation-of-packages"><span class="sec-num">14.5</span>Installation of packages</a></li></ul></li><li class="toctree-l2"><a class="reference internal" href="#permissions"><span class="sec-num">15</span>Permissions</a><ul><li class="toctree-l3"><a class="reference internal" href="#sudo"><span class="sec-num">15.1</span>sudo</a><ul><li class="toctree-l4"><a class="reference internal" href="#sudo-ask-for-password-but-password-does-not-work"><span class="sec-num">15.1.1</span>sudo ask for password but password does not work</a></li></ul></li><li class="toctree-l3"><a class="reference internal" href="#program-files"><span class="sec-num">15.2</span>Program files</a></li></ul></li><li class="toctree-l2"><a class="reference internal" href="#ssh-key"><span class="sec-num">16</span>SSH key</a></li><li class="toctree-l2"><a class="reference internal" href="#prevent-the-sudo-password-prompt"><span class="sec-num">17</span>Prevent the sudo password prompt</a><ul><li class="toctree-l3"><a class="reference internal" href="#first-method"><span class="sec-num">17.1</span>First method</a></li><li class="toctree-l3"><a class="reference internal" href="#second-method"><span class="sec-num">17.2</span>Second method</a></li></ul></li><li class="toctree-l2"><a class="reference internal" href="#c-drive-not-available-question-marks-in-ls--la"><span class="sec-num">18</span>C drive not available (question marks in ls -la)</a></li><li class="toctree-l2"><a class="reference internal" href="#access-to-linux-files-from-windows"><span class="sec-num">19</span>Access to Linux files from Windows</a><ul><li class="toctree-l3"><a class="reference internal" href="#via-the-windows-explorer"><span class="sec-num">19.1</span>Via the windows explorer</a></li><li class="toctree-l3"><a class="reference internal" href="#via-map-a-network-drive"><span class="sec-num">19.2</span>Via Map a network drive</a></li><li class="toctree-l3"><a class="reference internal" href="#via-command-lines-powershell"><span class="sec-num">19.3</span>Via command lines (Powershell)</a></li><li class="toctree-l3"><a class="reference internal" href="#via-r"><span class="sec-num">19.4</span>Via R</a></li></ul></li><li class="toctree-l2"><a class="reference internal" href="#x11"><span class="sec-num">20</span>X11</a></li><li class="toctree-l2"><a class="reference internal" href="#llama-files"><span class="sec-num">21</span>Llama files</a></li><li class="toctree-l2"><a class="reference internal" href="#troubleshooting"><span class="sec-num">22</span>Troubleshooting</a><ul><li class="toctree-l3"><a class="reference internal" href="#network-lost"><span class="sec-num">22.1</span>Network lost</a></li><li class="toctree-l3"><a class="reference internal" href="#the-prompt"><span class="sec-num">22.2</span>the &gt; prompt</a></li></ul></li></ul></li>
+(WSL)</a><ul class="page-toc"><li class="toctree-l2"><a class="reference internal" href="#documentations"><span class="sec-num">1</span>Documentations</a></li><li class="toctree-l2"><a class="reference internal" href="#description"><span class="sec-num">2</span>Description</a></li><li class="toctree-l2"><a class="reference internal" href="#installation-of-wsl2"><span class="sec-num">3</span>Installation of WSL2</a><ul><li class="toctree-l3"><a class="reference internal" href="#new-way-windows-11"><span class="sec-num">3.1</span>New way (windows 11)</a></li><li class="toctree-l3"><a class="reference internal" href="#old-way-windows-10"><span class="sec-num">3.2</span>old way (windows 10)</a></li><li class="toctree-l3"><a class="reference internal" href="#install-several-ubuntu-versions"><span class="sec-num">3.3</span>install several ubuntu versions</a></li></ul></li><li class="toctree-l2"><a class="reference internal" href="#uninstall-wsl"><span class="sec-num">4</span>uninstall WSL</a></li><li class="toctree-l2"><a class="reference internal" href="#wslconfig"><span class="sec-num">5</span>.wslconfig</a></li><li class="toctree-l2"><a class="reference internal" href="#home-of-wsl"><span class="sec-num">6</span>Home of WSL</a></li><li class="toctree-l2"><a class="reference internal" href="#bashrc-and-.profile"><span class="sec-num">7</span>.bashrc and .profile</a><ul><li class="toctree-l3"><a class="reference internal" href="#bashrc"><span class="sec-num">7.1</span>.bashrc</a></li><li class="toctree-l3"><a class="reference internal" href="#profile"><span class="sec-num">7.2</span>.profile</a></li><li class="toctree-l3"><a class="reference internal" href="#inactivate-ctrlc"><span class="sec-num">7.3</span>Inactivate ctrl+C</a></li></ul></li><li class="toctree-l2"><a class="reference internal" href="#open-a-session"><span class="sec-num">8</span>Open a session</a></li><li class="toctree-l2"><a class="reference internal" href="#drvfs"><span class="sec-num">9</span>DrvFs</a></li><li class="toctree-l2"><a class="reference internal" href="#go-into-mounted-volums"><span class="sec-num">10</span>Go into mounted volums</a><ul><li class="toctree-l3"><a class="reference internal" href="#mounting-local-drives"><span class="sec-num">10.1</span>Mounting local drives</a></li><li class="toctree-l3"><a class="reference internal" href="#mounting-network-locations"><span class="sec-num">10.2</span>Mounting network locations</a></li></ul></li><li class="toctree-l2"><a class="reference internal" href="#preferences"><span class="sec-num">11</span>Preferences</a></li><li class="toctree-l2"><a class="reference internal" href="#version-of-ubuntu"><span class="sec-num">12</span>Version of ubuntu</a></li><li class="toctree-l2"><a class="reference internal" href="#where-to-install-applications"><span class="sec-num">13</span>Where to install applications</a></li><li class="toctree-l2"><a class="reference internal" href="#management-of-packages"><span class="sec-num">14</span>Management of packages</a><ul><li class="toctree-l3"><a class="reference internal" href="#in-summary"><span class="sec-num">14.1</span>In summary</a><ul><li class="toctree-l4"><a class="reference internal" href="#primary-operating-system-installation"><span class="sec-num">14.1.1</span>Primary Operating System installation</a></li><li class="toctree-l4"><a class="reference internal" href="#upgrade-of-all-the-installed-packages"><span class="sec-num">14.1.2</span>Upgrade of all the installed packages</a></li><li class="toctree-l4"><a class="reference internal" href="#installation-of-a-specific-package"><span class="sec-num">14.1.3</span>Installation of a specific package</a></li><li class="toctree-l4"><a class="reference internal" href="#installation-of-a-metapackage"><span class="sec-num">14.1.4</span>Installation of a metapackage</a></li></ul></li><li class="toctree-l3"><a class="reference internal" href="#apt"><span class="sec-num">14.2</span>APT</a></li><li class="toctree-l3"><a class="reference internal" href="#apt-command"><span class="sec-num">14.3</span>apt command</a></li><li class="toctree-l3"><a class="reference internal" href="#apt-get-command"><span class="sec-num">14.4</span>apt-get command</a></li><li class="toctree-l3"><a class="reference internal" href="#installation-of-packages"><span class="sec-num">14.5</span>Installation of packages</a></li></ul></li><li class="toctree-l2"><a class="reference internal" href="#permissions"><span class="sec-num">15</span>Permissions</a><ul><li class="toctree-l3"><a class="reference internal" href="#sudo"><span class="sec-num">15.1</span>sudo</a><ul><li class="toctree-l4"><a class="reference internal" href="#sudo-ask-for-password-but-password-does-not-work"><span class="sec-num">15.1.1</span>sudo ask for password but password does not work</a></li></ul></li><li class="toctree-l3"><a class="reference internal" href="#program-files"><span class="sec-num">15.2</span>Program files</a></li></ul></li><li class="toctree-l2"><a class="reference internal" href="#ssh-key"><span class="sec-num">16</span>SSH key</a></li><li class="toctree-l2"><a class="reference internal" href="#prevent-the-sudo-password-prompt"><span class="sec-num">17</span>Prevent the sudo password prompt</a><ul><li class="toctree-l3"><a class="reference internal" href="#first-method"><span class="sec-num">17.1</span>First method</a></li><li class="toctree-l3"><a class="reference internal" href="#second-method"><span class="sec-num">17.2</span>Second method</a></li></ul></li><li class="toctree-l2"><a class="reference internal" href="#c-drive-not-available-question-marks-in-ls--la"><span class="sec-num">18</span>C drive not available (question marks in ls -la)</a></li><li class="toctree-l2"><a class="reference internal" href="#access-to-linux-files-from-windows"><span class="sec-num">19</span>Access to Linux files from Windows</a><ul><li class="toctree-l3"><a class="reference internal" href="#via-the-windows-explorer"><span class="sec-num">19.1</span>Via the windows explorer</a></li><li class="toctree-l3"><a class="reference internal" href="#via-map-a-network-drive"><span class="sec-num">19.2</span>Via Map a network drive</a></li><li class="toctree-l3"><a class="reference internal" href="#via-command-lines-powershell"><span class="sec-num">19.3</span>Via command lines (Powershell)</a></li><li class="toctree-l3"><a class="reference internal" href="#via-r"><span class="sec-num">19.4</span>Via R</a></li></ul></li><li class="toctree-l2"><a class="reference internal" href="#x11"><span class="sec-num">20</span>X11</a></li><li class="toctree-l2"><a class="reference internal" href="#llama-files"><span class="sec-num">21</span>Llama files</a></li><li class="toctree-l2"><a class="reference internal" href="#troubleshooting"><span class="sec-num">22</span>Troubleshooting</a><ul><li class="toctree-l3"><a class="reference internal" href="#network-lost"><span class="sec-num">22.1</span>Network lost</a></li><li class="toctree-l3"><a class="reference internal" href="#the-prompt"><span class="sec-num">22.2</span>the &gt; prompt</a></li></ul></li></ul></li>
         </ul>
         <p class="caption" role="heading"><span class="caption-text">R,
 Python and Java</span></p>
@@ -77,17 +77,19 @@ and genetics</span></p>
           <div itemprop="articleBody">
 <!--content-start-->
 <h1 class="page-title">Windows Subsystem for Linux (WSL)</h1>
-<p class="protocol-meta"><span>Protocol 140</span><span>revision 0</span><span>last update 2026-11-09</span></p>
+<p class="protocol-meta"><span>Protocol 140</span><span>revision 0</span><span>last update 2026-11-25</span></p>
 <h2 id="documentations"><span class="header-section-number">1</span>
 Documentations<a class="headerlink" href="#documentations" title="Link to this heading"></a></h2>
+<p><a href="https://learn.microsoft.com/en-us/windows/wsl/"
+class="uri">https://learn.microsoft.com/en-us/windows/wsl/</a></p>
 <h2 id="description"><span class="header-section-number">2</span>
 Description<a class="headerlink" href="#description" title="Link to this heading"></a></h2>
 <p>It is different from PowerShell which is the successor of CMD:</p>
 <p><a href="https://en.wikipedia.org/wiki/PowerShell"
 class="uri">https://en.wikipedia.org/wiki/PowerShell</a></p>
 <p><a
-href="https://www.nextinpact.com/article/30305/107973-windows-10-mai-2020-nouveau-sous-systeme-linux-wsl-2-est-la-comment-installer-et-utiliser"
-class="uri">https://www.nextinpact.com/article/30305/107973-windows-10-mai-2020-nouveau-sous-systeme-linux-wsl-2-est-la-comment-installer-et-utiliser</a></p>
+href="https://next.ink/5970/107973-windows-10-mai-2020-nouveau-sous-systeme-linux-wsl-2-est-la-comment-installer-et-utiliser/"
+class="uri">https://next.ink/5970/107973-windows-10-mai-2020-nouveau-sous-systeme-linux-wsl-2-est-la-comment-installer-et-utiliser/</a></p>
 <figure>
 <img src="../md/img/140-wsl2-linux-on-windows/image1.jpeg"
 style="width:73.0%" loading="lazy"
@@ -107,36 +109,37 @@ class="header-section-number">3.1</span> New way (windows
 <p>Optional:</p>
 <p>If the version is 5, then install version 7:</p>
 <p><a
-href="https://learn.microsoft.com/en-us/powershell/scripting/whats-new/migrating-from-windows-powershell-51-to-powershell-7?view=powershell-7.3"
-class="uri">https://learn.microsoft.com/en-us/powershell/scripting/whats-new/migrating-from-windows-powershell-51-to-powershell-7?view=powershell-7.3</a></p>
-<p>In windows 11, WSL2 is pre-installed as it is in the terminal.</p>
+href="https://learn.microsoft.com/en-us/powershell/scripting/whats-new/migrating-from-windows-powershell-51-to-powershell-7"
+class="uri">https://learn.microsoft.com/en-us/powershell/scripting/whats-new/migrating-from-windows-powershell-51-to-powershell-7</a></p>
+<p>In windows 11, the <code>wsl</code> command is available in the
+terminal, but WSL itself is not installed: install it as below.</p>
 <p>Open the terminal as administrator and see the main commands of
 WSL:</p>
 <p><a
-href="https://learn.microsoft.com/fr-fr/windows/wsl/basic-commands"
-class="uri">https://learn.microsoft.com/fr-fr/windows/wsl/basic-commands</a></p>
-<p>See also :<a
-href="https://learn.microsoft.com/fr-fr/windows/wsl/install"
-class="uri">https://learn.microsoft.com/fr-fr/windows/wsl/install</a></p>
+href="https://learn.microsoft.com/en-us/windows/wsl/basic-commands"
+class="uri">https://learn.microsoft.com/en-us/windows/wsl/basic-commands</a></p>
+<p>See also: <a
+href="https://learn.microsoft.com/en-us/windows/wsl/install"
+class="uri">https://learn.microsoft.com/en-us/windows/wsl/install</a></p>
 <p>Open the terminal as administrator.</p>
 <p>Then write :</p>
 <pre><code>wsl --list --online</code></pre>
-<p>This display the different distribution of linux that can be
+<p>This displays the different distributions of linux that can be
 installed. Any other command of WSL at that time returns the help of
 wsl, because no distribution of linux is installed.</p>
 <p>Install wsl functions without linux distributions:</p>
 <pre><code>wsl --install --no-distribution</code></pre>
 <p>Then, check the version:</p>
 <pre><code>wsl --status
-wsl --version # sometimes does not work</code></pre>
-<p>The second one does not correspond to the version 1 or 2 of wsl</p>
+wsl --version # does not work with the old inbox version of WSL: update it with wsl --update</code></pre>
+<p>The second one gives the version of the WSL package, which does not
+correspond to the version 1 or 2 of wsl</p>
 <p>Check also the distribution already installed with which version of
 wsl:</p>
 <pre><code>wsl -l -v</code></pre>
 <p>At that time:</p>
 <pre><code>wsl ~</code></pre>
-<p><code>d</code>oes not work, because no distribution of linux is
-installed</p>
+<p>Does not work, because no distribution of linux is installed</p>
 <p>Restart the computer.</p>
 <p>Check that windows subsystem for linux is activated:</p>
 <p>Menu start/settings/System/optional features/More windows
@@ -148,31 +151,42 @@ style="width:47.0%" loading="lazy" /></p>
 <p>Restart the PC.</p>
 <p>Install:</p>
 <pre><code>wsl --install --distribution Ubuntu-20.04</code></pre>
-<p>If the linux session open, write :</p>
+<p>Ubuntu-20.04 is no longer in the list of
+<code>wsl --list --online</code> (2026): install a listed version
+instead, e.g. <code>wsl --install --distribution Ubuntu-24.04</code> (or
+Ubuntu-26.04), and use its name in place of Ubuntu-20.04 in the commands
+below.</p>
+<p>If the linux session opens, write:</p>
 <pre><code>exit</code></pre>
 <p>To go back to the powershell.</p>
 <p>Check the version of linux installed:</p>
 <pre><code>wsl --list --verbose</code></pre>
 <p><img src="../md/img/140-wsl2-linux-on-windows/image4.png"
 loading="lazy" /></p>
-<p>If not the case, set the default distrib to open using the
-terminal:</p>
+<p>If VERSION is not 2, convert the distribution to WSL 2:</p>
 <pre><code>wsl --set-version Ubuntu-20.04 2</code></pre>
-<p>Normally, the ubuntu distrib does not appear on the terminal distrib
-:</p>
+<p>To set the default distribution (the one opened by
+<code>wsl</code>):</p>
+<pre><code>wsl --set-default Ubuntu-20.04</code></pre>
+<p>Normally, the ubuntu distrib does not appear in the menu of the
+terminal (here, a terminal opened before the installation):</p>
 <p><img src="../md/img/140-wsl2-linux-on-windows/image5.png"
 style="width:93.0%" loading="lazy" /></p>
-<p>However, opening ubuntu put, as the corresponding opened window, a
-terminal icon in the taskbar.</p>
+<p>Of note, Windows Terminal automatically creates a profile for each
+installed WSL distribution (<a
+href="https://learn.microsoft.com/en-us/windows/terminal/dynamic-profiles"
+class="uri">https://learn.microsoft.com/en-us/windows/terminal/dynamic-profiles</a>):
+close and reopen the terminal to see it in this menu.</p>
+<p>However, opening ubuntu (start menu) opens it in a terminal window,
+with a terminal icon in the taskbar.</p>
 <p>Do not use this process for the moment :</p>
 <blockquote>
 <p>In firefox, go to the microsoft store webpage:</p>
-<p><a href="https://apps.microsoft.com/store"
-class="uri">https://apps.microsoft.com/store</a></p>
-<p>Choose ubuntu 20.04 LST</p>
-<p><a
-href="https://apps.microsoft.com/store/detail/ubuntu-20046-lts/9MTTCL66CPXJ"
-class="uri">https://apps.microsoft.com/store/detail/ubuntu-20046-lts/9MTTCL66CPXJ</a></p>
+<p><a href="https://apps.microsoft.com/home"
+class="uri">https://apps.microsoft.com/home</a></p>
+<p>Choose ubuntu 20.04 LTS</p>
+<p><a href="https://apps.microsoft.com/detail/9MTTCL66CPXJ"
+class="uri">https://apps.microsoft.com/detail/9MTTCL66CPXJ</a></p>
 <p>Click on "obtain"</p>
 <p>Normally, installation of WSL2 is done.</p>
 <p>Give login name and password, otherwise, the home will not be in
@@ -185,12 +199,14 @@ class="uri">https://learn.microsoft.com/en-us/windows/wsl/setup/environment#set-
 <h3 id="old-way-windows-10"><span
 class="header-section-number">3.2</span> old way (windows
 10)<a class="headerlink" href="#old-way-windows-10" title="Link to this heading"></a></h3>
+<p>Windows 10 reached its end of support on October 14, 2025: prefer
+Windows 11.</p>
 <p>Use the manual installation described in <a
-href="https://docs.microsoft.com/en-us/windows/wsl/install-win10"
-class="uri">https://docs.microsoft.com/en-us/windows/wsl/install-win10</a></p>
-<p>Check the version of windows 10 (see protocol 117). For For x64
-systems, it must be Version 1903 or higher, with Build 18362 or
-higher.</p>
+href="https://learn.microsoft.com/en-us/windows/wsl/install-manual"
+class="uri">https://learn.microsoft.com/en-us/windows/wsl/install-manual</a></p>
+<p>Check the version of windows 10 (see protocol 117). For x64 systems,
+it must be Version 1903 or higher, with Build 18362.1049 or higher
+(ARM64 systems: Version 2004 or higher, with Build 19041 or higher).</p>
 <p>Open PowerShell as Administrator and run:</p>
 <pre><code>dism.exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart
 
@@ -204,25 +220,25 @@ class="uri">https://wslstorestorage.blob.core.windows.net/wslblob/wsl_update_x64
 <p>Open the terminal as administrator.</p>
 <p>Then write :</p>
 <pre><code>wsl --list --online</code></pre>
-<p>This display the different distribution of linux that can be
+<p>This displays the different distributions of linux that can be
 installed. Any other command of WSL at that time returns the help of
 wsl, because no distribution of linux is installed.</p>
 <p>Install wsl functions without linux distributions:</p>
 <pre><code>wsl --install --no-distribution</code></pre>
 <p>Then, check the version:</p>
 <pre><code>wsl --status
-wsl --version # sometimes does not work</code></pre>
-<p>The second one does not correspond to the version 1 or 2 of wsl</p>
+wsl --version # does not work with the old inbox version of WSL: update it with wsl --update</code></pre>
+<p>The second one gives the version of the WSL package, which does not
+correspond to the version 1 or 2 of wsl</p>
 <p>Check also the distribution already installed with which version of
 wsl:</p>
 <pre><code>wsl -l -v</code></pre>
 <p>At that time:</p>
 <pre><code>wsl ~</code></pre>
-<p><code>d</code>oes not work, because no distribution of linux is
-installed</p>
+<p>Does not work, because no distribution of linux is installed</p>
 <p>Check that windows subsystem for linux is activated:</p>
-<p>Go in menu System/Fonctionalités facultatives, click on the top rigth
-"Plus de fonctionalités windows".</p>
+<p>Go to the menu System/Optional features, click on "More Windows
+features" at the top right.</p>
 <p>check this for WSL:</p>
 <p><img src="../md/img/140-wsl2-linux-on-windows/image3.png"
 style="width:47.0%" loading="lazy" /></p>
@@ -230,7 +246,10 @@ style="width:47.0%" loading="lazy" /></p>
 <p>Open the terminal as administrator.</p>
 <p>Then write :</p>
 <pre><code>wsl --install --distribution Ubuntu-20.04</code></pre>
-<p>If the linux session open, write :</p>
+<p>Ubuntu-20.04 is no longer in the list of
+<code>wsl --list --online</code> (2026): install a listed version
+instead (e.g. Ubuntu-24.04).</p>
+<p>If the linux session opens, write:</p>
 <pre><code>exit</code></pre>
 <p>To go back to the powershell.</p>
 <p>Check the version of linux installed:</p>
@@ -238,12 +257,13 @@ style="width:47.0%" loading="lazy" /></p>
 <p>Old way :</p>
 <p>In the terminal:</p>
 <pre><code>wsl --set-default-version 2</code></pre>
-<p>Open the <a href="https://aka.ms/wslstore">Microsoft Store</a> and
-select your favorite Linux distribution.</p>
+<p>Open the Microsoft Store and select your favorite Linux distribution
+(Store links of the distributions: <a
+href="https://learn.microsoft.com/en-us/windows/wsl/install-manual#step-6---install-your-linux-distribution-of-choice"
+class="uri">https://learn.microsoft.com/en-us/windows/wsl/install-manual#step-6---install-your-linux-distribution-of-choice</a>).</p>
 <p>Take Ubuntu 20.04 LTS</p>
-<p><a
-href="https://apps.microsoft.com/store/detail/ubuntu-20046-lts/9MTTCL66CPXJ"
-class="uri">https://apps.microsoft.com/store/detail/ubuntu-20046-lts/9MTTCL66CPXJ</a></p>
+<p><a href="https://apps.microsoft.com/detail/9MTTCL66CPXJ"
+class="uri">https://apps.microsoft.com/detail/9MTTCL66CPXJ</a></p>
 <p>Click on "obtain"</p>
 <p>Give login name and password, otherwise, the home will not be in
 <code>\\wsl$\Ubuntu-20.04\home\gmillot</code> (see section <a
@@ -259,9 +279,9 @@ style="width:44.0%" loading="lazy" /></p>
 class="header-section-number">3.3</span> install several ubuntu
 versions<a class="headerlink" href="#install-several-ubuntu-versions" title="Link to this heading"></a></h3>
 <p>See <a
-href="https://ubuntu.com/tutorials/install-ubuntu-on-wsl2-on-windows-11-with-gui-support#3-download-ubuntu"
-class="uri">https://ubuntu.com/tutorials/install-ubuntu-on-wsl2-on-windows-11-with-gui-support#3-download-ubuntu</a>
-for more description about how to 1) deal with the different version of
+href="https://ubuntu.com/wsl/docs/stable/howto/install-ubuntu-wsl2/"
+class="uri">https://ubuntu.com/wsl/docs/stable/howto/install-ubuntu-wsl2/</a>
+for more description about how to 1) deal with the different versions of
 ubuntu installed, 2) install several versions, etc.</p>
 <h2 id="uninstall-wsl"><span class="header-section-number">4</span>
 uninstall
@@ -269,12 +289,19 @@ WSL<a class="headerlink" href="#uninstall-wsl" title="Link to this heading"></a>
 <p><a
 href="https://www.groovypost.com/howto/uninstall-linux-from-windows-11/"
 class="uri">https://www.groovypost.com/howto/uninstall-linux-from-windows-11/</a></p>
+<p>With the wsl command (PowerShell):</p>
+<pre><code>wsl --unregister Ubuntu-20.04 # removes this distribution and ALL its files
+wsl --uninstall # removes the WSL package</code></pre>
 <h2 id="wslconfig"><span class="header-section-number">5</span>
 .wslconfig<a class="headerlink" href="#wslconfig" title="Link to this heading"></a></h2>
 <p>This file is optional. It sets some settings for WSL.</p>
-<p>It must be present in the Windows home:</p>
+<p>It must be present in the Windows home
+(<code>%UserProfile%\.wslconfig</code>):</p>
 <p>C:\Users\gmillot</p>
-<p>Settings can be memory, CPU, etc.</p>
+<p>Settings can be memory, CPU, etc. They can also be changed with the
+WSL Settings application (start menu), recommended by Microsoft (<a
+href="https://learn.microsoft.com/en-us/windows/wsl/wsl-config"
+class="uri">https://learn.microsoft.com/en-us/windows/wsl/wsl-config</a>).</p>
 <p>To test the memory allocated to WSL, open WSL and:</p>
 <pre><code>top</code></pre>
 <p><img src="../md/img/140-wsl2-linux-on-windows/image7.png"
@@ -289,6 +316,10 @@ memory=110GB   # How much memory to assign to WSL2 (e.g., 4GB, 8GB)
 processors=31 # How many processors to assign to WSL2
 swap=30GB     # How much swap space to use (e.g., 8GB)
 localhostForwarding=true # Enable or disable localhost forwarding</code></pre>
+<p>Default values: memory, 50% of the Windows memory; processors, all
+the logical processors; swap, 25% of the Windows memory (rounded up to
+the nearest GB); localhostForwarding, true (ignored when
+<code>networkingMode=mirrored</code>).</p>
 <p>Of note:</p>
 <p>localhostForwarding:</p>
 <p>by default, WSL2 uses a virtual network adapter to provide network
@@ -298,17 +329,21 @@ localhostForwarding set to true, WSL2 will forward network requests from
 localhost on the Windows host to the WSL2 environment, allowing you to
 use localhost to access services running inside WSL2 as if they were
 running directly on Windows.</p>
-<p>swape:</p>
+<p>swap:</p>
 <p>swap space that WSL2 is allowed to use. Swap space is a form of
 virtual memory that allows the operating system to use hard disk space
 to store data that does not fit into physical RAM. If the system runs
 out of physical memory, less frequently used data can be moved to the
 swap space to free up RAM for more immediate tasks.</p>
 <p>Then save and close this file.</p>
-<p>Open a windows powershell windows in admin mode.</p>
+<p>Open a windows powershell window in admin mode.</p>
 <p>Type:</p>
 <pre><code>wsl --shutdown</code></pre>
-<p>Just closing all the WSL windows does not seem sufficient.</p>
+<p>Just closing all the WSL windows is not sufficient at once: WSL keeps
+running a few seconds after the last window is closed, and the new
+settings are only read at the next start ("8 second rule" of the
+documentation above). <code>wsl --list --running</code> says "There are
+no running distributions." when WSL is stopped.</p>
 <h2 id="home-of-wsl"><span class="header-section-number">6</span> Home
 of
 WSL<a class="headerlink" href="#home-of-wsl" title="Link to this heading"></a></h2>
@@ -317,6 +352,8 @@ href="https://superuser.com/questions/1185033/what-is-the-home-directory-on-wind
 class="uri">https://superuser.com/questions/1185033/what-is-the-home-directory-on-windows-subsystem-for-linux</a></p>
 <p>The home absolute path is (windows):</p>
 <p><code>\\wsl$\Ubuntu-20.04\home\gmillot</code></p>
+<p>(Recent Windows versions write <code>\\wsl.localhost\</code> in place
+of <code>\\wsl$\</code>: both work.)</p>
 <p>And Linux (WSL2):</p>
 <p>/home/gmillot/</p>
 <p>This is where .profile and .bashrc must be present.</p>
@@ -329,7 +366,8 @@ style="width:82.0%" loading="lazy" /></p>
 <pre><code>cd /mnt/c/Users/gmillot/</code></pre>
 <p>Warning:</p>
 <pre><code>/mnt/wsl</code></pre>
-<p>is a dead end (empty file).</p>
+<p>is a dead end (almost empty folder, shared by the WSL distributions;
+the Windows drives are in /mnt/c, /mnt/d, etc.).</p>
 <h2 id="bashrc-and-.profile"><span
 class="header-section-number">7</span> .bashrc and
 .profile<a class="headerlink" href="#bashrc-and-.profile" title="Link to this heading"></a></h2>
@@ -419,7 +457,7 @@ if [ -d &quot;$HOME/.local/bin&quot; ] ; then
 fi
 
 
-export PATH=&quot;/usr/local/go/bin:${PATH}:${GOPATH}/bin&quot; # for singularity
+export PATH=&quot;/usr/local/go/bin:${PATH}:${HOME}/go/bin&quot; # for singularity (${HOME}/go/bin is ${GOPATH}/bin, GOPATH being only set below)
 export PATH=&quot;/usr/local/bin:$PATH&quot; # for nextflow
 export PATH=&quot;/home/gmillot/bin/scripts:$PATH&quot; # for IMGT tools
 export PATH=&quot;/home/gmillot/bin/igphyml/src:$PATH&quot; # for igphyml tools
@@ -445,8 +483,8 @@ export CHOME=&quot;/mnt/c/Users/gmillot/Documents/&quot;
 export PROJECT=&quot;/mnt/c/Users/gmillot/Documents/Git_projects/project_a/&quot;
 export GIT=&quot;/mnt/c/Users/gmillot/Documents/Git_projects/&quot;
 export GOPATH=${HOME}/go # for singularity
-export DISPLAY=$(ip route list default | awk &#39;{print $3}&#39;):0 # for X11 via vcxsrv
-export LIBGL_ALWAYS_INDIRECT=1 # for X11 via vcxsrv
+export DISPLAY=$(ip route list default | awk &#39;{print $3}&#39;):0 # for X11 via vcxsrv (not with WSLg: see section X11)
+export LIBGL_ALWAYS_INDIRECT=1 # for X11 via vcxsrv (not with WSLg: see section X11)
 
 
 ######################
@@ -637,13 +675,19 @@ href="https://stackoverflow.com/questions/37148672/how-to-prevent-a-user-from-us
 class="uri">https://stackoverflow.com/questions/37148672/how-to-prevent-a-user-from-using-ctrl-c-to-stop-a-script</a></p>
 <p>Write :</p>
 <pre><code>trap &#39;&#39; SIGINT # or trap &#39;&#39; 2</code></pre>
+<p>Warning: the commands launched from this shell inherit the ignored
+SIGINT, so Ctrl+C does not stop them either (e.g.
+<code>sleep 100</code>). To restore Ctrl+C:
+<code>trap - SIGINT</code>.</p>
 <p>To see the list of the kill numbers and detect the number of
 SIGINT</p>
 <pre><code>kill -l</code></pre>
 <h2 id="open-a-session"><span class="header-section-number">8</span>
 Open a
 session<a class="headerlink" href="#open-a-session" title="Link to this heading"></a></h2>
-<p>Clic on the icon in the start menu</p>
+<p>Click on the icon in the start menu (or open the profile of the
+distribution in Windows Terminal, or type <code>wsl</code> in
+PowerShell)</p>
 <p><img src="../md/img/140-wsl2-linux-on-windows/image9.png"
 loading="lazy" /></p>
 <h2 id="drvfs"><span class="header-section-number">9</span>
@@ -654,7 +698,7 @@ mount drives with supported file systems under /mnt, such as /mnt/c,
 /mnt/d, etc.</p>
 <p>You can learn more about DrvFs and the WSL filesystem in a previous
 blog post from June 2016, <a
-href="https://blogs.msdn.microsoft.com/wsl/2016/06/15/wsl-file-system-support/">WSL
+href="https://learn.microsoft.com/en-us/archive/blogs/wsl/wsl-file-system-support">WSL
 File System Support</a>, which covers the Linux filesystem as it
 pertains to WSL and compares it to the Windows filesystem.</p>
 <h2 id="go-into-mounted-volums"><span
@@ -681,9 +725,9 @@ safely remove it, run the following command:</p>
 <pre><code>sudo umount /mnt/$volum
 # Warning: never use rm -r
 # if &quot;target is busy&quot; message, get out of /mnt/$volum (go back to home for instance)</code></pre>
-<p><mark><mark>Warning: never use rm -r after</mark></mark>
-<code>mkdir /mnt/$volum</code>, because it remove all the distant files
-!</p>
+<p><mark>Warning: never use rm -r after</mark>
+<code>mkdir /mnt/$volum</code>, because it removes all the remote
+files!</p>
 <p>With:</p>
 <pre><code>sudo mount -r</code></pre>
 <p>It is not possible to remove files.</p>
@@ -703,8 +747,14 @@ sudo mount -t drvfs &#39;\\zeus.pasteur.fr\BioIT\gmillot&#39; /mnt/share</code><
 sudo mount -t drvfs &quot;$FOLDER&quot; /mnt/share</code></pre>
 <h2 id="preferences"><span class="header-section-number">11</span>
 Preferences<a class="headerlink" href="#preferences" title="Link to this heading"></a></h2>
-<p><span class="red">Right-click an empty part of the title bar and
-select "Properties"</span></p>
+<p>In Windows Terminal (the default terminal since Windows 11 22H2):
+Settings (<code>Ctrl+,</code>, or the down arrow of the tab bar) &gt;
+Profiles &gt; the distribution (e.g. Ubuntu) &gt; Appearance (font,
+color scheme, cursor, etc.), then Save. Settings &gt; Startup &gt;
+Default profile opens the distribution in each new terminal.</p>
+<p>In the former console window (Windows Console Host, e.g. Windows 10,
+or when Ubuntu opens in its own console window): right-click an empty
+part of the title bar and select "Properties":</p>
 <p><img src="../md/img/140-wsl2-linux-on-windows/image10.png"
 style="width:45.0%" loading="lazy" /></p>
 <h2 id="version-of-ubuntu"><span class="header-section-number">12</span>
@@ -713,7 +763,11 @@ ubuntu<a class="headerlink" href="#version-of-ubuntu" title="Link to this headin
 <p>Check for the version of Ubuntu</p>
 <pre><code>echo $(lsb_release -cs)</code></pre>
 <p>focal means "Ubuntu 20.04.6 LTS"</p>
-<p>jammy means "Ubuntu 22.04.6 LTS"</p>
+<p>jammy means "Ubuntu 22.04.5 LTS"</p>
+<p>noble means "Ubuntu 24.04 LTS"</p>
+<p>resolute means "Ubuntu 26.04 LTS"</p>
+<p>Full version: <code>lsb_release -a</code> or
+<code>cat /etc/os-release</code>.</p>
 <h2 id="where-to-install-applications"><span
 class="header-section-number">13</span> Where to install
 applications<a class="headerlink" href="#where-to-install-applications" title="Link to this heading"></a></h2>
@@ -730,8 +784,9 @@ summary<a class="headerlink" href="#in-summary" title="Link to this heading"></a
 class="header-section-number">14.1.1</span> Primary Operating System
 installation<a class="headerlink" href="#primary-operating-system-installation" title="Link to this heading"></a></h4>
 <p>1) OS Ubuntu Installation</p>
-<p>2) List of the packages in the <u>distant repository</u> of the
-OS:</p>
+<p>2) List of the packages installed in the OS (<code>dpkg -l</code>),
+or present in the <u>distant repository</u> of the OS
+(<code>apt list</code>, below):</p>
 <p><code>dpkg</code> (Debian package) low level tool managing the
 packages for Debian. Do not manage dependencies, contrary to apt. <a
 href="https://doc.ubuntu-fr.org/dpkg"
@@ -754,14 +809,16 @@ href="#apt">APT</a>):</p>
 dependencies:</p>
 <pre><code>sudo apt-get update --fix-missing
 sudo apt-get upgrade</code></pre>
-<p>Warning: this does not update the already installed packages. For
-that, use :</p>
+<p>Warning: <code>upgrade</code> installs the new versions of the
+packages already installed, but never removes a package nor installs a
+new one: the upgrades that need it are kept back
+(<code>sudo apt-get dist-upgrade</code>, or
+<code>sudo apt full-upgrade</code>, also does these). To install or
+upgrade a single package, use :</p>
 <pre><code>sudo apt-get install gawk</code></pre>
-<h4
-id="installation-of-all-the-available-packages-not-already-installed"><span
-class="header-section-number">14.1.2</span> Installation of all the
-available packages not already
-installed<a class="headerlink" href="#installation-of-all-the-available-packages-not-already-installed" title="Link to this heading"></a></h4>
+<h4 id="upgrade-of-all-the-installed-packages"><span
+class="header-section-number">14.1.2</span> Upgrade of all the installed
+packages<a class="headerlink" href="#upgrade-of-all-the-installed-packages" title="Link to this heading"></a></h4>
 <pre><code>sudo apt-get update --fix-missing
 sudo apt-get upgrade</code></pre>
 <h4 id="installation-of-a-specific-package"><span
@@ -769,16 +826,17 @@ class="header-section-number">14.1.3</span> Installation of a specific
 package<a class="headerlink" href="#installation-of-a-specific-package" title="Link to this heading"></a></h4>
 <pre><code>sudo apt-get install gawk</code></pre>
 <p>With a specific version, use :</p>
-<pre><code>dpkg -l gawk # --list</code></pre>
+<pre><code>apt list -a gawk # all the available versions (--all-versions)
+dpkg -l gawk # --list, version installed</code></pre>
 <p>To get the list. Then:</p>
 <pre><code>sudo apt-get install gawk=1:5.0.1+dfsg-1</code></pre>
 <h4 id="installation-of-a-metapackage"><span
 class="header-section-number">14.1.4</span> Installation of a
 metapackage<a class="headerlink" href="#installation-of-a-metapackage" title="Link to this heading"></a></h4>
-<p>build-essential is a metapackage taht install lots of essential
-packages. See <a
-href="https://packages.debian.org/fr/sid/build-essential"
-class="uri">https://packages.debian.org/fr/sid/build-essential</a></p>
+<p>build-essential is a metapackage that installs lots of essential
+packages (compilers, make, etc.). See <a
+href="https://packages.debian.org/sid/build-essential"
+class="uri">https://packages.debian.org/sid/build-essential</a></p>
 <h3 id="apt"><span class="header-section-number">14.2</span>
 APT<a class="headerlink" href="#apt" title="Link to this heading"></a></h3>
 <p>Advanced Package Tool (APT), is a free-software user interface that
@@ -790,15 +848,16 @@ href="https://en.wikipedia.org/wiki/APT_%28software%29">https://en.wikipedia.org
 <code>apt-get</code> commands.</p>
 <h3 id="apt-command"><span class="header-section-number">14.3</span> apt
 command<a class="headerlink" href="#apt-command" title="Link to this heading"></a></h3>
-<p><a href="https://manpages.debian.org/stretch/apt/apt.8.en.html"
-class="uri">https://manpages.debian.org/stretch/apt/apt.8.en.html</a></p>
+<p><a href="https://manpages.ubuntu.com/manpages/noble/man8/apt.8.html"
+class="uri">https://manpages.ubuntu.com/manpages/noble/man8/apt.8.html</a></p>
 <div class="wy-table-responsive">
 <table>
 <tbody>
 <tr>
 <td><code>list</code></td>
-<td>list packages based on package names. <code>-a</code> for all.
-Example: <code>sudo apt list -a git</code></td>
+<td>list packages based on package names. <code>-a</code>
+(<code>--all-versions</code>) for all the available versions. Example:
+<code>sudo apt list -a git</code></td>
 </tr>
 <tr>
 <td><code>search</code></td>
@@ -885,7 +944,7 @@ of packages are available</td>
 <td><code>apt-get install</code></td>
 <td>install packages. <code>-y</code> to say yes each time. Example:
 <code>apt-get install -y coreutils</code>. With version:
-<code>apt-get install -y coreutils=-3ubuntu2</code></td>
+<code>apt-get install -y coreutils=8.30-3ubuntu2</code></td>
 </tr>
 <tr>
 <td><code>apt-get autoremove</code></td>
@@ -895,7 +954,7 @@ say yes each time</td>
 </tr>
 <tr>
 <td><code>apt-get clean</code></td>
-<td>clears out the local repository of retrieved package files.It
+<td>clears out the local repository of retrieved package files. It
 removes everything but the lock file from /var/cache/apt/archives/ and
 /var/cache/apt/archives/partial/</td>
 </tr>
@@ -916,6 +975,9 @@ sudo apt-get upgrade
 
 # install the packages
 sudo apt-get install -y coreutils=8.30-3ubuntu2 gawk=1:5.0.1+dfsg-1ubuntu0.1 bc=1.07.1-2build1 git=1:2.25.1-1ubuntu3.11 zip</code></pre>
+<p>These versions exist only in a given Ubuntu release (here 20.04):
+check the ones available with
+<code>apt list -a &lt;package&gt;</code>.</p>
 <h2 id="permissions"><span class="header-section-number">15</span>
 Permissions<a class="headerlink" href="#permissions" title="Link to this heading"></a></h2>
 <h3 id="sudo"><span class="header-section-number">15.1</span>
@@ -925,11 +987,13 @@ class="header-section-number">15.1.1</span> sudo ask for password but
 password does not
 work<a class="headerlink" href="#sudo-ask-for-password-but-password-does-not-work" title="Link to this heading"></a></h4>
 <p>Open cmd.exe</p>
-<p>Type wsl -u root</p>
-<p>Type passwd username and change the password</p>
-<p>Type exit</p>
-<p>Type wsl</p>
-<p>Type sudo echo hi to confirm the new password works.</p>
+<p>Type <code>wsl -u root</code>
+(<code>wsl -d &lt;DistroName&gt; -u root</code> for a distribution that
+is not the default one)</p>
+<p>Type <code>passwd username</code> and change the password</p>
+<p>Type <code>exit</code></p>
+<p>Type <code>wsl</code></p>
+<p>Type <code>sudo echo hi</code> to confirm the new password works.</p>
 <h3 id="program-files"><span class="header-section-number">15.2</span>
 Program
 files<a class="headerlink" href="#program-files" title="Link to this heading"></a></h3>
@@ -937,7 +1001,7 @@ files<a class="headerlink" href="#program-files" title="Link to this heading"></
 <p>This neither works:</p>
 <pre><code>sudo chmod u=rwx /mnt/c/Program\ Files/tor</code></pre>
 <p>For each program folder, tor for instance:</p>
-<p>Right clic on the folder</p>
+<p>Right click on the folder</p>
 <p>Select the Security tab and click on Advanced settings.</p>
 <p>Then edit this:</p>
 <p><img src="../md/img/140-wsl2-linux-on-windows/image11.png"
@@ -993,11 +1057,14 @@ Second
 method<a class="headerlink" href="#second-method" title="Link to this heading"></a></h3>
 <p>In wsl add your username to a sudo config file.</p>
 <p>Replace MY_USERNAME below to your username name.</p>
-<p>sudo nano /etc/sudoers.d/MY_USERNAME</p>
+<pre><code>sudo nano /etc/sudoers.d/MY_USERNAME</code></pre>
 <p>add the following line:</p>
-<p>MY_USERNAME ALL=(ALL) NOPASSWD:ALL</p>
-<p>If you don't replace MY_USERNAME with the target username you will
-receive an error no valid sudoers sources found.</p>
+<pre><code>MY_USERNAME ALL=(ALL) NOPASSWD:ALL</code></pre>
+<p>If you don't replace MY_USERNAME with the target username, the line
+is still valid but applies to nobody (sudo keeps asking for the
+password); a placeholder such as <code>&lt;username&gt;</code> is a
+syntax error. Check the syntax of the file with:</p>
+<pre><code>sudo visudo -cf /etc/sudoers.d/MY_USERNAME</code></pre>
 <h2 id="c-drive-not-available-question-marks-in-ls--la"><span
 class="header-section-number">18</span> C drive not available (question
 marks in ls
@@ -1012,7 +1079,7 @@ Windows<a class="headerlink" href="#access-to-linux-files-from-windows" title="L
 <h3 id="via-the-windows-explorer"><span
 class="header-section-number">19.1</span> Via the windows
 explorer<a class="headerlink" href="#via-the-windows-explorer" title="Link to this heading"></a></h3>
-<p>In the adress bar of a window, type:</p>
+<p>In the address bar of a window, type:</p>
 <p><code>\\wsl$\Ubuntu-20.04\home\gmillot</code></p>
 <p><img src="../md/img/140-wsl2-linux-on-windows/image15.png"
 loading="lazy" /></p>
@@ -1020,7 +1087,7 @@ loading="lazy" /></p>
 class="header-section-number">19.2</span> Via Map a network
 drive<a class="headerlink" href="#via-map-a-network-drive" title="Link to this heading"></a></h3>
 <p>Only this command is possible:</p>
-<p>\\wsl$\Ubuntu-20.04</p>
+<p><code>\\wsl$\Ubuntu-20.04</code></p>
 <p><img src="../md/img/140-wsl2-linux-on-windows/image16.png"
 style="width:55.0%" loading="lazy" /></p>
 <h3 id="via-command-lines-powershell"><span
@@ -1035,12 +1102,20 @@ R<a class="headerlink" href="#via-r" title="Link to this heading"></a></h3>
 <pre><code>read.table(&quot;\\\\wsl$\\Ubuntu-20.04\\home\\gmillot\\20211126_project_e\\dataset\\20210628_sample1_plate3_IgH_sanger_seq\\merge_parse-select_clone-pass_germ-pass.tsv&quot;, sep = &quot;\t&quot;, header = TRUE)</code></pre>
 <h2 id="x11"><span class="header-section-number">20</span>
 X11<a class="headerlink" href="#x11" title="Link to this heading"></a></h2>
+<p>With WSLg (Windows 11, or Windows 10 Build 19044+, with an up-to-date
+WSL), linux GUI applications work without any X server nor setting: WSL
+sets <code>DISPLAY=:0</code> itself (check with
+<code>echo $DISPLAY</code>), and a .profile or .bashrc that changes
+DISPLAY prevents the applications from opening (<a
+href="https://github.com/microsoft/wslg/wiki/Diagnosing-%22cannot-open-display%22-type-issues-with-WSLg"
+class="uri">https://github.com/microsoft/wslg/wiki/Diagnosing-%22cannot-open-display%22-type-issues-with-WSLg</a>).
+The mobaXterm way below is for older systems.</p>
 <p>Install mobaXterm (see protocol 124).</p>
 <p>Install xterm (not sure that it is mandatory when we already have
 mobaXterm):</p>
 <pre><code>sudo apt install xterm</code></pre>
 <p>Optional but important (If a x11 window pops up, authorize):</p>
-<pre><code>pip install cairosvg # to convert .svg based icons
+<pre><code>sudo apt install python3-cairosvg # to convert .svg based icons (pip install cairosvg is refused outside a virtual environment on recent ubuntu, PEP 668)
 sudo apt install imagemagick # to have an additional opportunity to convert appropriate icon files if other methods fail</code></pre>
 <p>Then add the following code in the .profile or .bashrc file:</p>
 <pre><code>export DISPLAY=$(ip route list default | awk &#39;{print $3}&#39;):0
@@ -1057,48 +1132,77 @@ href="https://stackoverflow.com/questions/61110603/how-to-set-up-working-x11-for
 class="uri">https://stackoverflow.com/questions/61110603/how-to-set-up-working-x11-forwarding-on-wsl2</a></p>
 <h2 id="llama-files"><span class="header-section-number">21</span> Llama
 files<a class="headerlink" href="#llama-files" title="Link to this heading"></a></h2>
-<p>See <a href="https://github.com/Mozilla-Ocho/llamafile"
-class="uri">https://github.com/Mozilla-Ocho/llamafile</a>.</p>
+<p>See <a href="https://github.com/mozilla-ai/llamafile"
+class="uri">https://github.com/mozilla-ai/llamafile</a> and the
+documentation <a href="https://docs.mozilla.ai/llamafile"
+class="uri">https://docs.mozilla.ai/llamafile</a>.</p>
 <p>Import any llama file from the page:</p>
 <p><a
-href="https://github.com/Mozilla-Ocho/llamafile#other-example-llamafiles"
-class="uri">https://github.com/Mozilla-Ocho/llamafile#other-example-llamafiles</a></p>
+href="https://docs.mozilla.ai/llamafile/getting-started/pre-built-llamafiles"
+class="uri">https://docs.mozilla.ai/llamafile/getting-started/pre-built-llamafiles</a></p>
 <p>Then execute simply like this:</p>
-<pre><code> ./llava-v1.5-7b-q4.llamafile</code></pre>
-<p>A web browser page open in which we can make requests:</p>
+<pre><code>chmod +x llava-v1.5-7b-q4.llamafile
+./llava-v1.5-7b-q4.llamafile</code></pre>
+<p>A web browser page opens, in which we can make requests.</p>
 <p>For some llama files (not llava), this must be executed (<a
-href="https://github.com/Mozilla-Ocho/llamafile#gotchas"
-class="uri">https://github.com/Mozilla-Ocho/llamafile#gotchas</a>):</p>
+href="https://docs.mozilla.ai/llamafile/reference/troubleshooting"
+class="uri">https://docs.mozilla.ai/llamafile/reference/troubleshooting</a>):</p>
 <pre><code>sudo wget -O /usr/bin/ape https://cosmo.zip/pub/cosmos/bin/ape-$(uname -m).elf
 sudo chmod +x /usr/bin/ape
 sudo sh -c &quot;echo &#39;:APE:M::MZqFpD::/usr/bin/ape:&#39; &gt;/proc/sys/fs/binfmt_misc/register&quot;
 sudo sh -c &quot;echo &#39;:APE-jart:M::jartsr::/usr/bin/ape:&#39; &gt;/proc/sys/fs/binfmt_misc/register&quot;
 sudo sh -c &quot;echo -1 &gt; /proc/sys/fs/binfmt_misc/WSLInterop&quot;</code></pre>
 <p>Otherwise, error messages like "invalid argument" are returned.</p>
-<p><span class="red">Still a problem to activate GPU.</span></p>
+<p>The last line disables the Windows interop (Windows programs such as
+<code>explorer.exe</code> can no longer be launched from WSL) until WSL
+restarts. In recent WSL versions, the entry can be named
+<code>WSLInterop-late</code> instead of <code>WSLInterop</code> (see
+<code>ls /proc/sys/fs/binfmt_misc/</code>).</p>
+<p>GPU (NVIDIA):</p>
+<p>1) Install only the NVIDIA driver on Windows (<a
+href="https://www.nvidia.com/drivers/"
+class="uri">https://www.nvidia.com/drivers/</a>): it provides CUDA to
+WSL. Never install a linux NVIDIA driver in WSL (no
+<code>cuda-drivers</code> nor <code>nvidia-open</code> package).</p>
+<p>2) Check in WSL that the GPU is seen (<code>nvidia-smi</code> is
+provided by WSL in /usr/lib/wsl/lib):</p>
+<pre><code>nvidia-smi</code></pre>
+<p>3) Run the llama file with the GPU offload option (on Linux, the CUDA
+library bundled in recent llama files only needs the driver; <a
+href="https://docs.mozilla.ai/llamafile/reference/support"
+class="uri">https://docs.mozilla.ai/llamafile/reference/support</a>):</p>
+<pre><code>./llava-v1.5-7b-q4.llamafile -ngl 999</code></pre>
+<p>To compile CUDA programs (nvcc), install the CUDA toolkit in WSL from
+the NVIDIA repository of the distribution
+(<code>sudo apt install cuda-toolkit</code>; the former WSL-Ubuntu
+repository is deprecated): see <a
+href="https://docs.nvidia.com/cuda/wsl-user-guide/index.html"
+class="uri">https://docs.nvidia.com/cuda/wsl-user-guide/index.html</a>.</p>
 <h2 id="troubleshooting"><span class="header-section-number">22</span>
 Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading"></a></h2>
 <h3 id="network-lost"><span class="header-section-number">22.1</span>
 Network
 lost<a class="headerlink" href="#network-lost" title="Link to this heading"></a></h3>
 <p>Example of message :</p>
-<p>Error: ipv4: FIB tables does not exist</p>
+<p><code>Error: ipv4: FIB table does not exist.</code></p>
 <p>Or ping does not work:</p>
-<p>ping www.google.com</p>
+<pre><code>ping www.google.com</code></pre>
 <p><u>Solution</u></p>
 <p>Open powershell.</p>
 <p>type:</p>
-<p>wsl --shutdown</p>
+<pre><code>wsl --shutdown</code></pre>
 <p>Reopen ubuntu</p>
 <h3 id="the-prompt"><span class="header-section-number">22.2</span> the
 &gt;
 prompt<a class="headerlink" href="#the-prompt" title="Link to this heading"></a></h3>
-<p>When this prompt appears :"&gt;", it means that that we are inside a
-command prompt or shell, and the system is waiting for us to enter a
-command.</p>
+<p>When this prompt appears: "&gt;", it means that the command typed is
+not complete (e.g. a quote or a parenthesis not closed): this secondary
+prompt of bash (PS2) waits for the end of the command.</p>
 <p><u>Solution</u></p>
-<p>If Ctrl-C does not work, Ctrl-D should (it depends on the shell and
-settings used).</p>
+<p>Complete the command (e.g. close the quote), or cancel it with
+Ctrl-C. If Ctrl-C does not work (e.g. SIGINT ignored, see section <a
+href="#inactivate-ctrlc">Inactivate ctrl+C</a>), Ctrl-D should (it
+depends on the shell and settings used).</p>
 <!--content-end-->
           </div>
         </div>

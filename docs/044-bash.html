@@ -8,6 +8,72 @@
 <link rel="icon" href="../docs/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../docs/assets/theme.css">
 <link rel="stylesheet" href="../docs/assets/protocols.css">
+<style>
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
 </head>
 <body class="wy-body-for-nav">
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -75,15 +141,16 @@ and genetics</span></p>
           <div itemprop="articleBody">
 <!--content-start-->
 <h1 class="page-title">Bash</h1>
-<p class="protocol-meta"><span>Protocol 44</span><span>revision 0</span><span>last update 2026-11-23</span></p>
-<p><strong>h</strong></p>
+<p class="protocol-meta"><span>Protocol 44</span><span>revision 0</span><span>last update 2026-11-25</span></p>
 <h2 id="definition"><span class="header-section-number">1</span>
 Definition<a class="headerlink" href="#definition" title="Link to this heading"></a></h2>
 <p>Bash (Bourne Again SHell) is the free and enhanced version of the
 Bourne shell distributed with Linux and GNU operating systems. Bash is
 similar to the original, but has added features such as command-line
-editing. Created to improve on the earlier Bourne shell (named sh)</p>
-<p>extended file match globbing operator from Bash 4</p>
+editing. Created to improve on the earlier Bourne shell (named sh).</p>
+<p>Bash 4 added the extended file-matching glob operator <code>**</code>
+(option <code>globstar</code>): see <a
+href="#extended-globbing-wildcard">extended globbing</a>.</p>
 <h2 id="to-know-the-main-bash-shell-commands"><span
 class="header-section-number">2</span> To know the main bash shell
 commands<a class="headerlink" href="#to-know-the-main-bash-shell-commands" title="Link to this heading"></a></h2>
@@ -96,22 +163,22 @@ class="uri">https://devhints.io/bash</a></p>
 044 bash\2022-11-21_Dreo__UNIX-Shell_Cheatsheet__poster.pdf</p>
 <h3 id="others"><span class="header-section-number">2.2</span>
 Others<a class="headerlink" href="#others" title="Link to this heading"></a></h3>
-<p><a href="http://ss64.com/bash/"
-class="uri">http://ss64.com/bash/</a></p>
-<p><a href="http://www.linfo.org/index.html"
-class="uri">http://www.linfo.org/index.html</a></p>
-<p><a href="http://www.linfo.org/command_index.html"
-class="uri">http://www.linfo.org/command_index.html</a></p>
-<p><a href="http://tldp.org/LDP/abs/html/basic.html"
-class="uri">http://tldp.org/LDP/abs/html/basic.html</a></p>
+<p><a href="https://ss64.com/bash/"
+class="uri">https://ss64.com/bash/</a></p>
+<p><a href="https://www.linfo.org/index.html"
+class="uri">https://www.linfo.org/index.html</a></p>
+<p><a href="https://www.linfo.org/command_index.html"
+class="uri">https://www.linfo.org/command_index.html</a></p>
+<p><a href="https://tldp.org/LDP/abs/html/basic.html"
+class="uri">https://tldp.org/LDP/abs/html/basic.html</a></p>
 <h2 id="ssh-key"><span class="header-section-number">3</span> ssh
 key<a class="headerlink" href="#ssh-key" title="Link to this heading"></a></h2>
 <h3 id="ssh-verification"><span class="header-section-number">3.1</span>
 .ssh
 verification<a class="headerlink" href="#ssh-verification" title="Link to this heading"></a></h3>
 <p>If the .ssh folder does not exist, create .ssh:</p>
-<pre><code>mkdir ~/.ssh # tild means home directory</code></pre>
-<p>Then, check that the .ssh folder is not root but controled by the
+<pre><code>mkdir ~/.ssh # tilde means home directory</code></pre>
+<p>Then, check that the .ssh folder is not root but controlled by the
 owner (i.e., gael).</p>
 <pre><code>cd # to be in the home
 ls -la</code></pre>
@@ -124,26 +191,34 @@ sudo chown -R gael:gael .ssh # change the owner of the folder, -R to change also
 ls -la</code></pre>
 <p><img src="../md/img/044-bash/image2.png" loading="lazy" /></p>
 <p>If the owner is root, the ssh key will not be generated into
-/<code>home/Gael/</code> but into <code>/root/</code>. Which cannot be
+<code>/home/Gael/</code> but into <code>/root/</code>, which cannot be
 used then after.</p>
 <h3 id="key-already-exists"><span
 class="header-section-number">3.2</span> Key already
 exists<a class="headerlink" href="#key-already-exists" title="Link to this heading"></a></h3>
-<p>Check if a id_rsa key already exists in .ssh in the home:</p>
+<p>Check if an id_rsa key already exists in .ssh in the home:</p>
 <pre><code>cd .ssh
 ls -la</code></pre>
-<p>If the id_rsa.pub key exists, copy the key into the remote server</p>
+<p>If the id_rsa.pub key exists, copy the key into the remote
+server:</p>
 <pre><code>scp -r /home/Gael/.ssh/id_rsa.pub gmillot@maestro.pasteur.fr:~/id_rsa.pub</code></pre>
 <p>From maestro, type:</p>
 <pre><code>cat ~/id_rsa.pub &gt;&gt; ~/.ssh/authorized_keys # move the public key into a required path &quot;~/.ssh/authorized_keys&quot;</code></pre>
 <p>Remove <code>id_rsa.pub</code> from the maestro home</p>
 <p>Then, when using <code>scp</code> or <code>ssh</code> from a local
 interface, no more password is required.</p>
+<p>Or, in one step from the local computer:
+<code>ssh-copy-id &lt;user&gt;@&lt;server&gt;</code> (adds the public
+key to <code>~/.ssh/authorized_keys</code> of the server).</p>
 <h3 id="new-key"><span class="header-section-number">3.3</span> New
 key<a class="headerlink" href="#new-key" title="Link to this heading"></a></h3>
-<p>If the key does not exists:</p>
-<pre><code>ssh-keygen -t rsa # or sudo ...</code></pre>
-<p>Leave every question blank (just clic ENTER).</p>
+<p>If the key does not exist:</p>
+<pre><code>ssh-keygen -t rsa # without sudo, otherwise the key is created in /root/.ssh (see above)</code></pre>
+<p>Leave every question blank (just press ENTER).</p>
+<p>Of note: since OpenSSH 9.5, <code>ssh-keygen</code> without
+<code>-t</code> generates an ed25519 key
+(<code>ssh-keygen -t ed25519</code>, files <code>id_ed25519</code> and
+<code>id_ed25519.pub</code>); RSA keys still work.</p>
 <p>A public key has been generated and is available here:</p>
 <pre><code>/home/Gael/.ssh/id_rsa.pub # C:\cygwin64\home\Gael\.ssh in windows</code></pre>
 <p>Then do the procedure in section <a href="#key-already-exists">Key
@@ -153,25 +228,26 @@ class="header-section-number">4</span> Basic notions in
 bash<a class="headerlink" href="#basic-notions-in-bash" title="Link to this heading"></a></h2>
 <p>To know which version of bash is used:</p>
 <pre><code>echo &quot;$BASH_VERSION&quot;</code></pre>
-<p><a href="http://explainshell.com/"
-class="uri">http://explainshell.com/</a></p>
+<p><a href="https://explainshell.com/"
+class="uri">https://explainshell.com/</a></p>
 <p><a
-href="https://openclassrooms.com/courses/reprenez-le-controle-a-l-aide-de-linux/afficher-et-manipuler-des-variables"
-class="uri">https://openclassrooms.com/courses/reprenez-le-controle-a-l-aide-de-linux/afficher-et-manipuler-des-variables</a></p>
-<p>unix_tutorial.pdf from tutorialspoints.com</p>
+href="https://web.archive.org/web/20170201142059/https://openclassrooms.com/courses/reprenez-le-controle-a-l-aide-de-linux/afficher-et-manipuler-des-variables"
+class="uri">https://web.archive.org/web/20170201142059/https://openclassrooms.com/courses/reprenez-le-controle-a-l-aide-de-linux/afficher-et-manipuler-des-variables</a>
+(archived page)</p>
+<p>unix_tutorial.pdf from tutorialspoint.com</p>
 <p><a
-href="http://www.commentcamarche.net/faq/3585-bash-la-variable-d-environnement-path"
-class="uri">http://www.commentcamarche.net/faq/3585-bash-la-variable-d-environnement-path</a></p>
-<p><a href="http://abs.traduc.org/abs-fr/index.html"
-class="uri">http://abs.traduc.org/abs-fr/index.html</a></p>
+href="https://forums.commentcamarche.net/forum/affich-37622049-bash-la-variable-d-environnement-path"
+class="uri">https://forums.commentcamarche.net/forum/affich-37622049-bash-la-variable-d-environnement-path</a></p>
+<p><a href="https://abs.traduc.org/abs-fr/index.html"
+class="uri">https://abs.traduc.org/abs-fr/index.html</a></p>
 <h2 id="to-know-permissions-in-bash-shell"><span
 class="header-section-number">5</span> To know permissions in bash
 shell<a class="headerlink" href="#to-know-permissions-in-bash-shell" title="Link to this heading"></a></h2>
 <p><a href="https://en.wikipedia.org/wiki/File_system_permissions"
 class="uri">https://en.wikipedia.org/wiki/File_system_permissions</a></p>
 <p><a
-href="http://stackoverflow.com/questions/2933843/why-0-is-true-but-false-is-1-in-the-shell"
-class="uri">http://stackoverflow.com/questions/2933843/why-0-is-true-but-false-is-1-in-the-shell</a></p>
+href="https://stackoverflow.com/questions/2933843/why-0-is-true-but-false-is-1-in-the-shell"
+class="uri">https://stackoverflow.com/questions/2933843/why-0-is-true-but-false-is-1-in-the-shell</a></p>
 <h2 id="to-change-permission"><span
 class="header-section-number">6</span> To change
 permission<a class="headerlink" href="#to-change-permission" title="Link to this heading"></a></h2>
@@ -180,24 +256,25 @@ the console used. For instance, using MINGW64, changing the mode of a
 file will depend on the shebang: no shebang -&gt; <code>chmod</code>
 does not work; <code>#!</code> -&gt; <code>chmod</code> works. With
 WSL2, no problem detected for <code>chmod</code>.</p>
-<p><code>chmod</code> change the rights for a file or a directory</p>
+<p><code>chmod</code> changes the rights for a file or a directory</p>
 <p>Examples:</p>
 <div class="wy-table-responsive">
 <table>
 <tbody>
 <tr>
 <td><code>chmod +x file1</code></td>
-<td>autorize execution only for me</td>
+<td>authorize execution for everybody (user, group and others, according
+to the umask). <code>chmod u+x file1</code> for me only</td>
 </tr>
 <tr>
 <td><code>chmod +x dir1/</code></td>
-<td>autorize execution only for me for all the files inside the
-directory dir1</td>
+<td>authorize everybody to enter (traverse) the directory dir1 itself.
+The files inside are not changed</td>
 </tr>
 <tr>
 <td><code>chmod -R +x dir1/</code></td>
-<td>autorize execution only for me for all the files and subdirectories
-inside the directory dir1</td>
+<td>authorize execution for everybody, for dir1 and all the files and
+subdirectories inside (recursive)</td>
 </tr>
 <tr>
 <td><code>chmod u=rwx,g=rx,o=r file1</code></td>
@@ -209,14 +286,17 @@ and there are no spaces in between them.</td>
 </tr>
 <tr>
 <td><code>chmod -R 700 dir1/</code></td>
-<td>recover read write exe of dir1 and subdir only for me.</td>
+<td>read, write and execution for me only (nothing for group and
+others), for dir1 and everything inside.</td>
 </tr>
 </tbody>
 </table>
 </div>
 <p>In case of right loss, try:</p>
-<p><code>chmod u+rwX dir1/</code> autorize execution only for me for all
-the files and subdirectories inside the directory dir1</p>
+<p><code>chmod -R u+rwX dir1/</code> gives me read and write on dir1 and
+everything inside, and execution on the subdirectories (X: only the
+directories and the files already executable by someone). Without -R,
+only dir1 itself is changed.</p>
 <p>Numbers can be used for "user", "group", and "other", like this:</p>
 <p>0 = no permissions whatsoever; this person cannot read, write, or
 execute the file</p>
@@ -230,7 +310,8 @@ execute the file</p>
 <p>Example: 777 means read and write and execute for "user", "group",
 and "other".</p>
 <p>Of note: to move a file using <code>mv</code> requires write
-permission.</p>
+permission on the source and destination directories (not on the file
+itself).</p>
 <p>See <a href="https://en.wikipedia.org/wiki/Chmod"
 class="uri">https://en.wikipedia.org/wiki/Chmod</a></p>
 <h2 id="symbolic-link"><span class="header-section-number">7</span>
@@ -239,15 +320,15 @@ link<a class="headerlink" href="#symbolic-link" title="Link to this heading"></a
 <p><a
 href="https://www.cyberciti.biz/faq/creating-soft-link-or-symbolic-link/"
 class="uri">https://www.cyberciti.biz/faq/creating-soft-link-or-symbolic-link/</a></p>
-<p>A symbolic link is a file that point toward another "real" file.</p>
+<p>A symbolic link is a file that points toward another "real" file.</p>
 <p>This avoids the duplication of files on a computer.</p>
-<p>Two kinds: soft and hard.</p>
+<p>Two kinds of links: soft (symbolic) and hard.</p>
 <blockquote>
 <p>Soft: files that point to the "real" file are abstractions. If the
 "real" file is removed, the connection is lost.</p>
-<p>Hard: the "real" file has two entries in the inode table. Hard links
-are problematic. If one want to remove a big file that has several
-entries in the inode table, it will not be erased and it is not easy to
+<p>Hard: the "real" file has two names (directory entries) pointing to
+the same inode. Hard links are problematic. If one wants to remove a big
+file that has several names, it will not be erased and it is not easy to
 find the different entries of a file. Thus avoid hard links.</p>
 </blockquote>
 <p>To create a soft symbolic link:</p>
@@ -261,7 +342,7 @@ file. Example:</p>
 <tr>
 <td>Red:</td>
 <td>the pointed file does not exists (check the path) or has no
-execution rigths</td>
+execution rights</td>
 </tr>
 <tr>
 <td>Green:</td>
@@ -278,9 +359,8 @@ execution rigths</td>
 </tbody>
 </table>
 </div>
-<p>T</p>
 <p>To remove a symbolic link:</p>
-<pre><code>unlink file1 # it seems that unlink link1 also works</code></pre>
+<pre><code>unlink link1 # or rm link1. Beware: unlink file1 deletes the target file1 itself</code></pre>
 <p>Warning:</p>
 <p>1) Always use symbolic links for files, not for directories. With
 files, there is no possible way to accidentally delete the target of a
@@ -326,16 +406,17 @@ directory, leaves the symlink, no error)</p></li>
 directory, leaves the symlink, no error)</p></li>
 </ul>
 <p>To copy the target of a symbolic link, and not the link file:</p>
-<pre><code>cp -L link1</code></pre>
+<pre><code>cp -L link1 file2 # file2 is a regular copy of the target of link1</code></pre>
 <p><a
 href="https://stackoverflow.com/questions/27870965/linux-cp-how-to-have-it-follow-links-but-not-stop-if-a-link-target-doesnt-exis"
 class="uri">https://stackoverflow.com/questions/27870965/linux-cp-how-to-have-it-follow-links-but-not-stop-if-a-link-target-doesnt-exis</a></p>
-<p>To replace a symlink file by the hard file:</p>
+<p>To replace a symlink file by the real (regular) file:</p>
 <pre><code>shopt -s globstar
-sed -i &#39;&#39; **/* # **/* is a bash globstar pattern meaning &quot;all files and all folders, at all depth, from here&quot;</code></pre>
-<p>To detect all the symlinks in a folder:</p>
-<pre><code>find . -xtype l | while read -r symlink ; do
-     echo $symlink
+sed -i &#39;&#39; **/* # **/* is a bash globstar pattern meaning &quot;all files and all folders, at all depth, from here&quot;. GNU sed -i writes a regular file in place of each symlink (regular files are rewritten unchanged, folders give a &quot;not a regular file&quot; error)</code></pre>
+<p>To detect all the symlinks in a folder (<code>-xtype l</code> instead
+of <code>-type l</code> for the broken symlinks only):</p>
+<pre><code>find . -type l | while read -r symlink ; do
+     echo &quot;$symlink&quot;
 done</code></pre>
 <p>To change all the broken paths of sym files in a folder (gpt5):</p>
 <pre><code>#!/usr/bin/env bash
@@ -362,21 +443,24 @@ find . -xtype l | while read -r link ; do
         ln -s &quot;$newtarget&quot; &quot;$link&quot;
     fi
 done</code></pre>
-<p>Of, note:</p>
+<p>Of note:</p>
 <p>readlink reports what a symlink points to.</p>
-<p>ln -sfn safely forces the link to point to the new target.</p>
-<p>find ... -type l lists only symlinks; -maxdepth 1 keeps it to the
-given folder (remove if you want recursion).</p>
-<p>The if [[ "$target" == $old_prefix* ]] ensures only links with the
-old path are updated.</p>
+<p><code>ln -sfn "$newtarget" "$link"</code> would replace
+<code>rm</code> + <code>ln -s</code> in a single command (-f replaces
+the existing link, -n does not follow a link to a directory).</p>
+<p><code>find . -type l</code> lists all the symlinks,
+<code>find . -xtype l</code> only the broken ones (as here); add
+<code>-maxdepth 1</code> to stay in the given folder (no recursion).</p>
+<p>The <code>if [[ $target == $old* ]]</code> ensures only links with
+the old path are updated.</p>
 <p>• <code>find . -xtype l</code> finds broken symlinks in current dir
 and subdirs.</p>
 <p>• <code>readlink "$link"</code> gets the symlink’s target.</p>
 <h2 id="internal-variables-in-bash"><span
 class="header-section-number">8</span> Internal variables in
 bash<a class="headerlink" href="#internal-variables-in-bash" title="Link to this heading"></a></h2>
-<p><a href="http://tldp.org/LDP/abs/html/internalvariables.html"
-class="uri">http://tldp.org/LDP/abs/html/internalvariables.html</a></p>
+<p><a href="https://tldp.org/LDP/abs/html/internalvariables.html"
+class="uri">https://tldp.org/LDP/abs/html/internalvariables.html</a></p>
 <h2 id="about-the-in-bash-shell"><span
 class="header-section-number">9</span> About the $ in bash
 shell<a class="headerlink" href="#about-the-in-bash-shell" title="Link to this heading"></a></h2>
@@ -385,8 +469,8 @@ inside the code of this script ($1 for the first argument, etc., $0 for
 the name of the .sh script executable, $@ for all the arguments after
 $0)</p>
 <p><a
-href="http://stackoverflow.com/questions/5163144/what-are-the-special-dollar-sign-shell-variables"
-class="uri">http://stackoverflow.com/questions/5163144/what-are-the-special-dollar-sign-shell-variables</a></p>
+href="https://stackoverflow.com/questions/5163144/what-are-the-special-dollar-sign-shell-variables"
+class="uri">https://stackoverflow.com/questions/5163144/what-are-the-special-dollar-sign-shell-variables</a></p>
 <p><a
 href="https://www.gnu.org/software/bash/manual/html_node/Variable-Index.html"
 class="uri">https://www.gnu.org/software/bash/manual/html_node/Variable-Index.html</a></p>
@@ -398,15 +482,14 @@ output<a class="headerlink" href="#standard-input-and-standard-output" title="Li
 <pre><code>python3 main.py &lt; data.txt</code></pre>
 <p>It means that we want to run the <code>main.py</code> python script.
 Using <code>&lt; data.txt</code> indicates that the data.txt file is put
-in the standard entry of the main.py program. This means that it is not
+in the standard input of the main.py program. This means that it is not
 necessary to use an import command in the main.py script. It is directly
 imported. But we have to use "import sys" to import the standard input
 of the shell:</p>
-<pre><code>```{python3}
-import sys
-for line in sys.stdin:
-print(line) #print all the lines of data.txt
-```</code></pre>
+<div class="sourceCode" id="cb18"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> line <span class="kw">in</span> sys.stdin:</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(line, end<span class="op">=</span><span class="st">&quot;&quot;</span>) <span class="co"># print all the lines of data.txt</span></span></code></pre></div>
 <p>Beware: some commands, like <code>echo</code> do not read the stdin.
 Example:</p>
 <pre><code>echo &quot;prout&quot; &gt; caca.txt
@@ -416,8 +499,8 @@ work. Others can:</p>
 <pre><code>echo &quot;prout&quot; &gt; caca.txt
 cat &lt; caca.txt</code></pre>
 <p><u>Standard output (stdout)</u></p>
-<p>See the Bash tricks section</p>
-<p><u>Symbols of assignations</u></p>
+<p>See the <a href="#bash-tricks">Bash tricks</a> section</p>
+<p><u>Redirection symbols</u></p>
 <div class="wy-table-responsive">
 <table>
 <tbody>
@@ -433,8 +516,8 @@ Example: <code>echo "caca" &gt; file.txt</code></td>
 </tr>
 <tr>
 <td><code>&lt;</code></td>
-<td>assing something on the right to the standard input on the left.
-Example <code>print &lt; file.txt</code></td>
+<td>send the file on the right to the standard input of the command on
+the left. Example <code>wc -l &lt; file.txt</code></td>
 </tr>
 </tbody>
 </table>
@@ -446,10 +529,11 @@ expression<a class="headerlink" href="#about-pattern-matching-and-regular-expres
 <h3 id="global-pattern"><span class="header-section-number">11.1</span>
 Global
 pattern<a class="headerlink" href="#global-pattern" title="Link to this heading"></a></h3>
-<p><a href="http://wiki.bash-hackers.org/syntax/pattern"
-class="uri">http://wiki.bash-hackers.org/syntax/pattern</a></p>
-<p><a href="http://mywiki.wooledge.org/BashGuide/Patterns"
-class="uri">http://mywiki.wooledge.org/BashGuide/Patterns</a></p>
+<p><a href="https://flokoe.github.io/bash-hackers-wiki/syntax/pattern/"
+class="uri">https://flokoe.github.io/bash-hackers-wiki/syntax/pattern/</a>
+(archive of the former Bash Hackers Wiki)</p>
+<p><a href="https://mywiki.wooledge.org/BashGuide/Patterns"
+class="uri">https://mywiki.wooledge.org/BashGuide/Patterns</a></p>
 <p>regular expression:</p>
 <p><a href="https://www.regular-expressions.info/refcharclass.html"
 class="uri">https://www.regular-expressions.info/refcharclass.html</a></p>
@@ -459,20 +543,32 @@ class="uri">https://www.gnu.org/software/sed/manual/html_node/Regular-Expression
 <p><a
 href="https://www.tutorialspoint.com/unix/unix-regular-expressions.htm"
 class="uri">https://www.tutorialspoint.com/unix/unix-regular-expressions.htm</a></p>
-<p><span class="red"><a href="http://mywiki.wooledge.org/glob"
-class="uri">http://mywiki.wooledge.org/glob</a></span></p>
-<p><span class="red">Beware: grep, awk is using not Pearl POSIX extended
-regular expressions (ERE)</span></p>
-<p><span class="red"><a
-href="https://pubs.opengroup.org/onlinepubs/9699919799.2018edition/basedefs/V1_chap09.html#tag_09_04"
-class="uri">https://pubs.opengroup.org/onlinepubs/9699919799.2018edition/basedefs/V1_chap09.html#tag_09_04</a></span></p>
+<p>Globs (wildcards) in bash: <a href="https://mywiki.wooledge.org/glob"
+class="uri">https://mywiki.wooledge.org/glob</a></p>
+<p>Beware: the regular expressions differ between tools.
+<code>grep</code> uses POSIX basic regular expressions (BRE) by default,
+extended ones (ERE) with <code>grep -E</code> and Perl-compatible ones
+(PCRE: <code>\d</code>, lookahead, lookbehind) with
+<code>grep -P</code>. <code>sed</code> uses BRE by default and ERE with
+<code>sed -E</code> (or <code>-r</code>), no PCRE. <code>awk</code> and
+the <code>=~</code> operator of bash use ERE (no <code>\d</code>, no
+lookahead or lookbehind). In BRE, <code>+</code>, <code>?</code> and
+<code>|</code> are plain characters: GNU grep and sed read
+<code>\+</code>, <code>\?</code> and <code>\|</code> as the ERE
+<code>+</code>, <code>?</code> and <code>|</code>.</p>
+<p>POSIX regular expressions (BRE: section 9.3, ERE: section 9.4): <a
+href="https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap09.html#tag_09_04"
+class="uri">https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap09.html#tag_09_04</a></p>
 <p>See grep and awk below (seek "!")</p>
 <p>See lookahead and lookbehind section also.</p>
 <h3 id="glob-pattern-in-file-names-or-path"><span
 class="header-section-number">11.2</span> Glob pattern in file names or
 path<a class="headerlink" href="#glob-pattern-in-file-names-or-path" title="Link to this heading"></a></h3>
 <p>Glob pattern in file names or path is not regex, it is called
-"extended globbing" or "wildcard".</p>
+"globbing" (pathname expansion) or "wildcard". "Extended globbing"
+(<code>shopt -s extglob</code>) adds the patterns <code>?(...)</code>,
+<code>*(...)</code>, <code>+(...)</code>, <code>@(...)</code> and
+<code>!(...)</code>.</p>
 <h2 id="extended-globbing-wildcard"><span
 class="header-section-number">12</span> extended globbing
 (wildcard)<a class="headerlink" href="#extended-globbing-wildcard" title="Link to this heading"></a></h2>
@@ -484,20 +580,26 @@ class="uri">https://www.gnu.org/software/make/manual/html_node/Wildcard-Function
 <p><a
 href="https://docs.oracle.com/javase/tutorial/essential/io/fileOps.html#glob"
 class="uri">https://docs.oracle.com/javase/tutorial/essential/io/fileOps.html#glob</a></p>
+<p>The rules below come from the Java tutorial (link above). In bash,
+<code>**</code> crosses directory boundaries only after
+<code>shopt -s globstar</code> (bash 4 and later), and the braces are a
+brace expansion, done before the globbing (they also produce the names
+that match no file).</p>
 <p>An asterisk, *, matches any number of characters (including
 none).</p>
 <p>Two asterisks, **, works like * but crosses directory boundaries.
 This syntax is generally used for matching complete paths.</p>
 <p>A question mark, ?, matches exactly one character.</p>
 <p>Braces specify a collection of subpatterns. For example:</p>
-<p>{sun,moon,smaestro} matches "sun", "moon", or "smaestro".</p>
+<p>{sun,moon,stars} matches "sun", "moon", or "stars".</p>
 <p>{temp*,tmp*} matches all strings beginning with "temp" or "tmp".</p>
 <p>Square brackets convey a set of single characters or, when the hyphen
 character (-) is used, a range of characters. For example:</p>
 <p>[aeiou] matches any lowercase vowel.</p>
 <p>[0-9] matches any digit.</p>
 <p>[A-Z] matches any uppercase letter.</p>
-<p>[a-z,A-Z] matches any uppercase or lowercase letter.</p>
+<p>[a-zA-Z] matches any uppercase or lowercase letter ([a-z,A-Z] also
+matches the comma).</p>
 <p>Within the square brackets, *, ?, and \ match themselves.</p>
 <p>All other characters match themselves.</p>
 <p>To match *, ?, or the other special characters, you can escape them
@@ -505,12 +607,12 @@ by using the backslash character, \. For example: \\ matches a single
 backslash, and \? matches the question mark.</p>
 <p>Here are some examples of glob syntax:</p>
 <p>*.html – Matches all strings that end in .html</p>
-<p>??? – Matches all strings with exactly three letters or digits</p>
+<p>??? – Matches all strings with exactly three characters</p>
 <p>*[0-9]* – Matches all strings containing a numeric value</p>
 <p>*.{htm,html,pdf} – Matches any string ending with .htm, .html or
 .pdf</p>
 <p>a?*.java – Matches any string beginning with a, followed by at least
-one letter or digit, and ending with .java</p>
+one character, and ending with .java</p>
 <p>{foo*,*[0-9]*} – Matches any string beginning with foo or any string
 containing a numeric value</p>
 <p>Note: If you are typing the glob pattern at the keyboard and it
@@ -537,47 +639,48 @@ href="https://unix.stackexchange.com/questions/597850/why-does-using-double-brac
 class="uri">https://unix.stackexchange.com/questions/597850/why-does-using-double-brackets-to-check-if-wildcard-matched-files-exists-fa</a></p>
 <p>Other:</p>
 <p><a
-href="http://stackoverflow.com/questions/2188199/how-to-use-double-or-single-bracket-parentheses-curly-braces"
-class="uri">http://stackoverflow.com/questions/2188199/how-to-use-double-or-single-bracket-parentheses-curly-braces</a></p>
+href="https://stackoverflow.com/questions/2188199/how-to-use-double-or-single-bracket-parentheses-curly-braces"
+class="uri">https://stackoverflow.com/questions/2188199/how-to-use-double-or-single-bracket-parentheses-curly-braces</a></p>
 <p><a
-href="http://stackoverflow.com/questions/13617843/unary-operator-expected"
-class="uri">http://stackoverflow.com/questions/13617843/unary-operator-expected</a></p>
+href="https://stackoverflow.com/questions/13617843/unary-operator-expected"
+class="uri">https://stackoverflow.com/questions/13617843/unary-operator-expected</a></p>
 <p><a
-href="http://stackoverflow.com/questions/17843889/how-to-remove-the-extension-of-a-file"
-class="uri">http://stackoverflow.com/questions/17843889/how-to-remove-the-extension-of-a-file</a></p>
+href="https://stackoverflow.com/questions/17843889/how-to-remove-the-extension-of-a-file"
+class="uri">https://stackoverflow.com/questions/17843889/how-to-remove-the-extension-of-a-file</a></p>
 <h2 id="comparison"><span class="header-section-number">15</span>
 Comparison<a class="headerlink" href="#comparison" title="Link to this heading"></a></h2>
 <p>Comparison of elements:</p>
-<p><a href="http://tldp.org/LDP/abs/html/comparison-ops.html"
-class="uri">http://tldp.org/LDP/abs/html/comparison-ops.html</a></p>
+<p><a href="https://tldp.org/LDP/abs/html/comparison-ops.html"
+class="uri">https://tldp.org/LDP/abs/html/comparison-ops.html</a></p>
 <p>For files and attributes:</p>
 <p><a
-href="http://tldp.org/LDP/Bash-Beginners-Guide/html/sect_07_01.html"
-class="uri">http://tldp.org/LDP/Bash-Beginners-Guide/html/sect_07_01.html</a></p>
+href="https://tldp.org/LDP/Bash-Beginners-Guide/html/sect_07_01.html"
+class="uri">https://tldp.org/LDP/Bash-Beginners-Guide/html/sect_07_01.html</a></p>
 <p>To display the result of a comparison:</p>
 <pre><code>[[ &quot;a&quot; == &quot;a&quot; ]] &amp;&amp; echo true || echo false
-[[ ! &quot;ATCG&quot; =~ [-NATGC.]* ]] &amp;&amp; echo true || echo false</code></pre>
+[[ ! &quot;ATCG&quot; =~ ^[-NATGC.]*$ ]] &amp;&amp; echo true || echo false # false: ATCG is only made of these characters. Without ^ and $, the regex also matches an empty part of any string (always true)</code></pre>
 <h2 id="internal-field-separator-ifs"><span
 class="header-section-number">16</span> Internal field separator
 (IFS)<a class="headerlink" href="#internal-field-separator-ifs" title="Link to this heading"></a></h2>
 <p><a
-href="http://unix.stackexchange.com/questions/26784/understanding-ifs"
-class="uri">http://unix.stackexchange.com/questions/26784/understanding-ifs</a></p>
+href="https://unix.stackexchange.com/questions/26784/understanding-ifs"
+class="uri">https://unix.stackexchange.com/questions/26784/understanding-ifs</a></p>
 <h2 id="date"><span class="header-section-number">17</span>
 Date<a class="headerlink" href="#date" title="Link to this heading"></a></h2>
 <p><a
-href="http://stackoverflow.com/questions/1401482/yyyy-mm-dd-format-date-in-shell-script"
-class="uri">http://stackoverflow.com/questions/1401482/yyyy-mm-dd-format-date-in-shell-script</a></p>
+href="https://stackoverflow.com/questions/1401482/yyyy-mm-dd-format-date-in-shell-script"
+class="uri">https://stackoverflow.com/questions/1401482/yyyy-mm-dd-format-date-in-shell-script</a></p>
 <p>Beware: <code>STOPTIME=$(date) ; date -d "$STOPTIME"</code> is
 sensitive to the language used by the terminal to display the date. If
-the date is displayed in french, it creates bugs. Use
-<code>LANG=en_us_8859_1</code> at a beginning of a script to use the
-english language</p>
+the date is displayed in French, it creates bugs. Use
+<code>export LC_ALL=C</code> at the beginning of a script to use the
+English language (C locale)</p>
 <h2 id="cron"><span class="header-section-number">18</span>
 CRON<a class="headerlink" href="#cron" title="Link to this heading"></a></h2>
 <p>Linux system to run a job on a regular basis.</p>
 <p>Put a shell script in one of these folders: /etc/cron.daily,
-/etc/cron.hourly, /etc/cron.monthly or /etc/cron.weekly.</p>
+/etc/cron.hourly, /etc/cron.monthly or /etc/cron.weekly (root rights
+required).</p>
 <p>If these are not enough for you, you can add more specific tasks e.g.
 twice a month or every 5 minutes. Go to the terminal and type:</p>
 <pre><code>crontab -e</code></pre>
@@ -588,8 +691,10 @@ define one command to run and its schedule, and the format is quite
 simple when you get the hang of it. The structure is:</p>
 <pre><code>minute hour day-of-month month day-of-week command</code></pre>
 <p>For instance:</p>
-<p><code>0 15 * * 1-5 (cd /home/rsg/Projects/ &amp;&amp; git add . &amp;&amp; git commit -m "</code>⏰<code>" &amp;&amp; git push)</code></p>
-<p>Means: at 3pm, every day of month, from monday to friday, execute</p>
+<p><code>0 15 * * 1-5 (cd /home/rsg/Projects/ &amp;&amp; git add . &amp;&amp; git commit -m "⏰" &amp;&amp; git push)</code></p>
+<p>Means: at 3pm, every day of month, from monday to friday, execute the
+commands between parentheses (commit and push of the Projects
+folder).</p>
 <p><a
 href="https://askubuntu.com/questions/2368/how-do-i-set-up-a-cron-job"
 class="uri">https://askubuntu.com/questions/2368/how-do-i-set-up-a-cron-job</a></p>
@@ -597,36 +702,37 @@ class="uri">https://askubuntu.com/questions/2368/how-do-i-set-up-a-cron-job</a><
 class="header-section-number">19</span> White space in
 path<a class="headerlink" href="#white-space-in-path" title="Link to this heading"></a></h2>
 <p>Use simple or double quotes for the path, or \ before the space if no
-quotes. With assignement into a variable, it is mandatory to execute the
-variable between "". Examples:</p>
+quotes. With an assignment into a variable, the variable must then be
+used between double quotes (<code>"$VAR"</code>). Examples:</p>
 <pre><code>/cygdrive/c/Program\ Files/merlin-win1.1.2/merlin
 MERLIN_CONF=/cygdrive/c/Program\ Files/merlin-win1.1.2/merlin ; &quot;$MERLIN_CONF&quot;</code></pre>
 <h2 id="quotes-inside-quotes"><span
 class="header-section-number">20</span> Quotes inside
 quotes<a class="headerlink" href="#quotes-inside-quotes" title="Link to this heading"></a></h2>
-<p>Example: '<code>awk 'print $0' file'</code></p>
+<p>Example: <code>'awk '{print $0}' file'</code></p>
 <blockquote>
-<p>Solution: '<code>awk '"'"'print $0'"'"' file'</code></p>
+<p>Solution: <code>'awk '"'"'{print $0}'"'"' file'</code></p>
 </blockquote>
-<p>Or '<code>awk '\''print $0'\'' file'</code></p>
+<p>Or <code>'awk '\''{print $0}'\'' file'</code></p>
 <h2 id="division-in-bash"><span class="header-section-number">21</span>
 Division in
 bash<a class="headerlink" href="#division-in-bash" title="Link to this heading"></a></h2>
 <p><a
-href="http://unix.stackexchange.com/questions/167058/how-to-round-floating-point-numbers-in-shell"
-class="uri">http://unix.stackexchange.com/questions/167058/how-to-round-floating-point-numbers-in-shell</a></p>
-<p>Bash only display the quotient (integer result, eg 2/3 -&gt; 0) of a
-division, neither the decimal number (eg, 2/3 -&gt; 0.666666) nor the
-modulo (remainder of the division, eg 6666666). example:</p>
+href="https://unix.stackexchange.com/questions/167058/how-to-round-floating-point-numbers-in-shell"
+class="uri">https://unix.stackexchange.com/questions/167058/how-to-round-floating-point-numbers-in-shell</a></p>
+<p>Bash only computes integers: the quotient of a division (eg 2/3 -&gt;
+0) and the modulo with % (remainder of the division, eg 2%3 -&gt; 2),
+not the decimal number (eg 2/3 -&gt; 0.666666). Example:</p>
 <pre><code>x=2
 y=3
-echo $(( $x / $y )) # gives 0</code></pre>
+echo $(( $x / $y )) # gives 0
+echo $(( $x % $y )) # gives 2</code></pre>
 <p>To do so:</p>
-<pre><code>echo $&quot; $x / $y &quot; | bc -l</code></pre>
+<pre><code>echo &quot;$x / $y&quot; | bc -l # gives .66666666666666666666</code></pre>
 <p>To round the result:</p>
-<pre><code>printf &#39;%.2f\n&#39; $(echo $&quot; $x / $y &quot; | bc -l) # the number highlighted in grey is the number of decimals</code></pre>
+<pre><code>printf &#39;%.2f\n&#39; $(echo &quot;$x / $y&quot; | bc -l) # the 2 of %.2f is the number of decimals</code></pre>
 <p>More complicate stuff:</p>
-<pre><code>echo -e &quot;READ LOSS: $(printf &#39;%.2f\n&#39; $(echo $&quot; 100 - $x / $y * 100 &quot; | bc -l))%&quot;</code></pre>
+<pre><code>echo -e &quot;READ LOSS: $(printf &#39;%.2f\n&#39; $(echo &quot;100 - $x / $y * 100&quot; | bc -l))%&quot;</code></pre>
 <h2 id="the-for-loop"><span class="header-section-number">22</span> The
 for
 loop<a class="headerlink" href="#the-for-loop" title="Link to this heading"></a></h2>
@@ -668,7 +774,7 @@ echo $VAR # first is 5 because of VAR=&quot;$VAR $i&quot; but just to show that 
 VAR=5
 VAR2=&quot;&quot;
 for((i=0; i &lt;= VAR; ++i)); do
-VAR2=&quot;$VAR2 $i&quot; # VAR=&quot;$VAR $i&quot; does not work with this for loop
+VAR2=&quot;$VAR2 $i&quot; # VAR=&quot;$VAR $i&quot; does not work with this for loop: VAR is evaluated at each loop and &quot;5 0&quot; is not a number
 done
 echo $VAR2
 
@@ -682,7 +788,7 @@ done</code></pre>
 class="header-section-number">23</span> The case analysis (alternative
 to if else
 comparison)<a class="headerlink" href="#the-case-analysis-alternative-to-if-else-comparison" title="Link to this heading"></a></h2>
-<p>Writting:</p>
+<p>Syntax:</p>
 <pre><code>case EXPRESSION in
 CASE1)
 COMMAND-LIST;;
@@ -696,7 +802,8 @@ COMMAND-LIST for the first match are executed. The "|" symbol is used
 for separating multiple patterns, and the ")" operator terminates a
 pattern list. Each case plus its according commands are called a clause.
 Each clause must be terminated with ";;". Each case statement is ended
-with the esac statement. No possible # comment line inside case</p>
+with the esac statement. # comment lines are possible between the
+clauses</p>
 <p>Examples:</p>
 <pre><code>VAR=&quot;dog cat horse\nfish bug&quot;
 # * means everything (every characters and symbols) and *\ * means anything before and after a space
@@ -726,15 +833,18 @@ esac</code></pre>
 <h2 id="the-getopts-command"><span
 class="header-section-number">24</span> the getopts
 command<a class="headerlink" href="#the-getopts-command" title="Link to this heading"></a></h2>
-<p>Beware: declare all the variable locally when used in functions: see
+<p>Beware: declare all the variables locally when used in functions,
+notably <code>local OPTIND</code> (otherwise a second call of the
+function does not read its options): see
 bash_main_functions_gael_20171218.conf</p>
-<p><a href="http://aplawrence.com/Unix/getopts.html"
-class="uri">http://aplawrence.com/Unix/getopts.html</a></p>
+<p><a href="https://aplawrence.com/Unix/getopts.html"
+class="uri">https://aplawrence.com/Unix/getopts.html</a></p>
 <p><a
 href="https://rsalveti.wordpress.com/2007/04/03/bash-parsing-arguments-with-getopts/"
 class="uri">https://rsalveti.wordpress.com/2007/04/03/bash-parsing-arguments-with-getopts/</a></p>
-<p><a href="http://wiki.bash-hackers.org/howto/getopts_tutorial"
-class="uri">http://wiki.bash-hackers.org/howto/getopts_tutorial</a></p>
+<p><a
+href="https://flokoe.github.io/bash-hackers-wiki/howto/getopts_tutorial/"
+class="uri">https://flokoe.github.io/bash-hackers-wiki/howto/getopts_tutorial/</a></p>
 <h2 id="variable-incrementation"><span
 class="header-section-number">25</span> Variable
 incrementation<a class="headerlink" href="#variable-incrementation" title="Link to this heading"></a></h2>
@@ -778,7 +888,7 @@ class="header-section-number">27</span> Write bash
 function<a class="headerlink" href="#write-bash-function" title="Link to this heading"></a></h2>
 <h3 id="variable"><span class="header-section-number">27.1</span>
 variable<a class="headerlink" href="#variable" title="Link to this heading"></a></h3>
-<p>Warning: by default, variables in functiosn are global:</p>
+<p>Warning: by default, variables in functions are global:</p>
 <pre><code>function myfunc()
 {
     myresult=&#39;some value&#39;
@@ -846,8 +956,8 @@ be used as needed.</p>
 <h4 id="simplest-way"><span class="header-section-number">27.2.2</span>
 Simplest
 way<a class="headerlink" href="#simplest-way" title="Link to this heading"></a></h4>
-<p>The simpliest way I found was to use a global variable, original
-enough to do not overwrite another variable</p>
+<p>The simplest way I found was to use a global variable, with a name
+original enough not to overwrite another variable</p>
 <pre><code>function file_pattern_detection_fun(){
     if [[ &quot;1&quot; == &quot;1&quot; ]] ; then
         echo -e &quot;\nfile_pattern_detection_fun MESSAGE: NO\n&quot;
@@ -865,7 +975,9 @@ echo -e &quot;\n caca5\n&quot;</code></pre>
 <h4 id="the-stdout-way"><span
 class="header-section-number">27.2.3</span> the stdout
 way<a class="headerlink" href="#the-stdout-way" title="Link to this heading"></a></h4>
-<p><span class="red">Do not work:</span></p>
+<p>Does not work (<code>2 &gt;&amp;1</code> runs a command named 2,
+which gives the error <code>2: command not found</code>, and TEMPO only
+gets the message):</p>
 <pre><code>function file_pattern_detection_fun(){
     if [[ &quot;1&quot; == &quot;1&quot; ]] ; then
         echo -e &quot;\nfile_pattern_detection_fun MESSAGE: NO\n&quot;
@@ -878,6 +990,21 @@ way<a class="headerlink" href="#the-stdout-way" title="Link to this heading"></a
 }
 TEMPO=$(file_pattern_detection_fun)
 echo $TEMPO</code></pre>
+<p>Working form: print the value to return with <code>echo</code>, and
+send the messages to the standard error (<code>&gt;&amp;2</code>), which
+are then displayed but not captured by <code>$()</code>:</p>
+<pre><code>function file_pattern_detection_fun(){
+    if [[ &quot;1&quot; == &quot;1&quot; ]] ; then
+        echo -e &quot;\nfile_pattern_detection_fun MESSAGE: NO\n&quot; &gt;&amp;2
+        echo &quot;2&quot;
+        return 0
+    else
+        echo &quot;3&quot;
+        return 0
+    fi
+}
+TEMPO=$(file_pattern_detection_fun)
+echo $TEMPO # 2</code></pre>
 <h4 id="warning-with-the-echo-command"><span
 class="header-section-number">27.2.4</span> Warning with the echo
 command<a class="headerlink" href="#warning-with-the-echo-command" title="Link to this heading"></a></h4>
@@ -890,11 +1017,12 @@ command<a class="headerlink" href="#warning-with-the-echo-command" title="Link t
         echo &quot;3&quot;
     fi
 }
-TEMPO_RETURN_4=$(file_pattern_detection_fun) # removal of lines starting by # or empty lines
+TEMPO_RETURN_4=$(file_pattern_detection_fun) # captures everything printed by the function
 echo -e &quot;\n caca4\n&quot;
 echo -e $TEMPO_RETURN_4
 echo -e &quot;\n caca5\n&quot;</code></pre>
-<p>Not only the last one.</p>
+<p>Not only the last one (see <a href="#the-stdout-way">the stdout
+way</a> to only capture the value).</p>
 <h2 id="manage-the-signal-of-interruption"><span
 class="header-section-number">28</span> Manage the Signal of
 interruption<a class="headerlink" href="#manage-the-signal-of-interruption" title="Link to this heading"></a></h2>
@@ -909,14 +1037,14 @@ execution.</p>
 <pre><code>trap - SIGINT ; stty intr &#39;^X&#39; # Ctrl+X now replace Ctrl+C to interrupt an execution. trap - SIGINT means that SIGnal of INTERRUPTION is active. Contrary to trap &#39;&#39; SIGINT</code></pre>
 <p>To reassignate Ctrl+C for the keyboard shortcut of SIGINT:</p>
 <pre><code>trap - SIGINT ; stty intr &#39;^C&#39;</code></pre>
-<p>Warning: some command, like nextflow run, reinitialize SIGINT. In
+<p>Warning: some commands, like nextflow run, reinitialize SIGINT. In
 such situation, the best is to write in the .profile:</p>
 <pre><code>echo -e &quot;\n\nWARNING: Ctrl+C is disabled and replaced by Ctrl+X (SIGINT reattribution)\n\n&quot;
 trap - SIGINT # Do not disable Ctrl+C (SIGINT)
 stty intr ^X # Remap Ctrl+X to send SIGINT (normally Ctrl+C)
 # keep the setting after executions that reinitialize SIGINT
 restore_terminal_settings() {
-    trap &#39;&#39; SIGINT
+    trap - SIGINT # not trap &#39;&#39; SIGINT, which would also prevent Ctrl+X from interrupting the commands
     stty intr ^X
 }
 PROMPT_COMMAND=&quot;restore_terminal_settings; $PROMPT_COMMAND&quot;
@@ -935,8 +1063,9 @@ commands<a class="headerlink" href="#basic-bash-commands" title="Link to this he
 </tr>
 <tr>
 <td><code>lscpu</code></td>
-<td>info about cpu. This provides the number of threads:
-<code>AVAIL_THREADS=\$(grep ^cpu\\scores /proc/cpuinfo | uniq |  awk '{print \$4}')</code></td>
+<td>info about cpu. Number of threads (logical CPUs):
+<code>nproc</code>. Number of cores per CPU (socket):
+<code>grep '^cpu cores' /proc/cpuinfo | uniq | awk '{print $4}'</code></td>
 </tr>
 <tr>
 <td><code>lshw</code></td>
@@ -955,7 +1084,8 @@ position. ncdu (NCurses Disk Usage). See <a
 href="https://en.wikipedia.org/wiki/Ncdu"
 class="uri">https://en.wikipedia.org/wiki/Ncdu</a>. To install it,
 copy-paste the ncdu file located here
-<code>\\wsl$\Ubuntu-20.04\home\gmillot\bin</code>.</td>
+<code>\\wsl$\Ubuntu-20.04\home\gmillot\bin</code>. Or install it with
+<code>sudo apt install ncdu</code>.</td>
 </tr>
 <tr>
 <td><code>lsb_release -a</code></td>
@@ -994,7 +1124,8 @@ expansion)</td>
 <tr>
 <td><code>""</code></td>
 <td>same as '' but interpret the variables (variable expansion) and the
-regex</td>
+command substitutions (<code>$()</code>). No wildcard (globbing)
+expansion</td>
 </tr>
 <tr>
 <td><code>true false</code></td>
@@ -1050,22 +1181,23 @@ class="uri">https://askubuntu.com/questions/678915/whats-the-difference-between-
 </tr>
 <tr>
 <td><code>=</code></td>
-<td>assignement. No space before and after. Example <code>a=1</code>.
-Beware: the assignment create or replace local variables. They are not
-saved on the computer</td>
+<td>assignment. No space before and after. Example <code>a=1</code>.
+Beware: the assignment creates or replaces shell variables (not exported
+to the commands launched, see <code>export</code>). They are not saved
+on the computer</td>
 </tr>
 <tr>
 <td><code>$</code></td>
 <td>recover the content of a variable. Is also the way to deal with name
 and arguments of a shell script. See <a
-href="http://stackoverflow.com/questions/5163144/what-are-the-special-dollar-sign-shell-variables"
-class="uri">http://stackoverflow.com/questions/5163144/what-are-the-special-dollar-sign-shell-variables</a></td>
+href="https://stackoverflow.com/questions/5163144/what-are-the-special-dollar-sign-shell-variables"
+class="uri">https://stackoverflow.com/questions/5163144/what-are-the-special-dollar-sign-shell-variables</a></td>
 </tr>
 <tr>
 <td><code>${}</code></td>
 <td>replace a pattern in a string. The writting is
-<code>${parameter/pattern/string}</code> for a single occurence and
-<code>${parameter//pattern/string}</code> for all accurences. It can
+<code>${parameter/pattern/string}</code> for a single occurrence and
+<code>${parameter//pattern/string}</code> for all occurrences. It can
 also be written
 <code>echo $(echo "$firstString" | sed "s/Suzi/$secondString/")</code>.
 See <a
@@ -1074,17 +1206,17 @@ class="uri">https://stackoverflow.com/questions/13210880/replace-one-substring-f
 </tr>
 <tr>
 <td><code>#</code></td>
-<td>to comment a scrip</td>
+<td>to comment a script</td>
 </tr>
 <tr>
 <td><code>info</code></td>
-<td>help command <code>(</code>q to quit, arrow keys or mouse scroll
+<td>help command (<code>q</code> to quit, arrow keys or mouse scroll
 wheel, example <code>info cd</code>)</td>
 </tr>
 <tr>
 <td><code>help</code></td>
-<td>help command <code>(</code>example <code>help cd</code>). REquired
-for buildin functions</td>
+<td>help command (example <code>help cd</code>). Required for the
+builtin commands</td>
 </tr>
 <tr>
 <td><code>whereis</code></td>
@@ -1111,11 +1243,15 @@ a script)</td>
 </tr>
 <tr>
 <td><code>strace</code></td>
-<td>idem to <code>which</code> but complete</td>
+<td>trace the system calls of a command (e.g.
+<code>strace -e trace=openat ls</code> shows the files opened by
+<code>ls</code>). To know all the origins of a command (alias, function,
+builtin, files), use <code>type -a</code></td>
 </tr>
 <tr>
 <td><code>type</code></td>
-<td>display the code a function. Example: <code>type help</code></td>
+<td>display how a command is interpreted (alias, keyword, function with
+its code, builtin or file). Example: <code>type help</code></td>
 </tr>
 <tr>
 <td><code>set</code></td>
@@ -1131,7 +1267,7 @@ class="uri">https://manned.org/set</a></td>
 </tr>
 <tr>
 <td><code>set -u</code></td>
-<td>return an error and stop if a variable if used but non defined</td>
+<td>return an error and stop if a variable is used but not defined</td>
 </tr>
 <tr>
 <td><code>~</code></td>
@@ -1141,25 +1277,27 @@ just <code>cd</code>)</td>
 <tr>
 <td><code>&amp;</code></td>
 <td>to execute a command in background: finish the instruction by
-<code>&amp;</code>. Give a number important when job killing is
-required. When adding a double <code>&amp;&amp;</code>, allow to start a
-background job when the first (single <code>&amp;</code>) is finished
+<code>&amp;</code>. It gives the job number and the PID, important when
+job killing is required. <code>a &amp;&amp; b &amp;</code> runs the
+whole list in background: b starts when a is finished and successful
 (see also <a
-href="https://openclassrooms.com/courses/reprenez-le-controle-a-l-aide-de-linux/executer-des-programmes-en-arriere-plan"
-class="uri">https://openclassrooms.com/courses/reprenez-le-controle-a-l-aide-de-linux/executer-des-programmes-en-arriere-plan</a>).</td>
+href="https://web.archive.org/web/20170701173629/https://openclassrooms.com/courses/reprenez-le-controle-a-l-aide-de-linux/executer-des-programmes-en-arriere-plan"
+class="uri">https://web.archive.org/web/20170701173629/https://openclassrooms.com/courses/reprenez-le-controle-a-l-aide-de-linux/executer-des-programmes-en-arriere-plan</a>,
+archived page).</td>
 </tr>
 <tr>
 <td><code>&amp;&amp;</code></td>
 <td>Evaluate the second expression if the first one is true. Example
 with <code>a &amp;&amp; b</code>: if a returns true, then b is evaluated
 (equivalent of AND but oriented. See <a
-href="http://stackoverflow.com/questions/4510640/command-line-what-is-the-purpose-of"
-class="uri">http://stackoverflow.com/questions/4510640/command-line-what-is-the-purpose-of</a>)</td>
+href="https://stackoverflow.com/questions/4510640/command-line-what-is-the-purpose-of"
+class="uri">https://stackoverflow.com/questions/4510640/command-line-what-is-the-purpose-of</a>)</td>
 </tr>
 <tr>
 <td><code>-</code></td>
-<td>Different things, but important to mention that it can be used to
-call a standard output after a ppe (see below). See also <a
+<td>Different things, but important to mention that it can be used in
+place of a file name to read the standard input, e.g. the output of the
+previous command after a pipe (see below). See also <a
 href="https://unix.stackexchange.com/questions/16357/usage-of-dash-in-place-of-a-filename"
 class="uri">https://unix.stackexchange.com/questions/16357/usage-of-dash-in-place-of-a-filename</a></td>
 </tr>
@@ -1169,15 +1307,15 @@ class="uri">https://unix.stackexchange.com/questions/16357/usage-of-dash-in-plac
 is redirected as the standard input (stdin) of another one. This is
 called "pipe". Example
 <code>cat file1 | wc -l # nb of lines of a file, which can also be written cat file1 | wc -l -</code>.
-Warning: piping is a tricking stuff, as it works in subshells (i.e.,
-left side of the pipe is the actual (normal) shell, right side of the
-pipe is a child/sub shell), which can have expected but unwanted
-behavior. See <a href="https://mywiki.wooledge.org/BashFAQ/024"
+Warning: piping is tricky, as each command of a pipe runs in a subshell
+(child shell), which can have expected but unwanted behavior. See <a
+href="https://mywiki.wooledge.org/BashFAQ/024"
 class="uri">https://mywiki.wooledge.org/BashFAQ/024</a>. For instance:
 <code>VAR=0 ; echo "caca" | VAR=1 ; echo $VAR</code> returns 0. VAR=1 is
-discarded when going back to the parent shell. Use {
-<code>VAR=0 ; echo "caca" } &gt; &gt;(VAR=1 ; echo $VAR)</code>
-instead</td>
+discarded when going back to the parent shell. Use
+<code>read VAR &lt; &lt;(echo "caca")</code> (process substitution, VAR
+is then caca) or, in a script, <code>shopt -s lastpipe</code> (the last
+command of the pipe then runs in the current shell) instead</td>
 </tr>
 <tr>
 <td><code>||</code></td>
@@ -1186,21 +1324,22 @@ evaluated if the first is FALSE (equivalent of OR but oriented).</td>
 </tr>
 <tr>
 <td><code>./</code></td>
-<td>current location. Required when calling variable or a executing a
-function, because depending on the PATH, the system can seek somewhere
-else but not locally.</td>
+<td>current location. Required to execute a script or a program of the
+current folder (example <code>./script.sh</code>), because the current
+folder is not in the PATH: the system seeks the command elsewhere but
+not locally.</td>
 </tr>
 <tr>
-<td><code>Crtl+L</code></td>
+<td><code>Ctrl+L</code></td>
 <td>to clear the console</td>
 </tr>
 <tr>
-<td><code>Crtl+C</code></td>
-<td>kill a forground running job</td>
+<td><code>Ctrl+C</code></td>
+<td>kill a foreground running job</td>
 </tr>
 <tr>
-<td><code>Crtl+D</code></td>
-<td>logout</td>
+<td><code>Ctrl+D</code></td>
+<td>logout (end of input)</td>
 </tr>
 <tr>
 <td><code>chmod</code></td>
@@ -1216,15 +1355,17 @@ that commands exist for user ID (UID) or group ID (GID) permissions:
 <td><code>chown</code></td>
 <td>change the owner and group of a file or directory. Usage
 <code>chown [OPTION]... [OWNER][:[GROUP]] FILE...</code> Example
-changing just the owner: <code>chown gmillot: snparray.py</code>.
-Example that change both the owner and group, and all the inside files
-and folders (thanks to -R):
-<code>sudo chown -R gael:gael .ssh</code></td>
+changing the owner, and the group to the login group of the owner
+(because of the <code>:</code>): <code>chown gmillot: snparray.py</code>
+(without <code>:</code> to change just the owner). Example that change
+both the owner and group, and all the inside files and folders (thanks
+to -R): <code>sudo chown -R gael:gael .ssh</code></td>
 </tr>
 <tr>
 <td><code>mount</code></td>
 <td>mount (render accessible) a network drive into an existing folder.
-Example that mount Y: into y: <code>mount -t drvfs Y: /mnt/y</code></td>
+Example that mount Y: into /mnt/y:
+<code>sudo mount -t drvfs Y: /mnt/y</code></td>
 </tr>
 <tr>
 <td><code>bc</code></td>
@@ -1241,8 +1382,8 @@ Example that mount Y: into y: <code>mount -t drvfs Y: /mnt/y</code></td>
 <tr>
 <td><code>alias</code></td>
 <td>to know the created alias in .bashrc. Use
-<code>shopt -s expand_aliases</code> to be sure that aliases are
-expended to the different environments</td>
+<code>shopt -s expand_aliases</code> to have the aliases expanded in a
+script (non-interactive shell)</td>
 </tr>
 <tr>
 <td><code>less</code></td>
@@ -1324,12 +1465,13 @@ kill the first job). The 6796 number is called the PID</td>
 </tr>
 <tr>
 <td><code>kill -9</code></td>
-<td>strongest way to kill a job (tape <code>kill -9 6796</code>). Type
+<td>strongest way to kill a job (type <code>kill -9 6796</code>). Type
 <code>kill -l</code> to have the list of the possible number</td>
 </tr>
 <tr>
-<td><code>kill R</code></td>
-<td>kill a process (R for instance)</td>
+<td><code>pkill -x R</code></td>
+<td>kill the processes named R (<code>kill R</code> does not work: kill
+needs a PID or a job number)</td>
 </tr>
 <tr>
 <td><code>nice</code></td>
@@ -1367,22 +1509,26 @@ already exist.</td>
 <td><code>rm</code></td>
 <td>remove files (<code>rm *</code> to remove all the files of the
 current directory, <code>rm G75T*_process.*</code> to remove some
-directories). <u>DO NOT USE</u> "remove a file present several times in
-a folder and subfolders: <code>rm -fr `find . -name Thumbs.db`</code>
-(or <code>find ./ -name Thumbs.db -exec rm -rf '{}' +</code> or
-<code>rm -f **/Thumbs.db</code>") because other files are also removed.
-In fact the most secure is to use <code>rm</code> only when the whole
-content must be removed. Or use
-<code>rm -ir `find . -name Thumbs.db`</code> with -i (ask for each found
-file) to be sure of what is removing and without -f which forces the
-removal and inactivates -i</td>
+files). <u>DO NOT USE</u> "remove a file present several times in a
+folder and subfolders: <code>rm -fr `find . -name Thumbs.db`</code> (or
+<code>find ./ -name Thumbs.db -exec rm -rf '{}' +</code> or
+<code>rm -f **/Thumbs.db</code>") because other files are also removed
+(the backquote form splits the paths containing spaces:
+<code>./my dir/Thumbs.db</code> gives <code>./my</code> and
+<code>dir/Thumbs.db</code>). Safer:
+<code>find . -type f -name Thumbs.db</code> to check the list, then
+<code>find . -type f -name Thumbs.db -delete</code>. In fact the most
+secure is to use <code>rm</code> only when the whole content must be
+removed. Or use <code>rm -ir `find . -name Thumbs.db`</code> with -i
+(ask for each found file) to be sure of what is removing and without -f
+which forces the removal and inactivates -i</td>
 </tr>
 <tr>
 <td><code>rmdir</code></td>
 <td>remove directory/folder (<code>rmdir bob</code> for empty bob
 folder, <code>rm -r bob</code> for non-empty bob folder (remove
 everything inside) and <code>rm -rf bob</code> for non-empty bob folder
-without any alert, <code>rm -i bob</code> should also work.</td>
+without any alert, <code>rm -ri bob</code> to confirm each removal.</td>
 </tr>
 <tr>
 <td><code>ls</code></td>
@@ -1415,23 +1561,26 @@ supplemental info). Colors are as follow:</td>
 <tbody>
 <tr>
 <td><code>cp</code></td>
-<td>copy. See <a href="http://www.rapidtables.com/code/linux/cp.htm"
-class="uri">http://www.rapidtables.com/code/linux/cp.htm</a>. Use
+<td>copy. See <a href="https://www.rapidtables.com/code/linux/cp.html"
+class="uri">https://www.rapidtables.com/code/linux/cp.html</a>. Use
 <code>cp -r</code> to also copy the subdirectories (r for recursive, ie,
 apply the same for all subdir), <code>cp -p</code> to keep the
-permissions (p for protective). Warning, if * is used, make sure it is
-outside quotes. Example: <code>cp "source/"* dest</code></td>
+permissions (p for preserve: also keeps the owner and the timestamps).
+Warning, if * is used, make sure it is outside quotes. Example:
+<code>cp "source/"* dest</code></td>
 </tr>
 <tr>
 <td><code>rsync</code></td>
 <td>copy of a folder and subfolders / files excluding some of them.
 Example excluding <code>work/</code> and <code>.nextflow/</code>
 subfolders in three levels:
-<code>rsync -av --exclude='work/' --exclude='.nextflow/' --exclude='*/work/' --exclude='*/.nextflow/' --exclude='*/*/work/' --exclude='*/*/.nextflow/' --exclude='*/*/*/work/' --exclude='*/*/*/.nextflow/' ./Alice ./Alice_saved</code></td>
+<code>rsync -av --exclude='work/' --exclude='.nextflow/' --exclude='*/work/' --exclude='*/.nextflow/' --exclude='*/*/work/' --exclude='*/*/.nextflow/' --exclude='*/*/*/work/' --exclude='*/*/*/.nextflow/' ./Alice ./Alice_saved</code>.
+In fact, a pattern without a leading / is searched at any depth:
+<code>--exclude='work/' --exclude='.nextflow/'</code> is enough</td>
 </tr>
 <tr>
 <td><code>scp</code></td>
-<td>ssh copy. See protocole 48. -r to copy directories</td>
+<td>ssh copy. See protocol 48. -r to copy directories</td>
 </tr>
 <tr>
 <td><code>wget</code></td>
@@ -1443,8 +1592,8 @@ sub directories and files.</td>
 <tr>
 <td><code>head</code></td>
 <td>display a certain number of first line of a file. Example:
-<code>head -10</code> displays the 10 first lines. A pipe can be used
-like less caca | <code>head -10</code></td>
+<code>head -10</code> displays the 10 first lines. A pipe can be used,
+like <code>cat caca | head -10</code></td>
 </tr>
 <tr>
 <td><code>tail</code></td>
@@ -1470,7 +1619,9 @@ beginning of a script (see <a
 href="https://stackoverflow.com/questions/10376206/what-is-the-preferred-bash-shebang"
 class="uri">https://stackoverflow.com/questions/10376206/what-is-the-preferred-bash-shebang</a>).
 Warning: in a shebang, <code>bash -eu</code> is equivalent to
-<code>set -eu</code></td>
+<code>set -eu</code> (only when the script is executed as
+<code>./script.sh</code>: <code>bash script.sh</code> ignores the
+options of the shebang)</td>
 </tr>
 <tr>
 <td><code>bash -l</code></td>
@@ -1486,19 +1637,20 @@ line gets overridden when bash launches.</td>
 </tr>
 <tr>
 <td><code>eval</code></td>
-<td>execute a string script. Example
-<code>eval ""wc -l file.txt""</code>. Warning: do not use it for a .sh
-script file. Example <code>eval x.sh</code>. Because it is possible that
-the execution is not in the expected local environment, which could be a
-problem for variable calling</td>
+<td>execute a string script. Example <code>eval "wc -l file.txt"</code>.
+Warning: do not use it for a .sh script file. Example
+<code>eval x.sh</code>. Because it is possible that the execution is not
+in the expected local environment, which could be a problem for variable
+calling</td>
 </tr>
 <tr>
 <td><code>tr</code></td>
 <td>replace, squeeze, and/or delete characters in a string. Beware tr
-works for charaters replacement, not pattern replacement (string). See
+works for characters replacement, not pattern replacement (string). See
 sed for that (example of replacement of <code>~</code> by
 <code>==</code>: <code>echo "a~b" | sed 's/~/==/g'</code>). To remove
-windows carriage returns \r: <code>tr -d '\r' file.txt</code></td>
+windows carriage returns \r: <code>tr -d '\r' &lt; file.txt</code> (tr
+only reads the standard input)</td>
 </tr>
 <tr>
 <td><code>sort</code></td>
@@ -1516,7 +1668,7 @@ sort -k1,1 -k3,3 x # sort the x file according to column 1 (-k1,1 to say that st
 line by line). Example:</p>
 <pre><code>paste file1 file2 &gt; output</code></pre>
 <p><code>grep</code> seek for pattern in a file and return the rows that
-match (grep means <u>G</u>lobal <u>R</u>egulal <u>E</u>xpression search
+match (grep means <u>G</u>lobal <u>R</u>egular <u>E</u>xpression search
 and <u>P</u>rint). Extended pattern globally like in R. See <a
 href="https://en.wikipedia.org/wiki/Regular_expression#POSIX_extended"
 class="uri">https://en.wikipedia.org/wiki/Regular_expression#POSIX_extended</a>
@@ -1524,9 +1676,9 @@ and <a
 href="https://unix.stackexchange.com/questions/37313/how-do-i-grep-for-multiple-patterns-with-pattern-having-a-pipe-character"
 class="uri">https://unix.stackexchange.com/questions/37313/how-do-i-grep-for-multiple-patterns-with-pattern-having-a-pipe-character</a>.
 Example:</p>
-<pre><code>grep -E &#39;liv&#39; file1 # seek for all the liv string in file1 # always use -E (extended) or -P (perl). Otherwise, no + (among other) in BRE (basic regex)
+<pre><code>grep -E &#39;liv&#39; file1 # seek for all the liv string in file1 # always use -E (extended) or -P (perl). Otherwise, + (among others) must be written \+ in BRE (basic regex)
 grep -vE &#39;liv&#39; file1 # -v for everything except
-grep -q &#39;liv&#39; file1 # logical grep as -q is for returning the exit code, with zero exit code mapped to &quot;true&quot; and a non-zero exit code mapped to false (thus, equivalent to grepl from R). Example with if: if grep -Eq &quot;Liv&quot; file1 ; then # does not work without [[]]
+grep -q &#39;liv&#39; file1 # logical grep as -q is for returning the exit code, with zero exit code mapped to &quot;true&quot; and a non-zero exit code mapped to false (thus, equivalent to grepl from R). Example with if (no [[]] needed): if grep -Eq &quot;Liv&quot; file1 ; then
 VAR=&quot;Bonjour Liv. Ca va Liv?&quot; ; echo $VAR | grep -Ebo &#39;Liv&#39; # -b to get the position (starting at 0 !) of the pattern in the string, -o to have only the part of a line matching PATTERN
 VAR=&quot;Bonjour Liv. Ca va Liv?&quot; ; echo $VAR | grep -Ebo &#39;Liv&#39; | sed &#39;s/:.*$//&#39; # to keep only the position</code></pre>
 <div class="wy-table-responsive">
@@ -1538,18 +1690,18 @@ VAR=&quot;Bonjour Liv. Ca va Liv?&quot; ; echo $VAR | grep -Ebo &#39;Liv&#39; | 
 <code>cut -f 2 myfile.txt</code> take only the second column in the file
 having tab separator (default). To specify separator, use -d. Example:
 <code>cut -d \;</code> for semi-colon separator,
-<code>cut -d $'\t'</code> or <code>cut -d '</code></td>
-<td><code>'</code> (use ctrl + v then tab to write it in the console)
-for tab delim. Example: <code>cut -d \  -f 5- myfile.txt</code> keep the
-columns 5 and more (remove columns 1 to 4), space separated. Example:
+<code>cut -d $'\t'</code> or <code>cut -d '&lt;Tab&gt;'</code> (use ctrl
++ v then tab to write the tab in the console) for tab delim. Example:
+<code>cut -d \  -f 5- myfile.txt</code> keep the columns 5 and more
+(remove columns 1 to 4), space separated. Example:
 <code>cut -d, -f-4,6-6,8-10,12-</code> to remove (delete) 5, 7, and 11,
-comma spearated</td>
+comma separated</td>
 </tr>
 <tr>
 <td><code>uniq</code></td>
-<td>report or filter out duplicated lines in a file. For instance,
-<code>uniq -d myfile.txt</code> print the duplicated lines only</td>
-<td></td>
+<td>report or filter out duplicated lines in a file (adjacent lines
+only: sort first). For instance, <code>uniq -d myfile.txt</code> print
+the duplicated lines only</td>
 </tr>
 <tr>
 <td><code>sed</code></td>
@@ -1559,51 +1711,51 @@ string, use echo and tr (see below) or see <code>${}</code>. The base is
 command and g flag for "apply the replacement to all matches to the
 regexp, not just the first". Put the pattern to search between the two
 first slashes, and the replacement pattern between the two last slashes.
-Use -i to modifie the input file, otherwise the result is printed.
-<u>Use double quotes if a variable is used as pattern</u>. See <a
+Use -i to modify the input file, otherwise the result is printed. <u>Use
+double quotes if a variable is used as pattern</u>. See <a
 href="https://www.gnu.org/software/sed/manual/sed.html"
 class="uri">https://www.gnu.org/software/sed/manual/sed.html</a></td>
-<td></td>
 </tr>
 </tbody>
 </table>
 </div>
 <blockquote>
 <p><a
-href="http://unix.stackexchange.com/questions/69112/how-can-i-use-variables-when-doing-a-sed"
-class="uri">http://unix.stackexchange.com/questions/69112/how-can-i-use-variables-when-doing-a-sed</a></p>
+href="https://unix.stackexchange.com/questions/69112/how-can-i-use-variables-when-doing-a-sed"
+class="uri">https://unix.stackexchange.com/questions/69112/how-can-i-use-variables-when-doing-a-sed</a></p>
 <p>Examples:</p>
 </blockquote>
 <pre><code>sed -e &#39;s/\r//g&#39; # remove the windows carriage return
-sed -i &#39;s/ /./g&#39; x # each space replaced by a dot in all the x file containing character strings, -i to assign the modification into x. Can be written sed -i &#39;s/[[:space:]]/./g&#39; x. Beware: for [[:space:]], sed -E might need to be written, for extended regular expression
+sed -i &#39;s/ /./g&#39; x # each space replaced by a dot in all the x file containing character strings, -i to assign the modification into x. Can be written sed -i &#39;s/[[:space:]]/./g&#39; x. [[:space:]] (space or tab) also works without -E (extended regular expression)
 sed &#39;s/ /./g&#39; x &gt; y # same except that the result is assign into y
 sed &#39;s/ \{1,\}/,/g&#39; x # the same except that each group of several consecutive spaces are replaced by a comma
 sed &#39;s/\//./g ; s/ADP=//g&#39; x # replace the special character / (written \/)
 sed &#39;s/ /./g ; s/ADP=//g&#39; x # 2 patterns modifed: space and ADP=
 sed -i &#39;1d&#39; x # remove/delete first line of a file
-sed &#39;/^N*$/d&#39; file1 # remove/delete lines (rows) that are exclusively made of N
-sed &#39;/^#C/{q}&#39; file1 # print all the lines starting by #
+sed &#39;/^N*$/d&#39; file1 # remove/delete lines (rows) that are exclusively made of N (and the empty lines)
+sed &#39;/^#C/{q}&#39; file1 # print the lines up to the first one starting by #C (e.g. the header of a VCF, up to #CHROM). To print all the lines starting by #: sed -n &#39;/^#/p&#39; file1
 sed -n 1p x # print first line (header for instance) of a file (equivalent to head -1 x)
 sed -i &quot;1 s/^/$(echo -e $y)\n/&quot; x # to add a first line (indicated by 1) which is represented by $(echo -e $y). BEWARE: use double &quot; to interpret the variables. Otherwise, sed add literally $(echo -e $y) at the beginning of the file
 sed -i &#39;1 s/a/bc/g&#39; x # to replace all the a by bc in the first line
 sed &#39;s/.*//&#39; x # to replace every character by nothing: dot means any character and * means any number of times so the g flag is not necessary here
-sed &#39;s/[[:space:]]\+/\ /g&#39; x # to replace every block of consecutive white separtor by a single space. \+ is the metacharacter of at least one. Beware: /[[:space:]]*/ or / */ replace 0 or more white separator in sed, but 1 or more in grep. Use \  for space instead of white separator
+sed &#39;s/[[:space:]]\+/\ /g&#39; x # to replace every block of consecutive white separtor by a single space. \+ is the metacharacter of at least one. Beware: /[[:space:]]*/ or / */ also match 0 white separator (echo &quot;a  b&quot; | sed &#39;s/ */_/g&#39; gives _a_b_; grep -o only displays the non-empty matches). Use \  for space instead of white separator
 sed &quot;s/$var/a/g&quot; x # use double quotes for variable. No / must be present in $var, otherwise see next
 sed &quot;s|$var|a|g&quot; x # when / in the $var variable, change separator with one not present in $var
 sed -r &#39;s/(^[1-9]\t)/0\1/&#39; x &gt; y # replace the content of a case in the x table by something else. -r to declare &quot;extended regexp&quot; and to be able to use it. (^[1-9]\t) is the expression to replace. Means everything between the beginning of the line (^) and a tabulation (\t) that is 1 or 2 or ... 9. The parentheses are added for the replacement. In the replacement section, 0\1 means take the first regexp between parentheses that match and add a zero before. Finally, save that in the y file
 sed -i -r &#39;s/^X\t/23\t/&#39; $OUTPUT # idem previous line but replace X by 23. In that case, no parenthese needed, but tabulation must be signaled after 23
 var1=&quot;_._&quot; ; var2=$(echo &quot;a b c&quot; | sed &quot;s/ /$var1/g&quot;) ; echo $var2
-sed &#39;1140063q;d&#39; file1 # display/extract the line 1140063 of the file1 file, then quit (q) then print (d). With variable, use double quotes: sed &quot;${VAR1}q;d&quot; file1</code></pre>
+sed &#39;1140063q;d&#39; file1 # display/extract the line 1140063 of the file1 file: q prints the line 1140063 and quits, d deletes (does not print) the previous lines. With variable, use double quotes: sed &quot;${VAR1}q;d&quot; file1</code></pre>
 <blockquote>
 <p>To remove lines with a pattern:</p>
 </blockquote>
-<pre><code>sed -i -r &quot;/(^na\tna\tmin.*)|(^na\tna\tmax.*)/d&quot; file.txt #remove lines taht start by &quot;na   na  min&quot; or &quot;na na  max&quot;</code></pre>
+<pre><code>sed -i -r &quot;/(^na\tna\tmin.*)|(^na\tna\tmax.*)/d&quot; file.txt # remove lines that start by &quot;na  na  min&quot; or &quot;na na  max&quot;</code></pre>
 <div class="wy-table-responsive">
 <table>
 <tbody>
 <tr>
 <td><code>history</code></td>
-<td>display the instruction history. See also the history section</td>
+<td>display the instruction history. See also
+<code>history | grep x</code> in the Bash tricks section</td>
 </tr>
 <tr>
 <td><code>find</code></td>
@@ -1614,14 +1766,13 @@ relative path: <code>find . -type f</code></td>
 </tr>
 <tr>
 <td><code>tee</code></td>
-<td>output all what is diplayed in the console in a file, when a .sh job
-is executed. Use for instance
+<td>output all what is displayed in the console in a file, when a .sh
+job is executed. Use for instance
 <code>sh process_Merlin_gael.sh | tee log.txt</code>. Use -a to append.
-See <a
-href="https://www.hostinger.fr/tutoriels/commande-tee-linux-avec-exemples"
-class="uri">https://www.hostinger.fr/tutoriels/commande-tee-linux-avec-exemples</a>.
+See <a href="https://www.hostinger.com/fr/tutoriels/commande-tee-linux/"
+class="uri">https://www.hostinger.com/fr/tutoriels/commande-tee-linux/</a>.
 Warning: <code>sh process_Merlin_gael.sh |&amp; tee log.txt</code> pipes
-standard and error output -&gt; errors occuring inside
+standard and error output -&gt; errors occurring inside
 <code>process_Merlin_gael.sh</code> do not stop the execution anymore.
 Warning: <code>sh process_Merlin_gael.sh | tee log.txt</code>. can
 behave so that subprocess with errors in
@@ -1630,15 +1781,16 @@ because of the pipe. See <a
 href="https://stackoverflow.com/questions/73352910/why-does-exit-not-exit-my-script-when-i-pipe-it-to-tee"
 class="uri">https://stackoverflow.com/questions/73352910/why-does-exit-not-exit-my-script-when-i-pipe-it-to-tee</a>
 and see "|" above. Use
-<code>sh process_Merlin_gael.sh &gt; &gt;(tee log.txt)</code>
-instead</td>
+<code>sh process_Merlin_gael.sh &gt; &gt;(tee log.txt)</code> instead
+(or <code>set -o pipefail</code>)</td>
 </tr>
 <tr>
 <td><code>tree</code></td>
 <td>useful alias that displays the arborescence from the current
 location. Copy-paste
 <code>alias tree="find . -print | sed -e 's;[^/]*/;|--;g;s;____|; |;g'".</code>
-See also .profile in protocol 94 to install the tree command</td>
+See also .profile in protocol 94 to install the tree command (on Ubuntu:
+<code>sudo apt install tree</code>)</td>
 </tr>
 <tr>
 <td><code>mv</code></td>
@@ -1648,14 +1800,17 @@ See also .profile in protocol 94 to install the tree command</td>
 </tr>
 <tr>
 <td><code>rename</code></td>
-<td>rename a single file. Cannot work with * to indicate multiple files.
-Example: <code>rename 's/-/_/' file-1.txt</code></td>
+<td>rename files with a perl regex (perl rename:
+<code>sudo apt install rename</code> on Ubuntu). Works with several
+files: <code>rename 's/-/_/' *.txt</code> (<code>-n</code> to only
+display the result). Example:
+<code>rename 's/-/_/' file-1.txt</code></td>
 </tr>
 <tr>
 <td><code>pushd .</code></td>
 <td>(push directory) record the path of the current location and put it
 into a stack. Very cool when we are working in two distant locations.
-Elements of this stack can be recover from the last entered element,
+Elements of this stack can be recovered from the last entered element,
 using <code>popd</code> and also from the first entered element.</td>
 </tr>
 <tr>
@@ -1670,7 +1825,7 @@ stack).</td>
 </tr>
 <tr>
 <td><code>awk</code></td>
-<td>Find and Replace text, or database sort/validate/index. The syntaxe
+<td>Find and Replace text, or database sort/validate/index. The syntax
 is <code>awk ' ' file</code>. Everything between the apostrophes is the
 program to execute.</td>
 </tr>
@@ -1686,9 +1841,9 @@ class="uri">https://stackoverflow.com/questions/18946689/why-does-awk-refuse-to-
 href="https://www.gnu.org/software/gawk/manual/html_node/String-Functions.html"
 class="uri">https://www.gnu.org/software/gawk/manual/html_node/String-Functions.html</a>
 and for printf in awk, see <a
-href="http://www.linuxnix.com/awk-scripting-8-awk-printf-statements-examples/"
-class="uri">http://www.linuxnix.com/awk-scripting-8-awk-printf-statements-examples/</a>).
-For special variables of awk, like:</p>
+href="https://web.archive.org/web/20260315025529/https://www.linuxnix.com/awk-scripting-8-awk-printf-statements-examples/"
+class="uri">https://web.archive.org/web/20260315025529/https://www.linuxnix.com/awk-scripting-8-awk-printf-statements-examples/</a>
+(archived page)). For special variables of awk, like:</p>
 <p>FS (Input Field Separator, ie, columns separator)</p>
 <p>OFS (Output Field Separator, default: single space character)</p>
 <p>RS (Input Record Separator, step by step separator, line by default,
@@ -1698,26 +1853,28 @@ a record being a line)</p>
 <code>if(NR==1)</code> means "if it is the first line" . Warning: if
 several files, NR will go up to the total number of lines of all
 files)</p>
-<p>FN (Number of Fields in a record, ie, number of columns)</p>
+<p>NF (Number of Fields in a record, ie, number of columns)</p>
 <p>FILENAME (File Name)</p>
 <p>FNR (Number of Records in the current File Name being processed. For
 instance <code>if(FNR==1)</code> means "if it is the first line in the
 current file". Warning: if several files, FNR will reset when starting
 the new file)</p>
 <p>see <a
-href="http://www.thegeekstuff.com/2010/01/8-powerful-awk-built-in-variables-fs-ofs-rs-ors-nr-nf-filename-fnr/?ref=binfind.com/web"
-class="uri">http://www.thegeekstuff.com/2010/01/8-powerful-awk-built-in-variables-fs-ofs-rs-ors-nr-nf-filename-fnr/?ref=binfind.com/web</a>.</p>
+href="https://www.thegeekstuff.com/2010/01/8-powerful-awk-built-in-variables-fs-ofs-rs-ors-nr-nf-filename-fnr/?ref=binfind.com/web"
+class="uri">https://www.thegeekstuff.com/2010/01/8-powerful-awk-built-in-variables-fs-ofs-rs-ors-nr-nf-filename-fnr/?ref=binfind.com/web</a>.</p>
 <p>Variables and functions in awk: <a
 href="https://www.shortcutfoo.com/app/dojos/awk/cheatsheet"
 class="uri">https://www.shortcutfoo.com/app/dojos/awk/cheatsheet</a></p>
 <p>General rules:</p>
-<p>awk scan each line of a file, whatever happens. First line is 0</p>
+<p>awk scan each line of a file, whatever happens. First line is
+NR==1</p>
 <p>By default, awk print the whole line, i.e., <code>print $0</code></p>
 <p>The structure is <code>condition{instruction}</code></p>
 <p>But <code>{instruction}</code> alone means that the instruction will
 be applied for all lines</p>
 <p>But <code>condition</code> alone means that <code>print $0</code>
-will be applied for all <code>TRUE (1), false is 0</code></p>
+will be applied for all the lines where the condition is true (non-zero;
+false is 0)</p>
 <p>The program is divided into <code>//{}</code>. And in fact divided
 into <code>BEGIN{} //{} //{} ... END{}</code> Between the slash is the
 regular expression (pattern, see <a
@@ -1727,18 +1884,18 @@ to identify (optional, can be replaced by a condition which is not
 between //) and between the braces is the action to apply. The command
 works per line, called "record", in arrays or matrices, with $0 meaning
 the full line, $1 the first element, called "field", $2 the second
-element, etc. -F to specify the separator field (default tabulation),
-with the separator between apostrophe.</p>
+element, etc. -F to specify the separator field (default: any run of
+spaces and tabs), with the separator between apostrophe.</p>
 <p>Beware: as said above, there are implicit executions. For instance,
 nothing in awk means print $0. Another example:
 <code>{if($2 in a){print $0}}</code> can be written
-<code>$2 in a.</code></p>
+<code>$2 in a</code>.</p>
 <p>Beware: by default, awk does not like CR (carriage return at the end
 of line). Check files first with <code>cat -A</code> and remove with
 <code>tr -d '\r'</code> or <code>sed -e 's/\r//g'</code></p>
 <p>To deal with single and double quotes:
-'<code>awk '"'"'print $0'"'"' file' # see below</code></p>
-<p>Or '<code>awk '\''print $0'\'' file'</code>. <a
+<code>'awk '"'"'{print $0}'"'"' file'</code> (see below)</p>
+<p>Or <code>'awk '\''{print $0}'\'' file'</code>. <a
 href="https://www.gnu.org/software/gawk/manual/gawk.html#Quoting"
 class="uri">https://www.gnu.org/software/gawk/manual/gawk.html#Quoting</a></p>
 <p><a
@@ -1758,19 +1915,19 @@ of () escape: <code>awk '! /eval\(ee\)/{print $0}'</code></p>
 </blockquote>
 <pre><code>awk &#39;{print $2}&#39; G75T01_chr1_Q20.sam # print the second column of a sam file. Or samtools view G75T01_test.bam | awk &#39;{print $2}&#39;
 awk &#39;$0 ~ /^(N*)$/ {print $0}&#39; G75T01_chr1_Q20.sam # print the lines/rows that are made of N only. Can be simplify as this: awk &#39;/^(N*)$/ {print $0}&#39; G75T01_chr1_Q20.sam. Not advised to remove the ()
-awk &#39;$0 ~ !/^(N*)$/ {print $0}&#39; G75T01_chr1_Q20.sam # remove/delete lines/rows that are made of N only. Can be simplify as this: awk &#39;!/^(N*)$/ {print $0}&#39; G75T01_chr1_Q20.sam. Not advised to remove the ()
+awk &#39;$0 !~ /^(N*)$/ {print $0}&#39; G75T01_chr1_Q20.sam # remove/delete lines/rows that are made of N only. Not $0 ~ !/^(N*)$/, which tests if $0 contains 0 or 1. Can be simplify as this: awk &#39;!/^(N*)$/ {print $0}&#39; G75T01_chr1_Q20.sam. Not advised to remove the ()
 awk &#39;$0 ~ /^N*$/ {print $0}&#39; G75T01_chr1_Q20.sam # print the lines/rows that are made of N only
 awk &#39;$0 ~ /^N*$/ {print $0 ; exit}&#39; G75T01_chr1_Q20.sam # print the lines/rows that are made of N only and stop (exit, end) after that
-awk -F &#39;\t&#39; &#39;BEGIN{OFS=&quot;&quot;} {print $1}&#39; x &gt; y # recover first column of the x file and save it into y file. BEGIN{OFS=&quot;&quot;} garantees no output file separator (OFS)
+awk -F &#39;\t&#39; &#39;BEGIN{OFS=&quot;&quot;} {print $1}&#39; x &gt; y # recover first column of the x file and save it into y file. BEGIN{OFS=&quot;&quot;} guarantees no output file separator (OFS)
 awk -F &#39;\t&#39; &#39;$5 &gt; 30 {print $0}&#39; G75T01_chr1_Q20.sam # -F &#39;\t&#39; to specify the tabulation as separator field, $5 &gt; 30 {print $0} is the program (no // because no regular expression used, just a condition), print $0 to output the whole line result
 awk -F &#39;,&#39; &#39;//{if (int($5) &gt; 30){print $0}}&#39; G75T01_chr1_Q20.sam # other way to write it (except that the separator is a comma). // because empty pattern, if (int($5) &gt; 30){print $0} is the action, int($5) to specify that the value in $5 is an integer and not a character string
-awk -F &#39;\t&#39; &#39;$3 ~ /chr3/ {print $0} /^@/ {print $0}&#39; G75T01_chr1_Q20.sam # between the &#39;&#39; is $3 ~ /chr3/ {print $0} /^@/ {print $0} which is made of 2 actions: the first is $3 ~ /chr3/ {print $0}, which test that $3 match (written ~) the regular expression chr3 (written between // because regular expression) and the second that take all the lines starting with @ (^@ written between // because it is a regular expression). Finally, akw takes the lines with chr3 in third column ($3) OR lines starting by @
+awk -F &#39;\t&#39; &#39;$3 ~ /chr3/ {print $0} /^@/ {print $0}&#39; G75T01_chr1_Q20.sam # between the &#39;&#39; is $3 ~ /chr3/ {print $0} /^@/ {print $0} which is made of 2 actions: the first is $3 ~ /chr3/ {print $0}, which test that $3 match (written ~) the regular expression chr3 (written between // because regular expression) and the second that take all the lines starting with @ (^@ written between // because it is a regular expression). Finally, awk takes the lines with chr3 in third column ($3) OR lines starting by @
 awk -F &#39;\t&#39; &#39;$3 ~ /chr[1-3]/ &amp;&amp; $2 &gt; 100 {print $0}&#39; G75T01_chr1_Q20.sam # test that $3 match (written ~) the regular expression chr1, chr2 or chr3 (written between // because regular expression) AND (written &amp;&amp;) test that $2 sup to 100 (not written between // because it is not a regular expression)
 awk -F &#39;\t&#39; -v var1=$i &#39;$3 ~ var1 {print $0}&#39; G75T01_chr1_Q20.sam # awk -v to create the variable var1, which is a local variable of awk, which is used without //. This trick allows to use awk in a loop by testing $i. Of note, between &#39;&#39;, there is no interpretation ,meaning that &#39;$3 ~ $i {print $0}&#39; does not work</code></pre>
 <blockquote>
 <p>To print a range of fields:</p>
 </blockquote>
-<pre><code>awk -v var1=2 -v var2=7 &#39;BEGIN{FS=OFS=&quot;\t&quot;}{for(i=var1;i&lt;=var2;i++){printf &quot;%s%s&quot;, $i, (i&lt;e ? OFS : ORS)}}&#39; file</code></pre>
+<pre><code>awk -v var1=2 -v var2=7 &#39;BEGIN{FS=OFS=&quot;\t&quot;}{for(i=var1;i&lt;=var2;i++){printf &quot;%s%s&quot;, $i, (i&lt;var2 ? OFS : ORS)}}&#39; file</code></pre>
 <blockquote>
 <p>To print into 2 files:</p>
 </blockquote>
@@ -1778,18 +1935,18 @@ awk -F &#39;\t&#39; -v var1=$i &#39;$3 ~ var1 {print $0}&#39; G75T01_chr1_Q20.sa
 <blockquote>
 <p>To print into several files:</p>
 </blockquote>
-<pre><code>awk &#39;BEGIN {FS=&quot;\t&quot;}; {print $2,FS,$3,FS,$4 &gt;&gt; &quot;output_file_&quot;$5} input_file.txt &gt; /dev/null</code></pre>
+<pre><code>awk &#39;BEGIN{FS=OFS=&quot;\t&quot;} {print $2, $3, $4 &gt;&gt; (&quot;output_file_&quot; $5)}&#39; input_file.txt &gt; /dev/null</code></pre>
 <blockquote>
 <p>To print several files into several files:</p>
 </blockquote>
-<pre><code>awk &#39;BEGIN {FS=&quot;\t&quot;}; {print $2,FS,$3,FS,$4 &gt;&gt; &quot;output_file_&quot;$5} *.txt &gt; /dev/null</code></pre>
+<pre><code>awk &#39;BEGIN{FS=OFS=&quot;\t&quot;} {print $2, $3, $4 &gt;&gt; (&quot;output_file_&quot; $5)}&#39; *.txt &gt; /dev/null</code></pre>
 <blockquote>
 <p>To split a variable and store in an array:</p>
 </blockquote>
 <pre><code>VAR1=&quot;CHROM POS ID REF ALT QUAL FILTER INFO FORMAT&quot;
 awk -v header=&quot;$VAR1&quot; &#39;BEGIN{split(header, array1, &quot; &quot;) ; for (key in array1) {print array1[key]}}&#39;
 # does not work: header=&#39;$VAR1&#39; or header=$VAR1
-# does not work: split(header, array1, &quot;[:space:]&quot;)</code></pre>
+# does not work: split(header, array1, &quot;[:space:]&quot;). Use &quot;[[:space:]]+&quot;</code></pre>
 <blockquote>
 <p>To know the max or min value in column 1 (example with max):</p>
 </blockquote>
@@ -1805,26 +1962,28 @@ awk -v header=&quot;$VAR1&quot; &#39;BEGIN{split(header, array1, &quot; &quot;) 
 <blockquote>
 <p>To keep lines with a pattern in a variable:</p>
 </blockquote>
-<pre><code>TEMPO_IND=&quot;1\|2\|3&quot; # the |OR will be used as a regex
+<pre><code>TEMPO_IND=&quot;1|2|3&quot; # the | (OR) will be used in the regex. Not &quot;1\|2\|3&quot;: mawk reads \| as a plain |
 awk -v var1=$TEMPO_IND &#39;BEGIN{FS=&quot;\t&quot; ; OFS=&quot;\t&quot; ; ORS=&quot;\n&quot;}{if ( $2 ~ &quot;^(&quot; var1 &quot;)$&quot; ) print $0 }&#39; x &gt; y # print the whole line if column is exactly /^(1|2|3)$/</code></pre>
 <blockquote>
 <p>To extract lines with patterns and condition in a loop:</p>
 </blockquote>
 <pre><code>for i in $(seq 0 5) ;  do
-awk -F &#39;\t&#39; -v var1=$i &#39;$1 ~ /chr13/ &amp;&amp; $19 &gt;= var1 {print $0}&#39; $INPUT &gt; $OUTPUT_$i ;
+awk -F &#39;\t&#39; -v var1=$i &#39;$1 ~ /chr13/ &amp;&amp; $19 &gt;= var1 {print $0}&#39; $INPUT &gt; ${OUTPUT}_$i ; # not $OUTPUT_$i, which is the variable OUTPUT_ followed by $i
 done
 # the INPUT file is parsed for the chr13 pattern in the first column ($1) and for the fact that values in column 19 ($19) are &gt;= to var1 which is i. Beware, bash comparison operators, like -ne, -eq, -ge, etc. do not work inside awk</code></pre>
 <blockquote>
 <p>To replace a pattern in a specific column:</p>
 </blockquote>
-<pre><code>awk -F &#39;\t&#39; &#39;BEGIN{OFS=&quot;\t&quot;} {gsub(/:/, &quot;\t&quot;, $50) ; print $0}&#39; G75T01_chr1_Q20.sam # replace colon (:) by a tabulation in column 50 only. Several gsub() can be used, separated by semi colons (;). See https://www.gnu.org/software/gawk/manual/html_node/String-Functions.html. BEGIN{OFS=&quot;\t&quot;} guarantees that the output is tab delimited (OFS is Output File Separator)</code></pre>
+<pre><code>awk -F &#39;\t&#39; &#39;BEGIN{OFS=&quot;\t&quot;} {gsub(/:/, &quot;\t&quot;, $50) ; print $0}&#39; G75T01_chr1_Q20.sam # replace colon (:) by a tabulation in column 50 only. Several gsub() can be used, separated by semi colons (;). See https://www.gnu.org/software/gawk/manual/html_node/String-Functions.html. BEGIN{OFS=&quot;\t&quot;} guarantees that the output is tab delimited (OFS is Output Field Separator)</code></pre>
 <blockquote>
 <p>To replace square brackets or single quote in a specific column:</p>
-<p>See <a href="135-apptainer.html">protocol 135 Nextflow</a>.</p>
+<p>See <a
+href="136-nextflow-dsl1.html#how-to-deal-with-replacement-in-awk">protocol
+136</a> (Nextflow).</p>
 <p>To add the computation of columns (sum and division) into a new
 column:</p>
 </blockquote>
-<pre><code>awk &#39;BEGIN{OFS=&quot;\t&quot;} {printf &quot;%s\t%s\n&quot;, $0,($1+$2)/($1+$2+$3)}&#39; x &gt; y # printf print with a special format. Between double quotes, %s means &quot;print the first argument as string&quot;, then tabulation then &quot;print the second argument as string&quot;. The arguments are defined after the commas, first for $0 (all the line) and second for the computation on specific coulumns of the line</code></pre>
+<pre><code>awk &#39;BEGIN{OFS=&quot;\t&quot;} {printf &quot;%s\t%s\n&quot;, $0,($1+$2)/($1+$2+$3)}&#39; x &gt; y # printf print with a special format. Between double quotes, %s means &quot;print the first argument as string&quot;, then tabulation then &quot;print the second argument as string&quot;. The arguments are defined after the commas, first for $0 (all the line) and second for the computation on specific columns of the line</code></pre>
 <blockquote>
 <p>To add a header, remove column 2 and fuse column 3 and 4:</p>
 </blockquote>
@@ -1832,22 +1991,22 @@ column:</p>
 <blockquote>
 <p>To print multiple columns:</p>
 </blockquote>
-<pre><code>TEMPO_IND=&quot;1\|2\|3&quot; # the |OR will be used as a regex
+<pre><code>TEMPO_IND=&quot;1|2|3&quot; # the | (OR) will be used in the regex. Not &quot;1\|2\|3&quot;: mawk reads \| as a plain |
 awk -v var1=$TEMPO_IND &#39;BEGIN{FS=&quot;\t&quot; ; OFS=&quot;&quot; ; ORS=&quot;&quot;}{if(NR==1){for (j=1; j&lt;=NF; j++){if ($j ~ &quot;^(&quot; var1 &quot;)_Call$&quot; ) {col_nb[j] = j ; print $j&quot;\t&quot; }} print &quot;\n&quot; }} {if(NR&gt;1){for (j=1; j&lt;=NF; j++){if (j==col_nb[j]) {print $j&quot;\t&quot;}} print &quot;\n&quot; }}&#39; x &gt; y</code></pre>
 <blockquote>
 <p>To print multiple columns and add columns with 0:</p>
 </blockquote>
-<pre><code>awk &#39;BEGIN{OFS=&quot;&quot; ; ORS=&quot;&quot;} {print $1&quot;\t&quot;$2&quot;\t0\t0\t0\t0\n&quot;}&#39; FinalReport_lifted.lgen &gt; FinalReport_lifted.fam # OFS=&quot;&quot; ; ORS=&quot;&quot; inactivate the outup file separator and line end</code></pre>
+<pre><code>awk &#39;BEGIN{OFS=&quot;&quot; ; ORS=&quot;&quot;} {print $1&quot;\t&quot;$2&quot;\t0\t0\t0\t0\n&quot;}&#39; FinalReport_lifted.lgen &gt; FinalReport_lifted.fam # OFS=&quot;&quot; ; ORS=&quot;&quot; inactivate the output file separator and line end</code></pre>
 <blockquote>
 <p>To escape a single quote or \n (line end):</p>
 </blockquote>
 <pre><code>see https://stackoverflow.com/questions/1250079/how-to-escape-single-quotes-within-single-quoted-strings
 echo -e &#39;#!/bin/sh\nawk &#39;&quot;&#39;&quot;&#39;BEGIN{FS=&quot;\t&quot; ; OFS=&quot;&quot; ; ORS=&quot;&quot;}{for ( j=1; j&lt;=NF; ++j ) {if ( j ~ /^[1-7]$/ ) print $j&quot;\t&quot; } print &quot;\\n&quot; }&#39;&quot;&#39;&quot;&#39; test_file &gt; chrX_freq_file&#39; &gt; testX_job.sh # the &#39;&quot;&#39;&quot;&#39; string escapes &#39; and \\n escape \n (this has to be escaped because of echo -e
-testX_job.sh</code></pre>
+sh testX_job.sh</code></pre>
 <blockquote>
-<p>To print a line except if character present in a colum:</p>
+<p>To print a line except if character present in a column:</p>
 </blockquote>
-<pre><code>awk &#39;BEGIN{FS=&quot;\t&quot; ; OFS=&quot;&quot; ; ORS=&quot;&quot;} { if ($3 != &quot;.&quot; &amp;&amp; $4 !~ /^.*[,].*$/) {for ( j=1; j&lt;=NF; ++j ) {if ( j ~ /^[1-7]$/ || $j ~ /AF_NFE=/ ) print $j&quot;\t&quot; } print &quot;\n&quot; }}&#39; # check if column 3 not made of a single dot, and column 4 and 5 not containing a comma . If the case, then print the 1-7 columns, then the column that contain AF_NFE=
+<pre><code>awk &#39;BEGIN{FS=&quot;\t&quot; ; OFS=&quot;&quot; ; ORS=&quot;&quot;} { if ($3 != &quot;.&quot; &amp;&amp; $4 !~ /^.*[,].*$/) {for ( j=1; j&lt;=NF; ++j ) {if ( j ~ /^[1-7]$/ || $j ~ /AF_NFE=/ ) print $j&quot;\t&quot; } print &quot;\n&quot; }}&#39; # check if column 3 not made of a single dot, and column 4 not containing a comma. If the case, then print the 1-7 columns, then the column that contain AF_NFE=
 # BEWARE: $3 != &quot;.&quot; can be written $3 !~ /^\.$/
 # BEWARE: $3 != &quot;.&quot; &amp;&amp; $4 !~ /^.*[,].*$/ can be written ! ($3 == &quot;.&quot; || $4 ~ /^.*[,].*$/)</code></pre>
 <blockquote>
@@ -1861,17 +2020,18 @@ files) and print the lines of file 2 if element also present in file 1
 # a[$1] take $1 in file 1 and put it as a key in array a (key is like name in R of a data frame column or compartment list)
 # Normally, awk scan the first file, then the second. In this command:
 # awk &#39;NR==FNR{a[$1]}&#39; file1 file2  NR==FNR prevents the scan of file2 (see echo -e &quot;a\nb\nc&quot; &gt; file1 ; echo -e &quot;d\ne&quot; &gt; file2 ; awk &#39;{print FILENAME, NR, FNR, $0}&#39; file1 file2). Thus only file1 is used to fill a
-# awk &#39;NR==FNR{a[$1] ; next}&#39; file1 file2   next is important to to go to the next line of file1 and repeat the process
+# awk &#39;NR==FNR{a[$1] ; next}&#39; file1 file2   next is important to go to the next line of file1 and repeat the process
 # if($3 in a){print $0} print file 2 line when $3 of file 2 is anywhere in a
 # Beware, {if(FNR==NR){a[$1] ; next}} can be written FNR==NR{a[$1] ; next}
 # Beware, {if($3 in a){print $0}} can be written ($3 in a){print $0}
 # see also tricks below</code></pre>
 <blockquote>
-<p>else if and else command in awk:</p>
+<p>else if and else command in awk: <a
+href="https://www.thegeekstuff.com/2010/02/awk-conditional-statements/"
+class="uri">https://www.thegeekstuff.com/2010/02/awk-conditional-statements/</a></p>
 </blockquote>
-<pre><code>https://www.thegeekstuff.com/2010/02/awk-conditional-statements</code></pre>
-<p><code>vi</code> text editor. <a href="http://ss64.com/vi.html"
-class="uri">http://ss64.com/vi.html</a>.</p>
+<p><code>vi</code> text editor. <a href="https://ss64.com/vi.html"
+class="uri">https://ss64.com/vi.html</a>.</p>
 <blockquote>
 <div class="wy-table-responsive">
 <table>
@@ -1887,7 +2047,7 @@ class="uri">http://ss64.com/vi.html</a>.</p>
 </tbody>
 </table>
 </div>
-<p>ESC to swith toward command mode. Then type : to have the ability to
+<p>ESC to switch toward command mode. Then type : to have the ability to
 write commands.</p>
 <div class="wy-table-responsive">
 <table>
@@ -1898,7 +2058,7 @@ write commands.</p>
 </tr>
 <tr>
 <td>:q</td>
-<td>quite</td>
+<td>quit</td>
 </tr>
 <tr>
 <td>:wq</td>
@@ -1919,7 +2079,7 @@ loading="lazy" /></p>
 <tbody>
 <tr>
 <td><code>(())</code></td>
-<td>simple calcul. For instance <code>echo $((7+4))</code></td>
+<td>integer calculation. For instance <code>echo $((7+4))</code></td>
 </tr>
 <tr>
 <td><code>[[]]</code></td>
@@ -1931,16 +2091,18 @@ each compared element. Example: <code>[[ "$y" == "fastq" ]]</code> or
 <code>[[ $y == fastq ]]</code>. Another example:
 <code>x=1; if [[ $x == "1" ]] ; then echo "ok" ; else echo "no"; fi # remove or add quotes in x=1 and $x == "1".</code>
 Warning: <code>x=""</code> is equivalent to empty. Example:
-<code>x="" ; if [[ ! -z $x ]] ; then echo "empty" ; else echo "nonempty" ;  fi</code>.
+<code>x="" ; if [[ -z $x ]] ; then echo "empty" ; else echo "nonempty" ;  fi</code>.
 Use: <code>!</code> for opposite. Example:
-<code>if [[ ! -z $x ]]</code>. Warning: wildcard cannot work with
-<code>[[]]</code>, as there is no expansion.</td>
+<code>if [[ ! -z $x ]]</code>. Warning: no file name expansion
+(wildcard) inside <code>[[]]</code>: <code>[[ -f *.txt ]]</code> tests a
+file literally named *.txt. But the right side of <code>==</code> is a
+pattern: <code>[[ $x == *.txt ]]</code>.</td>
 </tr>
 <tr>
 <td><code>[]</code></td>
 <td>Specify a comparison. See section <a
-href="#comparison">Comparison</a>. Warning: <code>[]</code> doe not like
-<code>=~</code>:
+href="#comparison">Comparison</a>. Warning: <code>[]</code> does not
+support <code>=~</code>:
 <code>y="fastq"; if [ "$y" =~ "fastq" ]; then echo "x"; fi</code>
 generates an error, which is not the case with <code>[[]]</code>.
 Warning: use quotes with <code>[]</code>, except if wildcard is used.
@@ -1957,10 +2119,11 @@ Example: <code>y="fastq"; if [[ $y =~ fastq ]]; then echo "x"; fi</code>
 gives <code>x</code>, <code>[[ $y =~ fas ]]</code> gives also
 <code>x</code> but <code>[[ $y =~ o ]]</code> or
 <code>[[ $y =~ FAStq ]]</code> or <code>[[ $y =~ saf ]]</code> gives
-nothing (false). Beware: never use double quotes after <code>=~</code>
-except if " is part of what as to be detected. For instance,
-<code>[[ $y =~ "^a$" ]]</code> will recognize this pattern
-<code>"^a$"</code> and the regex will not be applied</td>
+nothing (false). Beware: never use double quotes after <code>=~</code>:
+the quoted part is taken as a literal string, not as a regex. For
+instance, <code>[[ $y =~ "^a$" ]]</code> looks for the string
+<code>^a$</code> in <code>$y</code>. To store a regex, use a variable
+without quotes: <code>re='^a$' ; [[ $y =~ $re ]]</code></td>
 </tr>
 <tr>
 <td><code>set -e</code></td>
@@ -1968,7 +2131,7 @@ except if " is part of what as to be detected. For instance,
 $?. Use <code>set -ex</code> to have the blocking line. It is important
 to know that each instruction executed send a result in $? Either 0
 (true) or something else (different from 0). Beware: Cygwin seems to
-unlike it during a copy-paste. In fact, <code>set -e</code> is usefull
+dislike it during a copy-paste. In fact, <code>set -e</code> is useful
 when sourcing or calling a file script (.sh)</td>
 </tr>
 <tr>
@@ -1989,20 +2152,19 @@ when sourcing or calling a file script (.sh)</td>
 <blockquote>
 <p>Comma separator of thousands:</p>
 </blockquote>
-<pre><code>LC_NUMERIC=&quot;en_US.UTF-8&quot; # printf does not work with some locales
+<pre><code>LC_NUMERIC=&quot;en_US.UTF-8&quot; # printf does not work with some locales (the locale must be installed: see locale -a)
 printf &quot;%&#39;d\n&quot; 1234567 # \n to have a end of line after the printing</code></pre>
 <h2 id="bash-tricks"><span class="header-section-number">30</span> Bash
 tricks<a class="headerlink" href="#bash-tricks" title="Link to this heading"></a></h2>
 <h3 id="global"><span class="header-section-number">30.1</span>
 Global<a class="headerlink" href="#global" title="Link to this heading"></a></h3>
-<p>An instruction in bash is a standard input (entrée standard, may be
-value 0 for the position), a standard output (sortie standard, value 1)
-and an error output (value 2). See <a
-href="http://tldp.org/HOWTO/Bash-Prog-Intro-HOWTO-3.html"
-class="uri">http://tldp.org/HOWTO/Bash-Prog-Intro-HOWTO-3.html</a>. See
+<p>A command in bash has a standard input (stdin, file descriptor 0), a
+standard output (stdout, 1) and an error output (stderr, 2). See <a
+href="https://tldp.org/HOWTO/Bash-Prog-Intro-HOWTO-3.html"
+class="uri">https://tldp.org/HOWTO/Bash-Prog-Intro-HOWTO-3.html</a>. See
 <a
-href="http://unix.stackexchange.com/questions/16357/usage-of-dash-in-place-of-a-filename"
-class="uri">http://unix.stackexchange.com/questions/16357/usage-of-dash-in-place-of-a-filename</a>
+href="https://unix.stackexchange.com/questions/16357/usage-of-dash-in-place-of-a-filename"
+class="uri">https://unix.stackexchange.com/questions/16357/usage-of-dash-in-place-of-a-filename</a>
 for the dash use.</p>
 <p>When using <code>man</code> or <code>less</code> commands, write
 <code>/-h</code> to find all the -h strings in the page, then
@@ -2033,8 +2195,8 @@ variable x. Example <code>x=`man sort`</code></td>
 </tr>
 <tr>
 <td><code>x=("1" "2" "3")</code></td>
-<td>to create an array. Beware <code>echo $a</code> does not display all
-the array but only the first element. Use</td>
+<td>to create an array. Beware <code>echo $x</code> does not display all
+the array but only the first element. Use:</td>
 </tr>
 </tbody>
 </table>
@@ -2051,18 +2213,18 @@ second, etc...</td>
 <tr>
 <td><code>echo ${#x[@]}</code></td>
 <td>number of elements in the array variable x.
-<code>echo ${x[@]}</code> (or sometimes <code>echo $x[@]</code>) print
-all the elements of the array (because of <code>[@]</code> which takes
-everything). <code>{#}</code> gives the length. For the number of
-character in the string variable x: <code>echo ${#x}</code>. For the
-number of lines of a file:
+<code>echo ${x[@]}</code> prints all the elements of the array (because
+of <code>[@]</code> which takes everything; <code>echo $x[@]</code>
+gives the first element followed by [@]). <code>{#}</code> gives the
+length. For the number of character in the string variable x:
+<code>echo ${#x}</code>. For the number of lines of a file:
 <code>length=`cat BAM/G75T01/TMP_BAM/test_order | wc -l`</code></td>
 </tr>
 <tr>
 <td><code>echo ${x[-1]}</code></td>
-<td>gives the first last element of an array, <code>${x[-2]}</code>
-gives the seconf last, etc... Warning: works only for bash v4.2 and
-later. Before, use: <code>echo ${x[${#x[@]}-1]}</code></td>
+<td>gives the last element of an array, <code>${x[-2]}</code> gives the
+second last, etc... Warning: works only for bash v4.2 and later. Before,
+use: <code>echo ${x[${#x[@]}-1]}</code></td>
 </tr>
 <tr>
 <td><code>y=( ${x[@]} )</code></td>
@@ -2081,17 +2243,21 @@ later. Before, use: <code>echo ${x[${#x[@]}-1]}</code></td>
 <tbody>
 <tr>
 <td><code>declare -p x 2&gt; /dev/null</code></td>
-<td><span class="red">display the created variables in the environement.
-Use</span>
-<code>declare -p x 2&gt; /dev/null | grep 'declare \-a'</code> <span
-class="red">or other grep to filter</span></td>
+<td>display the attributes and the value of the variable x (example:
+<code>declare -a x=([0]="1" [1]="2" [2]="3")</code> for an array),
+nothing if x does not exist. Without name, <code>declare -p</code>
+displays all the variables of the environment: use
+<code>declare -p | grep 'declare -a'</code> (arrays only) or other grep
+to filter</td>
 </tr>
 <tr>
 <td><code>declare -a x</code></td>
-<td>display the content of the variable x (string, array, etc.)</td>
+<td>declare x as an indexed array (<code>declare -A x</code> for an
+associative array). Without name, <code>declare -a</code> displays all
+the indexed arrays</td>
 </tr>
 <tr>
-<td><code>dev/null</code></td>
+<td><code>/dev/null</code></td>
 <td>null device typically used for disposing of unwanted output streams
 of a process, or as a convenient empty file for input streams</td>
 </tr>
@@ -2115,9 +2281,10 @@ the <code>\n</code></td>
 <tr>
 <td><code>echo $x | tr " " "\n"</code></td>
 <td>replace space by end of line. Or
-<code>echo $x | tr [:space:] '\n'.</code> Beware:
-<code>x=`echo $x | tr " " "\n"`</code> does not work because the
-assignation does not take the end of line. Beware tr works for charaters
+<code>echo $x | tr '[:space:]' '\n'</code> (quote [:space:], otherwise
+it is a wildcard). Beware: after <code>x=`echo $x | tr " " "\n"`</code>,
+x contains the ends of line but <code>echo $x</code> displays them as
+spaces: use <code>echo "$x"</code>. Beware tr works for characters
 replacement, not pattern replacement (string). See sed for that.</td>
 </tr>
 <tr>
@@ -2131,9 +2298,10 @@ replacement, not pattern replacement (string). See sed for that.</td>
 stdout. However, it will actually be interpreted as "redirect stderr to
 a file named 1". <code>&amp;</code> indicates that what follows is a
 file descriptor and not a filename. So the construct becomes:
-<code>2&gt;&amp;1</code>. Put an espace after the command and the
-arguments. Example <code>sort -c $x 2&gt;&amp;1 | echo</code> test if
-the values of x are sorted and fusion the two outputs</td>
+<code>2&gt;&amp;1</code>. Put a space after the command and the
+arguments. Example <code>sort -c x 2&gt;&amp;1 | less</code> tests if
+the x file is sorted and sends the two outputs to less (not
+<code>| echo</code>, which does not read the standard input)</td>
 </tr>
 <tr>
 <td><code>arr=($x)</code></td>
@@ -2141,8 +2309,8 @@ the values of x are sorted and fusion the two outputs</td>
 <code>x="1 2 3" ; arr=($x) ; echo $x ; echo ${arr[2]} ; echo ${arr[@]}</code>.
 Beware: bash uses the zero index, ie first case of the array is obtained
 with <code>echo ${arr[0]}</code>. See <a
-href="http://www.tecmint.com/working-with-arrays-in-linux-shell-scripting/"
-class="uri">http://www.tecmint.com/working-with-arrays-in-linux-shell-scripting/</a></td>
+href="https://www.tecmint.com/working-with-arrays-in-linux-shell-scripting/"
+class="uri">https://www.tecmint.com/working-with-arrays-in-linux-shell-scripting/</a></td>
 </tr>
 <tr>
 <td><code>y=("${x[@]}")</code></td>
@@ -2160,8 +2328,9 @@ x)</td>
 <td>Display chr1, chr2, ..., chr25. Use
 <code>for a in "chr"{01..25}; do echo $a; done</code> to display chr01,
 chr02, ..., chr25. Use also <code>"chr"{1..2}{1..9}</code> to create
-chr11 to chr29 and <code>"chr"{1..2} "chr"{4..9}</code> to exclude chr4.
-See tricks below to deal with variable (seek for "..")</td>
+chr11 to chr19 and chr21 to chr29, and
+<code>"chr"{1..2} "chr"{4..9}</code> to exclude chr3. See tricks below
+to deal with variable (seek for "..")</td>
 </tr>
 <tr>
 <td><code>x_wo_path=${x##*/}</code></td>
@@ -2174,15 +2343,18 @@ a path</td>
 </tr>
 <tr>
 <td><code>bash -n script.sh</code></td>
-<td>test error in script without executing it. Can also be written
-<code>sh -n script.sh.</code> See <a
-href="http://stackoverflow.com/questions/171924/how-do-i-check-syntax-in-bash-without-running-the-script"
-class="uri">http://stackoverflow.com/questions/171924/how-do-i-check-syntax-in-bash-without-running-the-script</a></td>
+<td>test error in script without executing it.
+<code>sh -n script.sh</code> checks the POSIX sh syntax instead (bash
+syntax like arrays then gives errors). See <a
+href="https://stackoverflow.com/questions/171924/how-do-i-check-syntax-in-bash-without-running-the-script"
+class="uri">https://stackoverflow.com/questions/171924/how-do-i-check-syntax-in-bash-without-running-the-script</a></td>
 </tr>
 <tr>
 <td><code>echo $?</code></td>
 <td>give the result of the last command. 0, success or true; 1, failure
-or false; 2,</td>
+or false; 2, incorrect use of a builtin or serious trouble (e.g.
+<code>ls</code> of a missing file); 126, command not executable; 127,
+command not found; 128+n, killed by the signal n (130 for Ctrl+C)</td>
 </tr>
 <tr>
 <td><code>[ "a" == "b" ] ; echo $?</code></td>
@@ -2193,19 +2365,19 @@ logical result (0, true; 1, false)</td>
 <td><code>[ "a" == "b" ] &amp;&amp; ([ "c" == "d" ] || [ "c" == "c" ]) ; echo $?</code></td>
 <td>use the () to prioritize the comparisons. Otherwise, bash compare
 from left to right. Here the result is false (1) with the () and true
-(0) without (see the predecence of comparison operators <a
-href="http://unix.stackexchange.com/questions/88850/precedence-of-the-shell-logical-operators"
-class="uri">http://unix.stackexchange.com/questions/88850/precedence-of-the-shell-logical-operators</a>)</td>
+(0) without (see the precedence of comparison operators <a
+href="https://unix.stackexchange.com/questions/88850/precedence-of-the-shell-logical-operators"
+class="uri">https://unix.stackexchange.com/questions/88850/precedence-of-the-shell-logical-operators</a>)</td>
 </tr>
 <tr>
 <td><code>dirname $0</code></td>
 <td>used inside a .sh script to recover the name of the directory where
 the executed script is. Beware: it does not come with the absolute path.
-May be
+Use
 <code>DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" &amp;&amp; pwd )"</code>
-should work. See <a
-href="http://stackoverflow.com/questions/59895/can-a-bash-script-tell-which-directory-it-is-stored-in"
-class="uri">http://stackoverflow.com/questions/59895/can-a-bash-script-tell-which-directory-it-is-stored-in</a></td>
+to get the absolute path. See <a
+href="https://stackoverflow.com/questions/59895/can-a-bash-script-tell-which-directory-it-is-stored-in"
+class="uri">https://stackoverflow.com/questions/59895/can-a-bash-script-tell-which-directory-it-is-stored-in</a></td>
 </tr>
 <tr>
 <td><code>basename $0</code></td>
@@ -2214,7 +2386,7 @@ To recover a file name:
 <code>FILENAME=$(basename -- "${INPUT_DIR_PATH}/${INPUT}")</code>, or
 with wild card and a single unknown file:
 <code>FILENAME=$(basename -- ${INPUT_DIR_PATH}/*.*)</code>. To recover a
-file extention: <code>FILE_EXTENSION="${FILENAME##*.}"</code></td>
+file extension: <code>FILE_EXTENSION="${FILENAME##*.}"</code></td>
 </tr>
 <tr>
 <td><code>function_name () { command1 ; command2 ; }</code></td>
@@ -2226,8 +2398,8 @@ They are global. Use local VAR="caca" to set the variable as local.</td>
 </div>
 <blockquote>
 <p><a
-href="http://www.linuxjournal.com/content/return-values-bash-functions"
-class="uri">http://www.linuxjournal.com/content/return-values-bash-functions</a></p>
+href="https://www.linuxjournal.com/content/return-values-bash-functions"
+class="uri">https://www.linuxjournal.com/content/return-values-bash-functions</a></p>
 </blockquote>
 <div class="wy-table-responsive">
 <table>
@@ -2235,7 +2407,7 @@ class="uri">http://www.linuxjournal.com/content/return-values-bash-functions</a>
 <tr>
 <td><code>${x%.*}</code></td>
 <td>if x contains a character string, start from the right of the
-string, detect the substring on the right of the first dot and remove it
+string, detect the substring on the right of the last dot and remove it
 including the dot. This is equivalent to remove the extension of the
 variable x. The instruction .* is for "match on the period and all
 characters after it". The instruction % is for work on the right side of
@@ -2249,8 +2421,8 @@ array y. Beware: <code>IFS='._' read -r -a y &lt;&lt;&lt; "$x"</code>
 split each time . or _ is met (does not take ._ as a single delimiter).
 Use \ for special characters, like \\ for \). IFS stands for "internal
 field separator". See <a
-href="http://unix.stackexchange.com/questions/184863/what-is-the-meaning-of-ifs-n-in-bash-scripting"
-class="uri">http://unix.stackexchange.com/questions/184863/what-is-the-meaning-of-ifs-n-in-bash-scripting</a>.
+href="https://unix.stackexchange.com/questions/184863/what-is-the-meaning-of-ifs-n-in-bash-scripting"
+class="uri">https://unix.stackexchange.com/questions/184863/what-is-the-meaning-of-ifs-n-in-bash-scripting</a>.
 Use <code>unset IFS</code> to set IFS to the default value of
 space-tab-newline (equivalent of <code>IFS=$' \t\n'</code>). Use
 <code>IFS=</code> turns off field splitting (empty IFS). See <a
@@ -2266,18 +2438,19 @@ length between x and _a, then anything after.</td>
 <td><code>a=/pasteur/homes/gmillot/caca ; b="a" ; echo ${!b}</code></td>
 <td>print the content of a variable a when the name of a is in the
 variable b. Or <code>eval echo \${$b}</code> but less nice. Can be used
-in a loop with a variable contatenated (pasted, assembled, aggregated)
+in a loop with a variable concatenated (pasted, assembled, aggregated)
 to a string, to get the content of this assembled variable</td>
 </tr>
 <tr>
-<td><code>echo '${LOCAL_USER_VAR2[1]}: $(echo "${!LOCAL_USER_VAR2[1]}")'</code></td>
+<td><code>echo "${LOCAL_USER_VAR2[1]}: ${!LOCAL_USER_VAR2[1]}"</code></td>
 <td>print the name of the 2nd case in an array ([1]) and the value of
-the name (which is a variable)</td>
+the name (which is a variable). Double quotes: single quotes prevent the
+expansions</td>
 </tr>
 <tr>
-<td><code>awk -F '\t' -v var1='NR==1{print NF}' 'NF != var1{print NR, $0}' file</code></td>
-<td>print the lines of a data frame that do not have the correct number
-of columns.</td>
+<td><code>awk -F '\t' 'NR==1{n=NF} NF != n{print NR, $0}' file</code></td>
+<td>print the lines of a data frame that do not have the same number of
+columns as the first line.</td>
 </tr>
 </tbody>
 </table>
@@ -2287,17 +2460,16 @@ and to stop (end, exit) after that:</p>
 <pre><code>tempo=$(awk -F &#39;\t&#39; &#39;NR==1{print NF ; exit}&#39; /cygdrive/c/Users/Gael/Desktop/Famille1.txt) ; echo $tempo # recover the number of columns of the first line of a file. NR is the row number (for number of record), NF is the number of columns. $() can be replaced by ``
 awk -F &#39;\t&#39; -v var1=$tempo &#39;NF!=var1{print NR, $0}&#39; /cygdrive/c/Users/Gael/Desktop/Famille1.txt &gt; /cygdrive/c/Users/Gael/Desktop/Famille1_line_errors.txt # print in the file Famille1_line_errors.txt the line number and the whole line of the file Famille1.txt which are different from the tempo value</code></pre>
 <p>To recover data from awk into an array:</p>
-<pre><code># do not add !/^#/, otherwise, cannot find C0011JY
+<pre><code>mapfile -t ARRAY &lt; &lt;(awk -F &#39;\t&#39; &#39;{print $1}&#39; file1) # one array element per line printed by awk
+# do not add !/^#/, otherwise, cannot find C0011JY
 # it is a way to save multiple output from awk -&gt; into array https://stackoverflow.com/questions/29158506/awk-outputs-to-multiple-shell-variables</code></pre>
 <p>How to replace characters in a variable or character string (for a
 file, see sed):</p>
-<p>To recover the lines with a different number of columns in a
-file:</p>
 <pre><code># first example
 var1=$(echo &quot;caca&quot; | sed &#39;s/a/o/g&#39;)
 echo $var1
 
-# second example (inline shell string replacement http://tldp.org/LDP/abs/html/string-manipulation.html)
+# second example (inline shell string replacement https://tldp.org/LDP/abs/html/string-manipulation.html)
 var2=&quot;caca&quot;
 var3=${var2//a/o} # replace all a
 echo $var3
@@ -2310,56 +2482,52 @@ echo $var3
 # third example
 var5=$(echo &quot;caca&quot; | tr &quot;a&quot; &quot;o&quot;) # work with \n but do not work with regex -&gt; use example 1
 echo $var5</code></pre>
-<p><span class="red">To recover all the variables I have created in the
-current environment:</span></p>
-<pre><code>varenv_ini=$(( set -o posix ; set ) | less)
-varenv_ini=($varenv_ini) #convert into array
-echo ${varenv_ini[@]} # display all the arry
-echo ${#varenv_ini[@]} # number of lines
+<p>To recover all the variables I have created in the current
+environment (<code>compgen -v</code> lists the names of all the
+variables, <code>( set -o posix ; set )</code> the variables with their
+values):</p>
+<pre><code>varenv_ini=$(compgen -v | sort) # names of the variables at the start
 caca=1
-varenv=$(( set -o posix ; set ) | less)
-varenv=($varenv) #convert into array
-echo ${varenv[@]} # display all the array
-echo ${#varenv[@]} # number of lines</code></pre>
+comm -13 &lt;(echo &quot;$varenv_ini&quot;) &lt;(compgen -v | sort) # variables created since: caca (and varenv_ini, PIPESTATUS)</code></pre>
 <p>To detect first lines in a file (for instance empty lines or starting
 by #)</p>
 <pre><code>TEMPO_WEIRD_LINE_COUNT=0
 INPUT_FUN=/cygdrive/c/Users/Gael/Desktop/Archive_Guillaume/Famille1/pedfile.pro
-cat &quot;$INPUT_FUN&quot; | while read INPUT_FUN_LINE ; do # read command reads each line
-    if [[ -z &quot;$INPUT_FUN_LINE&quot; || &quot;$INPUT_FUN_LINE&quot; == \#* ]] ; then # count the number of first lines emmpty or starting by # (or &quot;$ARG1_LINE&quot; =~ ^#)
+while read -r INPUT_FUN_LINE ; do # read command reads each line
+    if [[ -z &quot;$INPUT_FUN_LINE&quot; || &quot;$INPUT_FUN_LINE&quot; == \#* ]] ; then # count the number of first lines empty or starting by # (or &quot;$ARG1_LINE&quot; =~ ^#)
         ((TEMPO_WEIRD_LINE_COUNT++))
     else
         break
     fi
-done
+done &lt; &quot;$INPUT_FUN&quot; # not cat &quot;$INPUT_FUN&quot; | while ...: the loop would run in a subshell (see | above) and TEMPO_WEIRD_LINE_COUNT would stay 0
 echo $TEMPO_WEIRD_LINE_COUNT
-cat $INPUT_FILE | head -n $TEMPO_WEIRD_LINE_COUNT</code></pre>
-<p>Interesting code to test extension but more simple way</p>
-<pre><code>            TEST_VAR=1 # false
-            for i in /$REF_GENOME_PATH/*; do
-                IFS=&#39;.&#39; read -ra array_tempo &lt;&lt;&lt; &quot;$i&quot; # see below
-                if [[ ${array_tempo[-1]} =~ .1.bt2|.2.bt2|.3.bt2|.4.bt2|.rev.1.bt2|.rev.2.bt2.|.fa ]] # suffix of files generated by bowtie2-build http://bowtie-bio.sourceforge.net/bowtie2/manual.shtml#the-bowtie2-build-indexer
-                    TEST_VAR=0
-                    unset IFS # security. Set IFS back to default value
-                fi
-            done</code></pre>
+head -n $TEMPO_WEIRD_LINE_COUNT &quot;$INPUT_FUN&quot;</code></pre>
+<p>Interesting code to test the extension of files:</p>
+<pre><code>TEST_VAR=1 # false
+for i in /$REF_GENOME_PATH/*; do
+    IFS=&#39;.&#39; read -ra array_tempo &lt;&lt;&lt; &quot;$i&quot; # see below
+    if [[ ${array_tempo[-1]} =~ ^(bt2|fa)$ ]] ; then # last part (after the last dot) of the files generated by bowtie2-build (.1.bt2, .rev.1.bt2, etc.) https://bowtie-bio.sourceforge.net/bowtie2/manual.shtml#the-bowtie2-build-indexer
+        TEST_VAR=0
+        unset IFS # security. Set IFS back to default value
+    fi
+done</code></pre>
 <p>To cross the content of two files (compare multiple files), or to
 remove lines from a file according to the lines from a second file:</p>
 <p><a
 href="https://stackoverflow.com/questions/4366533/how-to-remove-the-lines-which-appear-on-file-b-from-another-file-a"
 class="uri">https://stackoverflow.com/questions/4366533/how-to-remove-the-lines-which-appear-on-file-b-from-another-file-a</a></p>
-<p>To compare to larges files line per line, and get what is unique in
+<p>To compare two large files line per line, and get what is unique in
 file 1:</p>
 <pre><code>comm -23 &lt;(zcat file1.gz | sort) &lt;(zcat file2.gz | sort) &gt; test.tsv</code></pre>
-<p>See the options</p>
+<p>See <code>comm --help</code> for the options (-1, -2, -3)</p>
 <p>To convert a column into a character string and then to remove lines
 according to line number</p>
 <pre><code># Beware: by default, awk does not like CR (carriage return at the end of line).  remove with tr -d &#39;\r&#39; or sed -e &#39;s/\r//g&#39;
 awk -F &#39;\t&#39; &#39;BEGIN{OFS=&quot;&quot;} {print $1}&#39; ${INPUT_FUN}_lines_removed &gt; ${INPUT_FUN}_lines_removed2 # recover first column
-x=$(awk &#39;$1=$1&#39; ORS=&#39;d;&#39; ${INPUT_FUN}_lines_removed2) # recover the first column of ${INPUT_FUN}_lines_removed and convert into string with  values separated by ;d (necessary for sed -e)
+x=$(awk &#39;$1=$1&#39; ORS=&#39;d;&#39; ${INPUT_FUN}_lines_removed2) # recover the first column of ${INPUT_FUN}_lines_removed and convert into string with values followed by d; (e.g. 5d;9d;, the sed command deleting these lines)
 rm ${INPUT_FUN}_lines_removed2
 sed -e &quot;$x&quot; ${INPUT_FUN} &gt; ${INPUT_FUN}_wo_pattern # https://stackoverflow.com/questions/2112469/delete-specific-line-numbers-from-a-text-file-using-sed
-# do not understand why the 2 following lines do not work to replace the 4 precedent lines
+# the 2 following lines do not work to replace the 4 previous lines: $1=$1 rebuilds the line with OFS=&quot;&quot; (all the columns glued, e.g. 5foobard;) and local only works inside a function. Single line that works: x=$(awk -F &#39;\t&#39; &#39;BEGIN{ORS=&quot;d;&quot;} {print $1}&#39; ${INPUT_FUN}_lines_removed)
 # local x=$(awk -F &#39;\t&#39; &#39;BEGIN{OFS=&quot;&quot;;ORS=&quot;d;&quot;} $1=$1&#39; ${INPUT_FUN}_lines_removed) # recover the first column of ${INPUT_FUN}_lines_removed and convert into string with  values separated by ;d (necessary for sed -e)
 # sed -e &quot;$x&quot; ${INPUT_FUN} &gt; ${INPUT_FUN}_wo_pattern # https://stackoverflow.com/questions/2112469/delete-specific-line-numbers-from-a-text-file-using-sed</code></pre>
 <p>To print specific lines of a file:</p>
@@ -2367,24 +2535,25 @@ sed -e &quot;$x&quot; ${INPUT_FUN} &gt; ${INPUT_FUN}_wo_pattern # https://stacko
 head -1140063 GenedysOmni1_56.lgen | tail -1</code></pre>
 <p>To print some of the columns, depending on regular expressions
 (regex) and taking some columns systematically:</p>
-<pre><code>for i in seq(1 22) &quot;X&quot; ; do
+<pre><code>for i in $(seq 1 22) &quot;X&quot; ; do
 gzip -dc /pasteur/homes/gmillot/dyslexia/storage.googleapis.com/gnomad-public/release/2.0.2/vcf/genomes/gnomad.genomes.r2.0.2.sites.chr${i}.vcf.bgz | sed &#39;s/;/\t/g&#39; | awk &#39;BEGIN{FS=&quot;\t&quot; ; OFS=&quot;&quot; ; ORS=&quot;&quot;} !/^#/{ for ( j=1; j&lt;=NF; ++j ) {if ( j ~ /^[1-7]$/ || $j ~ /HOM_NFE|AC_NFE|AN_NFE|AF_NFE|GC_NFE/ ) print $j&quot;\t&quot; } print &quot;\n&quot; }&#39; &gt; chr${i}_freq_file
 done
 # gzip -dc : unzip the file. -c --stdout --to-stdout, -d --decompress
 # sed to replace the ; by tabulations
 # awk with OFS=&quot;&quot; ; ORS=&quot;&quot;: inactive the OFS and ORS (because special print used at the end
-# !/^#/ to remove the lines starting by # (voir regexp). Regex ecrit entre // et ^ pour say first character of string
+# !/^#/ to remove the lines starting by # (see regexp). Regex written between // and ^ to say first character of the string
 # loop to parse each column of a line
-# j ~ /^[1-7]$/ : if j equal to 1 to 7 exactement (regex)
+# j ~ /^[1-7]$/ : if j equal to 1 to 7 exactly (regex)
 # or $j ~ /HOM_NFE|AC_NFE|AN_NFE|AF_NFE|GC_NFE/ ) : content of column ($j) contain one of these character string
 # Then print $j plus a tab, and after the loop, print end of line</code></pre>
 <p>To assign in a name contained in a variable (see also
 <code>echo ${!b}</code>):</p>
 <pre><code>x=&quot;caca&quot;
 export $x=3
-echo $caca</code></pre>
-<p>To assign in a name contained in a variable (see also
-<code>echo ${!b}</code>):</p>
+echo $caca
+# without exporting caca: printf -v &quot;$x&quot; &#39;%s&#39; 3 or declare &quot;$x=3&quot; (declare -g &quot;$x=3&quot; inside a function)</code></pre>
+<p>To get the value of a variable whose name is contained in a variable
+(see also <code>echo ${!b}</code>):</p>
 <pre><code>caca=1
 x=&quot;caca&quot;
 ARG1=$(echo $x)
@@ -2429,20 +2598,21 @@ sh caca.sh
 rm caca.sh</code></pre>
 <p>To recover the extension of a file name (see also
 little_bash_functions):</p>
-<pre><code># to recover a test the extension of a file name. See https://www.gnu.org/software/bash/manual/html_node/Shell-Parameter-Expansion.html
+<pre><code># to recover and test the extension of a file name. See https://www.gnu.org/software/bash/manual/html_node/Shell-Parameter-Expansion.html
 FILENAME=$(basename -- &quot;${INPUT_DIR_PATH}/${INPUT}&quot;) # recover a file name without path
 FILE_EXTENSION=&quot;${FILENAME##*.}&quot; #  ## means &quot;delete the longest regex starting at the beginning of the tested string&quot;. If nothing, delete nothing. Thus ##*. means delete the longest string finishing by a dot. Use # instead of ## for &quot;delete the shortest regex starting at the beginning of the tested string&quot;
 if [[ ! &quot;${FILE_EXTENSION}&quot; =~ txt ]] ; then
-    echo -e &quot;\n### ERROR ###  PROBLEM WITH THE ${INPUT_DIR_PATH}/${INPUT} FILE: EXTENSION INA THE FILE NAME MUST BE .txt\n&quot;
+    echo -e &quot;\n### ERROR ###  PROBLEM WITH THE ${INPUT_DIR_PATH}/${INPUT} FILE: EXTENSION IN THE FILE NAME MUST BE .txt\n&quot;
     exit 1
 else
-    FILENAME=&quot;${FILENAME%.*}&quot; #  % means &quot;delete the shortest regex starting at the end of the tested string&quot;. If nothing, delete nothing. Thus %.* means delete the shortest string at the end of the string and starting by a dot. Use %% instead of %% for &quot;delete the longest regex starting at the end of the tested string&quot;
+    FILENAME=&quot;${FILENAME%.*}&quot; #  % means &quot;delete the shortest regex starting at the end of the tested string&quot;. If nothing, delete nothing. Thus %.* means delete the shortest string at the end of the string and starting by a dot. Use %% instead of % for &quot;delete the longest regex starting at the end of the tested string&quot;
 fi</code></pre>
 <p>To concatenate strings like {..} but dealing with variables:</p>
-<p>var=4</p>
-<pre><code>echo &quot;caca&quot;{1..$var} # do not work
-echo &quot;caca&quot;$(eval echo {1..$var}) # does not work
-echo $(for((i=1 ; i &lt;= $var ; i++)) ; do echo &quot;caca&quot;$i ; done) # work !!</code></pre>
+<pre><code>var=4
+echo &quot;caca&quot;{1..$var} # does not work: caca{1..4}
+echo &quot;caca&quot;$(eval echo {1..$var}) # does not work: caca1 2 3 4
+eval echo &quot;caca&quot;{1..$var} # works: caca1 caca2 caca3 caca4
+echo $(for((i=1 ; i &lt;= $var ; i++)) ; do echo &quot;caca&quot;$i ; done) # works</code></pre>
 <p>In awk, to deal with the merge of two files (or cross the content of
 two files), using an array:</p>
 <pre><code># Beware: by default, awk does not like CR (carriage return at the end of line).  remove with tr -d &#39;\r&#39; or sed -e &#39;s/\r//g&#39;
@@ -2466,11 +2636,11 @@ awk -F &quot;\t&quot; &#39;{a[$1] = $1; b[$1] = $2 ; print b[$1]&quot;\t&quot;a[
 cat caca3</code></pre>
 <pre><code># Now with two files. print (all the line of caca2) + Print (all the line of caca1 at the end of line of caca 2) when col 2 of caca2 is present in col 1 of caca1:
 awk -F &quot;\t&quot; &#39;{if(FNR==NR){a[$1] = $0; next}} {if($2 in a){print $0&quot;\t&quot;a[$2]}}&#39; caca1 caca2 &gt; caca3
-# between the first {} and blue colors mean columns of caca1, between the second {} and orange colors mean columns of caca2
+# between the first {}, $n are the columns of caca1, between the second {}, the columns of caca2
 # See that the index is used in ($2 in a) for the comparison, not the content of a
 # print $0&quot;\t&quot;a[$2], because we want to print the content of a for index of a == to $2
 cat caca3</code></pre>
-<pre><code># With several columns to print, here print all the line of caca1 when col 2 of caca2 is present in col 1 of caca1 + add the index of a and b used as 2 new columns:
+<pre><code># With several columns to print, here print all the line of caca2 when col 2 of caca2 is present in col 1 of caca1 + add the index of a and b used as 2 new columns:
 awk -F &quot;\t&quot; &#39;{if(FNR==NR){a[$1] = $2; b[$1] = $1 ; next}} {if($2 in a){print $0&quot;\t&quot;a[$2]&quot;\t&quot;b[$2]}}&#39; caca1 caca2 &gt; caca3
 cat caca3
 
@@ -2480,7 +2650,7 @@ cat caca3
 
 awk -F &quot;\t&quot; &#39;{if(FNR==NR){a[$13] = $2 ; b[$13] = $13 ; next}} {if($1 in b){print $0&quot;\t&quot;a[$1]&quot;\t&quot;b[$1]}}&#39; /cygdrive/c/Users/Gael/Desktop/caca3 /cygdrive/z/dyslexia/supp_info_code/Franck_ramus_info/GenedysAll_final_pour_analyses_pheno_sex_fam.txt &gt; /cygdrive/c/Users/Gael/Desktop/caca4</code></pre>
 <p>To work in blocs/groups of lines in a file:</p>
-<pre><code>awk &#39;{lineKind=(NR-1)%4}if(lineKind==0){print $0}&#39; file1 &gt; out.fasta
+<pre><code>awk &#39;{lineKind=(NR-1)%4} lineKind==0{print $0}&#39; file1 &gt; out.fasta
 # Every line is scanned by awk
 # (NR-1)%4 means that for the line NR of the file, compute (NR-1)%4, i.e., take the modulo (integer rest of the division) of (NR-1)/4. Example: if line NR=10, then (10-1)%4=1, because 9/4 = 2 and remains 1. This is a very good way to work in blocks of lines</code></pre>
 <p>To get the n first characters of a string in a file or in a single
@@ -2515,18 +2685,18 @@ Example with .mkv files</p>
   mv &quot;$x&quot; &quot;${x%.*}&quot;
 done</code></pre>
 <p>To reorder columns of a file by groups:</p>
-<pre><code>header_line_nb = 147 # line nb corresponding to the header
+<pre><code>header_line_nb=147 # line nb corresponding to the header (no space around =)
 affected_patients_col_nb=&quot;10 12 14&quot; # column nb
 unaffected_patients_col_nb=&quot;15 16&quot; # column nb
 # the code below will reorder starting with other columns, then affected columns, then unaffected columns
 awk -v line=&quot;$header_line_nb&quot; -v aff=&quot;$affected_patients_col_nb&quot; -v unaff=&quot;$unaffected_patients_col_nb&quot; &#39;
         BEGIN{
             FS=&quot;\\t&quot;
-            split(aff, array1, &quot; &quot;) # aff=&quot;10 12 14&quot; and is added into the array1 array such that index 1 points to 10, index 2 to 12 and index 3 to 14
+            n1=split(aff, array1, &quot; &quot;) # n1 is the number of elements. aff=&quot;10 12 14&quot; and is added into the array1 array such that index 1 points to 10, index 2 to 12 and index 3 to 14
             for(i in array1){
                 aff_arr[array1[i]]++ # a new aff_arr array is created such that the first index is 10 and points to 1, the second is 12 and points to 2, etc.
             }
-            split(unaff, array2, &quot; &quot;)
+            n2=split(unaff, array2, &quot; &quot;)
             for(i in array2){
                 unaff_arr[array2[i]]++
             }
@@ -2537,14 +2707,14 @@ awk -v line=&quot;$header_line_nb&quot; -v aff=&quot;$affected_patients_col_nb&q
             OFS=&quot;&quot;
             ORS=&quot;&quot;
             for(i=1;i&lt;=NF;i++){
-                if( ! (i in aff_arr) &amp;&amp; ! ( i in unff_arr)){ # warning: ! is only for the next (), not after. Otherwise, the in operator on arrays checks the array index. Thus, creating aff_arr was the simpliest way to have i in &quot;12 14 16&quot;
+                if( ! (i in aff_arr) &amp;&amp; ! ( i in unaff_arr)){ # warning: ! is only for the next (), not after. Otherwise, the in operator on arrays checks the array index. Thus, creating aff_arr was the simplest way to have i in &quot;12 14 16&quot;
                     print $i&quot;\t&quot;
                 }
             }
-            for(i in array1){
+            for(i=1;i&lt;=n1;i++){ # not for(i in array1): the order of a for in loop is not guaranteed (14 12 10 with mawk)
                 print $array1[i]&quot;\t&quot;
             }
-            for(i in array2){
+            for(i=1;i&lt;=n2;i++){
                 print $array2[i]&quot;\t&quot;
             }
             print &quot;\n&quot;
@@ -2557,7 +2727,8 @@ of the file (keeping the header of the file in each split files):</p>
         if(NR == 1){
             header=$0 ; next
         }else{
-            if(system( &quot;[ -f &quot; $NF&quot;_&quot;var1 &quot; ] &quot; ) &gt; 0){ # test if a file exists
+            if( ! ($NF in seen)){ # first row with this value. Better than testing if the file exists with system(&quot;[ -f &quot; $NF&quot;_&quot;var1 &quot; ]&quot;): a file of a previous run would get no header
+                seen[$NF]
                 print header &gt; $NF&quot;_&quot;var1
             }
             print $0 &gt; $NF&quot;_&quot;var1
@@ -2565,7 +2736,7 @@ of the file (keeping the header of the file in each split files):</p>
     }&#39; $FILENAME
 # $NF is the last column of the file. The value in the last column is used as name
 #  print $0 &gt; $NF&quot;_&quot;var1 print the line into the file named $NF&quot;_&quot;var1
-# Warning: &gt; append in awk, meaning that if the file already exists, a new line is added into this file</code></pre>
+# Warning: in awk, &gt; empties the file when awk opens it the first time, then the next prints are appended (the file stays open). A file of a previous run is thus overwritten</code></pre>
 <p>Rows with the same value are in the same file.</p>
 <p>To merge a column of file1 into file2 according to an index column
 present in both files:</p>
@@ -2615,7 +2786,7 @@ awk -v var1=$CHR -v var2=$END -v var3=$BEGIN &#39;
     BEGIN{
         FS=&quot;\t&quot; ; OFS=&quot;&quot; ; ORS=&quot;&quot;
         if(var3 &gt;= var2){
-            print &quot;\n\n========\n\nERROR: THE END PARAMETER MUST BE LESS THAN THE BEGIN PARAMETER (&quot;var2&quot; VERSUS &quot; var3&quot;)\n\n========\n\n&quot;
+            print &quot;\n\n========\n\nERROR: THE BEGIN PARAMETER MUST BE LESS THAN THE END PARAMETER (&quot;var3&quot; VERSUS &quot; var2&quot;)\n\n========\n\n&quot;
             exit 1
         }
     }
@@ -2627,7 +2798,7 @@ awk -v var1=$CHR -v var2=$END -v var3=$BEGIN &#39;
     }
     NR &gt; 1{
         if($8 == var1 &amp;&amp; var2 &gt; $2){
-            print &quot;\n\n========\n\nERROR: THE END PARAMETER IF OVER THE LENGTH OF THE CHR PARAMETER (&quot;var2&quot; VERSUS &quot;$2&quot;)\n\n========\n\n&quot;
+            print &quot;\n\n========\n\nERROR: THE END PARAMETER IS OVER THE LENGTH OF THE CHR PARAMETER (&quot;var2&quot; VERSUS &quot;$2&quot;)\n\n========\n\n&quot;
             exit 1
         }
     }
@@ -2653,7 +2824,7 @@ the number of bases) per
 position:<a class="headerlink" href="#base-frequency-or-counting-the-number-of-bases-per-position" title="Link to this heading"></a></h4>
 <p>Warning: work only with ATGC- in the sequences in a single file</p>
 <pre><code># from https://bioinformatics.stackexchange.com/questions/3089/calculating-nucleotide-frequency-per-column
-# BEWARE: need recent awk/gawk. See INSTALLATION OF BASH UTILITIES section
+# BEWARE: need recent awk/gawk (gawk 4 or later, for arrays of arrays). See INSTALLATION OF BASH UTILITIES section
 # BEWARE: use uppercase sequences (see the corresponding section)
 gawk &#39;{
         L=length($0);
@@ -2726,8 +2897,8 @@ this file to another file according to the fasta title without &gt;</p>
 FNR==NR{ # means that work only on the first file
 lineKind=(NR-1)%2 ;
 if(lineKind==0){
-gsub(&quot;&gt;&quot;, &quot;&quot;, $0) ; # WARNING: gsub(/&gt;/, &quot;&quot;, $0) does not work
-var1=$0 ; # WARNING: var1=gsub(&quot;&gt;&quot;, &quot;&quot;, $0) does not work
+gsub(&quot;&gt;&quot;, &quot;&quot;, $0) ; # or gsub(/&gt;/, &quot;&quot;, $0)
+var1=$0 ; # WARNING: var1=gsub(&quot;&gt;&quot;, &quot;&quot;, $0) does not work: gsub() returns the number of replacements, not the modified string
 a[var1] = var1
 } ;
 if(lineKind==1){b[var1] = $0} ;
@@ -2744,12 +2915,13 @@ present):</p>
 <pre><code># WARNING: does not work if the fasta file contains \r (CR carriage return, instead or in addition of \n, LF line feed)
 # WARNING: if a single character other than - or N is present, the sequence is not considered as problematic
 # detect
-awk &#39;BEGIN{ORS=&quot;&quot;}{if($0~/^&gt;.*/){if(NR&gt;1){print &quot;\n&quot;} ; print $0&quot;\n&quot;} else {print $0 ; next}}&#39; test.fasta | awk &#39;{lineKind=(NR-1)%2;}lineKind==0{record=$0; next}lineKind==1{toGet=$0~/^[-|N]*$/; if(toGet) print record}toGet&#39; &gt; problem.fasta
+awk &#39;BEGIN{ORS=&quot;&quot;}{if($0~/^&gt;.*/){if(NR&gt;1){print &quot;\n&quot;} ; print $0&quot;\n&quot;} else {print $0 ; next}}&#39; test.fasta | awk &#39;{lineKind=(NR-1)%2;}lineKind==0{record=$0; next}lineKind==1{toGet=$0~/^[-N]*$/; if(toGet) print record}toGet&#39; &gt; problem.fasta
 
 # remove
-awk &#39;BEGIN{ORS=&quot;&quot;}{if($0~/^&gt;.*/){if(NR&gt;1){print &quot;\n&quot;} ; print $0&quot;\n&quot;} else {print $0 ; next}}&#39; test.fasta | awk &#39;{lineKind=(NR-1)%2;}lineKind==0{record=$0; next}lineKind==1{toGet=$0!~/^[-|N]*$/; if(toGet) print record}toGet&#39; &gt; clean.fasta</code></pre>
+awk &#39;BEGIN{ORS=&quot;&quot;}{if($0~/^&gt;.*/){if(NR&gt;1){print &quot;\n&quot;} ; print $0&quot;\n&quot;} else {print $0 ; next}}&#39; test.fasta | awk &#39;{lineKind=(NR-1)%2;}lineKind==0{record=$0; next}lineKind==1{toGet=$0!~/^[-N]*$/; if(toGet) print record}toGet&#39; &gt; clean.fasta</code></pre>
 <p>Get the base at position X in the sequence:</p>
-<pre><code>echo ${$(sed -e &#39;s/\r//g&#39; file.fasta | sed &#39;/^&gt;.*$/d&#39; | awk &#39;BEGIN{ORS=&quot;&quot;}{print $0}&#39;):X:1}</code></pre>
+<pre><code>SEQ=$(sed -e &#39;s/\r//g&#39; file.fasta | sed &#39;/^&gt;.*$/d&#39; | awk &#39;BEGIN{ORS=&quot;&quot;}{print $0}&#39;) # fasta with a single sequence
+X=10 ; echo ${SEQ:X-1:1} # base at position X (the offset of ${SEQ:offset:length} starts at 0). Not ${$(...):X:1}: bad substitution error</code></pre>
 <p>Cut in many blocs of max NB sequences</p>
 <pre><code>NB=100
 FASTA_FILE=&quot;test.fasta&quot;
@@ -2773,11 +2945,11 @@ awk -v outListed=${outListed} -v outNotListed=${outNotListed} &#39;
 content) of a fasta:</p>
 <pre><code>awk &#39;BEGIN{RS=&quot;&gt;&quot;;FS=&quot;\n&quot;;print &quot;name\tA\tC\tG\tT\tOther\tlength\tGC%&quot;}NR&gt;1{sumA=0;sumT=0;sumC=0;sumG=0;sumN=0;seq=&quot;&quot;;for (i=2;i&lt;=NF;i++) seq=seq&quot;&quot;$i; k=length(seq); for (i=1;i&lt;=k;i++) {if (substr(seq,i,1)==&quot;T&quot;) sumT+=1; else if (substr(seq,i,1)==&quot;A&quot;) sumA+=1; else if (substr(seq,i,1)==&quot;G&quot;) sumG+=1; else if (substr(seq,i,1)==&quot;C&quot;) sumC+=1; else sumN+=1}; print $1&quot;\t&quot;sumA&quot;\t&quot;sumC&quot;\t&quot;sumG&quot;\t&quot;sumT&quot;\t&quot;sumN&quot;\t&quot;k&quot;\t&quot;(sumC+sumG)/k*100}&#39; file.fa</code></pre>
 <p>Centering a genome region in a fasta (Replication origin OriC from E
-coli for instance:</p>
+coli for instance):</p>
 <p>see C:\Users\Gael\Documents\Hub projects\20200310
 project_a\labbook_project_a</p>
 <p>Counting the number of patterns/motifs in each sequence:</p>
-<pre><code>awk &#39;{lineKind=(NR-1)%2}lineKind==1{print gsub(/G[AT]T/, &quot;&quot;)}&#39; file1 &gt; out.stat # gsub(regexp, replacement [, target]) # gsub() replace pattern but output the numbr of change made. This is what is used here; See http://bigdatums.net/2016/10/18/count-number-of-occurrences-of-characters-with-awk/ for a single sequence: grep -oE G[AT]T file1 | wc -l</code></pre>
+<pre><code>awk &#39;{lineKind=(NR-1)%2}lineKind==1{print gsub(/G[AT]T/, &quot;&quot;)}&#39; file1 &gt; out.stat # gsub(regexp, replacement [, target]) # gsub() replace pattern but output the number of changes made. This is what is used here; See https://web.archive.org/web/20200809101634/http://bigdatums.net/2016/10/18/count-number-of-occurrences-of-characters-with-awk/ (archived page) for a single sequence: grep -oE &#39;G[AT]T&#39; file1 | wc -l</code></pre>
 <p>To recover the name and sequence of fasta files into a .tsv file:</p>
 <pre><code>for i2 in $(ls aa) ; do
     awk &#39;{
@@ -2847,7 +3019,7 @@ awk -v var1=$PATTERN &#39;
         }
         next
     }
-&#39; fasta # &gt; /dev/null is no required if {lineKind=(NR-1)%2} is between {}
+&#39; fasta # &gt; /dev/null is not required if {lineKind=(NR-1)%2} is between {}
 # no need of &quot;\n&quot; here, numbers will be print with \n after</code></pre>
 <p>Split a multi fasta file (sequences in a single line, see above to
 convert) into 2 multi fasta files according to a pattern in the
@@ -2869,7 +3041,7 @@ awk -v var1=&quot;$PATTERN&quot; &#39;
         }
         next
     }
-&#39; imgt_human_IGHC.fasta # &gt; /dev/null is no required if {lineKind=(NR-1)%2} is between {}
+&#39; imgt_human_IGHC.fasta # &gt; /dev/null is not required if {lineKind=(NR-1)%2} is between {}
 # no need of &quot;\n&quot; here, numbers will be print with \n after</code></pre>
 <p>Remove duplicated data in a fasta file according to duplicated
 header:</p>
@@ -2877,12 +3049,12 @@ header:</p>
     /^&gt;/{f=!d[$1];d[$1]=1}f
 &#39; fasta
 # /^&gt;/: when matches line start with &gt; do this block {f=!d[$1];d[$1]=1}. f=!d[$1]: f is false only if sequence name does exists in d[$1], and keeps being false until new sequence. d[$1]=1: register sequence name; f is true, print line
-# https://www.biosmaestro.org/p/143617/</code></pre>
+# https://www.biostars.org/p/143617/</code></pre>
 <p>Recover a part of the headers:</p>
 <pre><code>grep -E &#39;^&gt;.*$&#39; fasta | cut -f2 -d&#39;|&#39; &gt; out.tsv # detect line starting by &gt; and extract the 2nd field after cutting the header by each |</code></pre>
 <p>Make fasta files from a tsv file, using the name column and sequence
 column:</p>
-<pre><code>awk &#39;BEGIN{IFS=&quot;\t&quot; ; ORS=&quot;\n&quot; ; OFS=&quot;\t&quot;}{
+<pre><code>awk &#39;BEGIN{FS=&quot;\t&quot; ; ORS=&quot;\n&quot; ; OFS=&quot;\t&quot;}{
     if(NR==1){
         COL_NAME=&quot;FALSE&quot;
         COL_SEQ=&quot;FALSE&quot;
@@ -2974,8 +3146,9 @@ specific<a class="headerlink" href="#vcf-specific" title="Link to this heading">
 <p>To split a VCF in lines of 100 without the header:</p>
 <pre><code>grep -v &quot;^#&quot; ${vcf} | split -l 100 - &quot;split_vcf&quot; # split 100 lines into each new file with a name starting by &quot;split_vcf&quot; (without the header, using grep -v). The hyphen is for the piped file</code></pre>
 <p>To remove the header:</p>
-<pre><code>bcftools view --no-header --output-type z --write-index ${vcf} &gt; extracted.vcf.gz</code></pre>
-<p>Or:</p>
+<pre><code>bcftools view --no-header --output-type z --write-index -o extracted.vcf.gz ${vcf} # -o: --write-index indexes an output file, not a redirection (&gt;)</code></pre>
+<p>To keep only the header lines starting by ## (here appended to
+res_fisher.vcf, to start a new VCF with this header):</p>
 <pre><code>    if [[ &quot;${FILE_EXTENSION}&quot; =~ gz ]] ; then
         zcat ${vcf} | awk &#39;{
             if($0 ~ &quot;^##.*&quot;){
@@ -2993,31 +3166,42 @@ specific<a class="headerlink" href="#vcf-specific" title="Link to this heading">
             }
         }&#39; ${vcf} &gt;&gt; res_fisher.vcf
     fi</code></pre>
-<p><span class="red">To add in a VCF:</span></p>
-<pre><code>    PREHEADER=&#39;##fileformat=VCFv4.2;build by main.nf\\n##WARNING: This file is not a true VCF since FORMAT AND sample (indiv) columns are not present&#39;
-    HEADER=&#39;#CHROM\\tPOS\\tID\\tREF\\tALT\\tQUAL\\tFILTER\\tINFO&#39;
-    echo -e \$PREHEADER &gt; res_fisher.vcf
-    awk -v var1=\$HEADER &#39;BEGIN{FS=&quot;\\t&quot; ; OFS=&quot;&quot; ; ORS=&quot;&quot;}
-        NR==1{
-            print &quot;##WARNING: 5 first names of the header of the initial file: &quot;\$1&quot; &quot;\$2&quot; &quot;\$3&quot; &quot;\$4&quot; &quot;\$5&quot;\\n&quot; ;
-            print &quot;##WARNING: if the 5 first columns of the .tsv file are not CHROM POS REF ALT INFO, then the .vcf file produced by this process is not good\\n&quot; ;
-            print &quot;##INFO=&lt;ID=FISHER,Number=.,Type=String,Description=\&quot;&quot;Fisher exact tests based on the presence/absence of the variant in the affected/unaffected indiv. Format: &quot; ;
-            for(i=6;i&lt;=NF;i++){print \$i ; if(i &lt; NF){print &quot;|&quot;}} ;
-            print &quot;\&quot;&quot;&gt;\\n&quot; ;
-            print var1&quot;\\n&quot;
-        }
-        NR &gt; 1{
-            gsub(&quot;[\\\\[\\\\]\\&#39;&quot;&#39;&quot;&#39;]&quot;, &quot;&quot;, \$4)
-            print \$1&quot;\\t&quot;\$2&quot;\\t.\\t&quot;\$3&quot;\\t&quot;\$4&quot;\\t.\\t.\\t&quot;\$5&quot;;FISHER=&quot; ;
-            for(i=6;i&lt;=NF;i++){print \$i ; if(i &lt; NF){print &quot;|&quot;}} ;
-            print &quot;\\n&quot;
-        }
-    &#39; ${fisher} &gt;&gt; ./TEMPO.txt | tee tsv2vcf_report.txt # append after the vcf header
-    bgzip -f -l 9 ./TEMPO.txt &gt; res_fisher.vcf.gz | tee -a tsv2vcf_report.txt # htslib command, -l 9 best compression, -c to standard output, -f to force without asking
-    tabix -p vcf res_fisher.vcf.gz | tee -a tsv2vcf_report.txt # htslib command</code></pre>
+<p>To convert a .tsv file into a VCF (tsv with a header line and the
+columns CHROM POS REF ALT INFO, then the Fisher test results, added in
+the INFO column). Code adapted from a Nextflow process: inside a
+Nextflow script block, write <code>\$</code> and <code>\\</code> instead
+of <code>$</code> and <code>\</code> (see <a
+href="136-nextflow-dsl1.html#how-to-deal-with-replacement-in-awk">protocol
+136</a>):</p>
+<pre><code>PREHEADER=&#39;##fileformat=VCFv4.2\n##source=main.nf\n##WARNING: This file is not a true VCF since FORMAT AND sample (indiv) columns are not present&#39;
+HEADER=&#39;#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO&#39;
+echo -e &quot;$PREHEADER&quot; &gt; res_fisher.vcf
+awk -v var1=&quot;$HEADER&quot; &#39;BEGIN{FS=&quot;\t&quot; ; OFS=&quot;&quot; ; ORS=&quot;&quot;}
+    NR==1{
+        print &quot;##WARNING: 5 first names of the header of the initial file: &quot;$1&quot; &quot;$2&quot; &quot;$3&quot; &quot;$4&quot; &quot;$5&quot;\n&quot; ;
+        print &quot;##WARNING: if the 5 first columns of the .tsv file are not CHROM POS REF ALT INFO, then the .vcf file produced by this process is not good\n&quot; ;
+        print &quot;##INFO=&lt;ID=FISHER,Number=.,Type=String,Description=\&quot;Fisher exact tests based on the presence/absence of the variant in the affected/unaffected indiv. Format: &quot; ;
+        for(i=6;i&lt;=NF;i++){print $i ; if(i &lt; NF){print &quot;|&quot;}} ;
+        print &quot;\&quot;&gt;\n&quot; ;
+        print var1&quot;\n&quot;
+    }
+    NR &gt; 1{
+        gsub(/[][\047 ]/, &quot;&quot;, $4) # remove the brackets, single quotes (\047) and spaces of a python list in the ALT column (no single quote in this awk comment)
+        print $1&quot;\t&quot;$2&quot;\t.\t&quot;$3&quot;\t&quot;$4&quot;\t.\t.\t&quot;$5&quot;;FISHER=&quot; ;
+        for(i=6;i&lt;=NF;i++){print $i ; if(i &lt; NF){print &quot;|&quot;}} ;
+        print &quot;\n&quot;
+    }
+&#39; ${fisher} &gt;&gt; res_fisher.vcf # append after the vcf header
+bgzip -f -l 9 res_fisher.vcf |&amp; tee -a tsv2vcf_report.txt # htslib command: res_fisher.vcf -&gt; res_fisher.vcf.gz, -l 9 best compression, -f to overwrite without asking
+tabix -p vcf res_fisher.vcf.gz |&amp; tee -a tsv2vcf_report.txt # htslib command: index res_fisher.vcf.gz.tbi</code></pre>
 <h2 id="installation-of-bash-utilities"><span
 class="header-section-number">31</span> Installation of bash
 utilities<a class="headerlink" href="#installation-of-bash-utilities" title="Link to this heading"></a></h2>
+<p>Of note: the versions below are those of 2020; the current ones are
+listed in <a href="https://ftp.gnu.org/gnu/coreutils/"
+class="uri">https://ftp.gnu.org/gnu/coreutils/</a> and <a
+href="https://ftp.gnu.org/gnu/gawk/"
+class="uri">https://ftp.gnu.org/gnu/gawk/</a>.</p>
 <h3 id="updated-sort-command"><span
 class="header-section-number">31.1</span> Updated sort
 command<a class="headerlink" href="#updated-sort-command" title="Link to this heading"></a></h3>
@@ -3025,7 +3209,7 @@ command<a class="headerlink" href="#updated-sort-command" title="Link to this he
 <pre><code># wget does not work from salloc
 # mkdir /pasteur/homes/gmillot/softwares/bash_utils # already done
 cd /pasteur/homes/gmillot/softwares/bash_utils
-wget http://ftp.gnu.org/gnu/coreutils/coreutils-8.30.tar.xz
+wget https://ftp.gnu.org/gnu/coreutils/coreutils-8.30.tar.xz
 # switch to salloc
 tar -xf coreutils-8.30.tar.xz # unzip, a bit long, have to wait
 cd /pasteur/homes/gmillot/softwares/bash_utils/coreutils-8.30
@@ -3058,27 +3242,29 @@ make install</code></pre>
 <pre><code>export PATH=&quot;/pasteur/homes/gmillot/softwares/bash_utils/gawk-5.1.0/bin:$PATH&quot; # for updated commands of bash</code></pre>
 <h3 id="tldr"><span class="header-section-number">31.3</span>
 tldr<a class="headerlink" href="#tldr" title="Link to this heading"></a></h3>
-<p>tldr is a python package that provide nice examples of main bash
+<p>tldr is a python package that provides nice examples of main bash
 commands.</p>
 <p><a
-href="https://github.com/tldr-pages/tldr-python-client/blob/master/README.md"
-class="uri">https://github.com/tldr-pages/tldr-python-client/blob/master/README.md</a></p>
+href="https://github.com/tldr-pages/tldr-python-client/blob/main/README.md"
+class="uri">https://github.com/tldr-pages/tldr-python-client/blob/main/README.md</a></p>
 <p>To install:</p>
 <pre><code>conda activate condaenv_py371
 /pasteur/homes/gmillot/softwares/anaconda3/bin/pip install tldr</code></pre>
+<p>Current way: <code>pipx install tldr</code>.</p>
 <p>Example:</p>
 <p><img src="../md/img/044-bash/image5.png" style="width:63.0%"
 loading="lazy" /></p>
 <p>Also a web page:</p>
-<p><a href="https://tldr.ostera.io/grep"
-class="uri">https://tldr.ostera.io/grep</a></p>
+<p><a href="https://tldr.inbrowser.app/pages/common/grep"
+class="uri">https://tldr.inbrowser.app/pages/common/grep</a></p>
 <p><img src="../md/img/044-bash/image6.png" style="width:66.0%"
 loading="lazy" /></p>
 <h3 id="other"><span class="header-section-number">31.4</span>
 Other<a class="headerlink" href="#other" title="Link to this heading"></a></h3>
 <p><a
-href="https://www.ebi.ac.uk/about/vertebrate-genomics/software/exonerate"
-class="uri">https://www.ebi.ac.uk/about/vertebrate-genomics/software/exonerate</a></p>
+href="https://web.archive.org/web/20250119045647/https://www.ebi.ac.uk/about/vertebrate-genomics/software/exonerate"
+class="uri">https://web.archive.org/web/20250119045647/https://www.ebi.ac.uk/about/vertebrate-genomics/software/exonerate</a>
+(exonerate, archived page)</p>
 <p><a href="https://github.com/louiejtaylor/grabseqs"
 class="uri">https://github.com/louiejtaylor/grabseqs</a></p>
 <p><a href="http://renozao.github.io/NMF/master/index.html"
