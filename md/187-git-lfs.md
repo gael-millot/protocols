@@ -22,7 +22,7 @@ See also <https://gitlab.pasteur.fr/data-management-platform/formation-users/dat
 - Available as a storage in the Pasteur **GitLab** instance.
 - Data resides in the same repository as the code.
 - Warning: access to the code implies access to the data. You can work around this with a bit of manual work, e.g., using submodules.
-- To install Git LFS you need to go to <https://git-lfs.com>.
+- To install Git LFS you need to go to <https://git-lfs.com>. For apt/deb: `sudo apt-get install git-lfs`.
 - After you install Git LFS you need to run the command `git lfs install` once for each user account.
 
 # Basic usage
