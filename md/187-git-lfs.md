@@ -12,7 +12,9 @@ source: "https://data-version-control-db8a86.pages.pasteur.fr/#/git-lfs"
 
 Git LFS: <https://git-lfs.com>
 
-Source of this protocol: Git LFS part of the Data Version Control Training (8 December 2026), <https://data-version-control-db8a86.pages.pasteur.fr/#/git-lfs> (pasteur access only). See also <https://gitlab.pasteur.fr/data-management-platform/formation-users/data_version_control> (pasteur access only).
+Source of this protocol: Git LFS part of the [Data Version Control Training](https://data-version-control-db8a86.pages.pasteur.fr/#/git-lfs) (pasteur access only).
+
+See also <https://gitlab.pasteur.fr/data-management-platform/formation-users/data_version_control> (pasteur access only).
 
 # Overview
 
