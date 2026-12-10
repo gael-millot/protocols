@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="pandoc (tools/build.py)">
+<title>Git LFS (Large File Storage) · protocol 187 · Bioinformatics
+protocols</title>
+<link rel="icon" href="../docs/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs/assets/theme.css">
+<link rel="stylesheet" href="../docs/assets/protocols.css">
+<style>
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+</head>
+<body class="wy-body-for-nav">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="wy-grid-for-nav">
+  <nav data-toggle="wy-nav-shift" class="wy-nav-side" aria-label="Protocols">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+        <a href="../index.html" class="icon icon-home site-title"> Bioinformatics protocols</a>
+        <div class="version"><a href="https://github.com/gael-millot/protocols">gael-millot/protocols</a></div>
+        <div role="search">
+          <form class="wy-form" action="../docs/search.html" method="get">
+            <input type="text" name="q" placeholder="Search protocols" aria-label="Search protocols">
+          </form>
+        </div>
+      </div>
+      <div class="wy-menu wy-menu-vertical" role="navigation" aria-label="Protocol list">
+        <p class="caption" role="heading"><span class="caption-text">Linux,
+shells and editors</span></p>
+        <ul>
+          <li class="toctree-l1"><a class="reference internal" href="044-bash.html"><span class="nav-num">44</span>Bash</a></li>
+          <li class="toctree-l1"><a class="reference internal" href="140-wsl2-linux-on-windows.html"><span class="nav-num">140</span>Windows
+Subsystem for Linux (WSL)</a></li>
+        </ul>
+        <p class="caption" role="heading"><span class="caption-text">R,
+Python and Java</span></p>
+        <ul>
+          <li class="toctree-l1"><a class="reference internal" href="084-python.html"><span class="nav-num">84</span>Python</a></li>
+          <li class="toctree-l1"><a class="reference internal" href="165-java.html"><span class="nav-num">165</span>Java</a></li>
+        </ul>
+        <p class="caption" role="heading"><span class="caption-text">Clusters,
+containers and workflows</span></p>
+        <ul>
+          <li class="toctree-l1"><a class="reference internal" href="134-docker.html"><span class="nav-num">134</span>Docker</a></li>
+          <li class="toctree-l1"><a class="reference internal" href="135-apptainer.html"><span class="nav-num">135</span>Apptainer</a></li>
+          <li class="toctree-l1"><a class="reference internal" href="136-nextflow-dsl1.html"><span class="nav-num">136</span>Nextflow
+DSL1</a></li>
+          <li class="toctree-l1"><a class="reference internal" href="152-dsl2.html"><span class="nav-num">152</span>Nextflow
+DSL2</a></li>
+        </ul>
+        <p class="caption" role="heading"><span class="caption-text">Git,
+documentation and publishing</span></p>
+        <ul class="current">
+          <li class="toctree-l1 current"><a class="reference internal current" href="187-git-lfs.html"><span class="nav-num">187</span>Git
+LFS (Large File
+Storage)</a><ul class="page-toc"><li class="toctree-l2"><a class="reference internal" href="#documentation"><span class="sec-num">1</span>Documentation</a></li><li class="toctree-l2"><a class="reference internal" href="#overview"><span class="sec-num">2</span>Overview</a></li><li class="toctree-l2"><a class="reference internal" href="#basic-usage"><span class="sec-num">3</span>Basic usage</a></li><li class="toctree-l2"><a class="reference internal" href="#three-ways-to-clone-but-skip-the-lfs-files"><span class="sec-num">4</span>Three ways to clone but skip the LFS files</a></li><li class="toctree-l2"><a class="reference internal" href="#cloning-a-repository-with-lfs-files"><span class="sec-num">5</span>Cloning a repository with LFS files</a></li><li class="toctree-l2"><a class="reference internal" href="#remarks"><span class="sec-num">6</span>Remarks</a></li><li class="toctree-l2"><a class="reference internal" href="#removing-a-file-from-git-lfs-in-gitlab"><span class="sec-num">7</span>Removing a file from Git LFS in GitLab</a></li><li class="toctree-l2"><a class="reference internal" href="#tutorial"><span class="sec-num">8</span>Tutorial</a><ul><li class="toctree-l3"><a class="reference internal" href="#requirements"><span class="sec-num">8.1</span>Requirements</a></li><li class="toctree-l3"><a class="reference internal" href="#setup"><span class="sec-num">8.2</span>Setup</a></li><li class="toctree-l3"><a class="reference internal" href="#example-1-new-git-lfs-repository"><span class="sec-num">8.3</span>Example 1: new Git LFS repository</a><ul><li class="toctree-l4"><a class="reference internal" href="#initialize-the-git-lfs-repository"><span class="sec-num">8.3.1</span>Initialize the Git LFS repository</a></li><li class="toctree-l4"><a class="reference internal" href="#add-data-to-the-lfs-repository"><span class="sec-num">8.3.2</span>Add data to the LFS repository</a></li><li class="toctree-l4"><a class="reference internal" href="#inspect-the-pointer-files"><span class="sec-num">8.3.3</span>Inspect the pointer files</a></li><li class="toctree-l4"><a class="reference internal" href="#check-that-the-data-are-in-gitlab"><span class="sec-num">8.3.4</span>Check that the data are in GitLab</a></li><li class="toctree-l4"><a class="reference internal" href="#replace-a-figure"><span class="sec-num">8.3.5</span>Replace a figure</a></li><li class="toctree-l4"><a class="reference internal" href="#clone-the-project"><span class="sec-num">8.3.6</span>Clone the project</a></li><li class="toctree-l4"><a class="reference internal" href="#data-in-the-cloned-project"><span class="sec-num">8.3.7</span>Data in the cloned project</a></li></ul></li><li class="toctree-l3"><a class="reference internal" href="#example-2-migrating-to-lfs"><span class="sec-num">8.4</span>Example 2: migrating to LFS</a><ul><li class="toctree-l4"><a class="reference internal" href="#fork-gitlab-repository"><span class="sec-num">8.4.1</span>Fork GitLab repository</a></li><li class="toctree-l4"><a class="reference internal" href="#use-default-options-just-select-namespace"><span class="sec-num">8.4.2</span>Use default options, just select namespace</a></li><li class="toctree-l4"><a class="reference internal" href="#remove-fork-relationship"><span class="sec-num">8.4.3</span>Remove fork relationship</a></li><li class="toctree-l4"><a class="reference internal" href="#check-disk-usage"><span class="sec-num">8.4.4</span>Check disk usage</a></li><li class="toctree-l4"><a class="reference internal" href="#clone-and-get-migration-info"><span class="sec-num">8.4.5</span>Clone and get migration info</a></li><li class="toctree-l4"><a class="reference internal" href="#migrate-and-push-changes"><span class="sec-num">8.4.6</span>Migrate and push changes</a></li><li class="toctree-l4"><a class="reference internal" href="#looking-at-the-result-on-gitlab"><span class="sec-num">8.4.7</span>Looking at the result on GitLab</a></li></ul></li><li class="toctree-l3"><a class="reference internal" href="#example-3-git-lfs-locks"><span class="sec-num">8.5</span>Example 3: Git LFS locks</a><ul><li class="toctree-l4"><a class="reference internal" href="#clone-the-lock-exercise-repository"><span class="sec-num">8.5.1</span>Clone the lock exercise repository</a></li><li class="toctree-l4"><a class="reference internal" href="#add-and-lock-your-file"><span class="sec-num">8.5.2</span>Add and lock your file</a></li><li class="toctree-l4"><a class="reference internal" href="#try-to-push-a-file-locked-by-someone-else"><span class="sec-num">8.5.3</span>Try to push a file locked by someone else</a></li><li class="toctree-l4"><a class="reference internal" href="#push-your-own-locked-file-and-release-the-lock"><span class="sec-num">8.5.4</span>Push your own locked file and release the lock</a></li></ul></li></ul></li></ul></li>
+        </ul>
+        <p class="caption" role="heading"><span class="caption-text">Genomics
+and genetics</span></p>
+        <ul>
+          <li class="toctree-l1"><a class="reference internal" href="143-slivar.html"><span class="nav-num">143</span>Slivar</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+    <nav class="wy-nav-top" aria-label="Mobile navigation menu">
+      <i data-toggle="wy-nav-top" class="fa fa-bars" role="button" tabindex="0" aria-label="Open the protocol list"></i>
+      <a href="../index.html">Bioinformatics protocols</a>
+    </nav>
+    <div class="wy-nav-content">
+      <div class="rst-content">
+        <div role="navigation" aria-label="Page navigation">
+          <ul class="wy-breadcrumbs">
+            <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+            <li class="breadcrumb-item">Git, documentation and
+publishing</li>
+            <li class="breadcrumb-item active">Protocol 187</li>
+            <li class="wy-breadcrumbs-aside"><a href="https://github.com/gael-millot/protocols/blob/main/md/187-git-lfs.md" class="fa fa-github"> Markdown source</a></li>
+          </ul>
+          <hr>
+        </div>
+        <div role="main" class="document" id="main-content">
+          <div itemprop="articleBody">
+<!--content-start-->
+<h1 class="page-title">Git LFS (Large File Storage)</h1>
+<p class="protocol-meta"><span>Protocol 187</span><span>revision 0</span><span>last update 2026-12-09</span></p>
+<h2 id="documentation"><span class="header-section-number">1</span>
+Documentation<a class="headerlink" href="#documentation" title="Link to this heading"></a></h2>
+<p>Git LFS: <a href="https://git-lfs.com"
+class="uri">https://git-lfs.com</a></p>
+<p>Source of this protocol: Git LFS part of the Data Version Control
+Training (8 December 2026), <a
+href="https://data-version-control-db8a86.pages.pasteur.fr/#/git-lfs"
+class="uri">https://data-version-control-db8a86.pages.pasteur.fr/#/git-lfs</a></p>
+<h2 id="overview"><span class="header-section-number">2</span>
+Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<ul>
+<li>Easy to use.</li>
+<li>Available as a storage in the Pasteur <strong>GitLab</strong>
+instance.</li>
+<li>Data resides in the same repository as the code.</li>
+<li>Warning: access to the code implies access to the data. You can work
+around this with a bit of manual work, e.g., using submodules.</li>
+<li>To install Git LFS you need to go to <a href="https://git-lfs.com"
+class="uri">https://git-lfs.com</a>.</li>
+<li>After you install Git LFS you need to run the command
+<code>git lfs install</code> once for each user account.</li>
+</ul>
+<h2 id="basic-usage"><span class="header-section-number">3</span> Basic
+usage<a class="headerlink" href="#basic-usage" title="Link to this heading"></a></h2>
+<ul>
+<li>Decide the extension/names of the files you would like git lfs to
+track.</li>
+<li>Run the appropriate <code>git lfs track</code>:
+<ul>
+<li><code>git lfs track "*.ext"</code> where <code>ext</code> is the
+extension of the files you want to track.</li>
+<li><code>git lfs track "*.docx"</code> would track Word docs for
+example.</li>
+<li><code>git lfs track</code> accepts several patterns at once, e.g.
+<code>git lfs track "*.png" "*.cast" "*.docx"</code>.</li>
+</ul></li>
+<li>The track command updates the <code>.gitattributes</code> file.</li>
+<li>Add files as you would do normally with <code>git add</code>
+(including the <code>.gitattributes</code> file).</li>
+<li>Push as usual the changes to origin: <code>git push</code>.</li>
+</ul>
+<h2 id="three-ways-to-clone-but-skip-the-lfs-files"><span
+class="header-section-number">4</span> Three ways to clone but skip the
+LFS
+files<a class="headerlink" href="#three-ways-to-clone-but-skip-the-lfs-files" title="Link to this heading"></a></h2>
+<ol type="1">
+<li><div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="va">GIT_LFS_SKIP_SMUDGE</span><span class="op">=</span>1 <span class="fu">git</span> clone SERVER-REPOSITORY</span></code></pre></div>
+<p>or in Windows use the next two lines:</p>
+<pre><code>set GIT_LFS_SKIP_SMUDGE=1
+git clone SERVER-REPOSITORY</code></pre></li>
+<li><p>Set up the smudge filter in the global git file.</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> filter.lfs.smudge <span class="st">&quot;git-lfs smudge --skip -- %f&quot;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> filter.lfs.process <span class="st">&quot;git-lfs filter-process --skip&quot;</span></span></code></pre></div></li>
+<li><div class="sourceCode" id="cb4"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> lfs install <span class="at">--skip-smudge</span></span></code></pre></div></li>
+</ol>
+<h2 id="cloning-a-repository-with-lfs-files"><span
+class="header-section-number">5</span> Cloning a repository with LFS
+files<a class="headerlink" href="#cloning-a-repository-with-lfs-files" title="Link to this heading"></a></h2>
+<ul>
+<li>Before pulling, the files are text files containing a pointer
+(<code>cat data/panic.png</code>).</li>
+<li>Get all the files: <code>git lfs pull</code></li>
+<li>Get specific file: <code>git lfs pull --include=filename</code></li>
+<li>You can get back file versions with <code>git restore</code> or
+<code>git checkout</code>.</li>
+</ul>
+<h2 id="remarks"><span class="header-section-number">6</span>
+Remarks<a class="headerlink" href="#remarks" title="Link to this heading"></a></h2>
+<ul>
+<li>Works only with Git LFS servers.
+<ul>
+<li>Already included by hosting providers like GitHub, GitLab, and
+Bitbucket.</li>
+<li>For local use you need to set up your own server (currently no
+official way). Git LFS Folderstore used to be an option but it is not
+maintained.</li>
+</ul></li>
+<li>Ease of removing files from Git LFS depends on the provider.</li>
+<li>Removing a file permanently requires <mark>rewriting history</mark>:
+the small pointer blobs are stripped from Git, then housekeeping unlinks
+the now-orphaned LFS objects.</li>
+</ul>
+<h2 id="removing-a-file-from-git-lfs-in-gitlab"><span
+class="header-section-number">7</span> Removing a file from Git LFS in
+GitLab<a class="headerlink" href="#removing-a-file-from-git-lfs-in-gitlab" title="Link to this heading"></a></h2>
+<ol type="1">
+<li>Find the blob id for the file you want to remove using
+<code>git ls-tree -r -l branch</code></li>
+<li>Go to
+<code>Settings -&gt; Repository -&gt; Repository maintenance -&gt; Remove blobs</code></li>
+<li>Input the blob id in the text box.</li>
+<li>Verify that you indeed want to remove the object.</li>
+<li>Then go to
+<code>Settings -&gt; General -&gt; Advanced -&gt; Run housekeeping</code></li>
+<li>Checking the Quota you should see that the file was removed.</li>
+</ol>
+<h2 id="tutorial"><span class="header-section-number">8</span>
+Tutorial<a class="headerlink" href="#tutorial" title="Link to this heading"></a></h2>
+<h3 id="requirements"><span class="header-section-number">8.1</span>
+Requirements<a class="headerlink" href="#requirements" title="Link to this heading"></a></h3>
+<p>We assume that you have already:</p>
+<ul>
+<li>installed git using the instructions: <a href="http://git-scm.com"
+class="uri">http://git-scm.com</a></li>
+<li>installed Git LFS using the instructions: <a
+href="https://git-lfs.com" class="uri">https://git-lfs.com</a></li>
+<li>ran the command <code>git lfs install</code>.</li>
+</ul>
+<h3 id="setup"><span class="header-section-number">8.2</span>
+Setup<a class="headerlink" href="#setup" title="Link to this heading"></a></h3>
+<ol type="1">
+<li><p>Create a directory for the tutorial on your computer.</p>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> data-version-control</span></code></pre></div></li>
+<li><p>Clone the resources repository into it. The exercises copy the
+files they need from the resources directory.</p>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> data-version-control</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone git@gitlab.pasteur.fr:data-management-platform/data-version-control/resources.git</span></code></pre></div></li>
+<li><p>Create the working directory for this part of the tutorial and
+change to it.</p>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> git-lfs</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> git-lfs</span></code></pre></div></li>
+<li><p>Go to <a href="https://gitlab.pasteur.fr"
+class="uri">https://gitlab.pasteur.fr</a> and create a new repository
+named <code>lfs-example-1</code> (keep the README).</p></li>
+<li><p>Clone the repository you created to your local machine and change
+to the created directory.</p>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone git@gitlab.pasteur.fr:USERNAME/lfs-example-1.git</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> lfs-example-1</span></code></pre></div></li>
+</ol>
+<h3 id="example-1-new-git-lfs-repository"><span
+class="header-section-number">8.3</span> Example 1: new Git LFS
+repository<a class="headerlink" href="#example-1-new-git-lfs-repository" title="Link to this heading"></a></h3>
+<h4 id="initialize-the-git-lfs-repository"><span
+class="header-section-number">8.3.1</span> Initialize the Git LFS
+repository<a class="headerlink" href="#initialize-the-git-lfs-repository" title="Link to this heading"></a></h4>
+<ol type="1">
+<li><p>Define what files we want lfs to track (the course plots are PNG
+images).</p>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> lfs track <span class="st">&quot;*.png&quot;</span></span></code></pre></div></li>
+<li><p>Add the generated <code>.gitattributes</code> to git.</p>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add .gitattributes</span></code></pre></div></li>
+<li><p>Commit your changes.</p>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;Add git lfs tracking for png files&quot;</span></span></code></pre></div></li>
+<li><p>Create a text file, e.g.:</p>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">&quot;example file content&quot;</span> <span class="op">&gt;</span> normal_file.txt</span></code></pre></div></li>
+<li><p>Add the file you created to the index.</p>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add normal_file.txt</span></code></pre></div></li>
+</ol>
+<h4 id="add-data-to-the-lfs-repository"><span
+class="header-section-number">8.3.2</span> Add data to the LFS
+repository<a class="headerlink" href="#add-data-to-the-lfs-repository" title="Link to this heading"></a></h4>
+<ol type="1">
+<li><p>Create a subdirectory for our data called <code>data</code> and
+copy the plots and their metadata into it from the resources
+directory.</p>
+<div class="sourceCode" id="cb14"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> data</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> ../../resources/basic/<span class="pp">*</span>.png data/</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> ../../resources/metadata/<span class="pp">*</span>.csv data/</span></code></pre></div></li>
+<li><p>Add the files to our index.</p>
+<div class="sourceCode" id="cb15"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add data</span></code></pre></div></li>
+<li><p>List the current LFS files. Note that only the PNG images are
+listed: the CSV file is not tracked by Git LFS and is a normal git
+object.</p>
+<div class="sourceCode" id="cb16"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> lfs ls-files</span></code></pre></div></li>
+</ol>
+<h4 id="inspect-the-pointer-files"><span
+class="header-section-number">8.3.3</span> Inspect the pointer
+files<a class="headerlink" href="#inspect-the-pointer-files" title="Link to this heading"></a></h4>
+<ol type="1">
+<li><p>Compare the file <code>data/panic.png</code> with the files in
+the index.</p>
+<div class="sourceCode" id="cb17"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff <span class="at">--cached</span> data/panic.png</span></code></pre></div>
+<p>The staged file is just a pointer:</p>
+<pre><code>version https://git-lfs.github.com/spec/v1
+oid sha256:&lt;hash of the file&gt;
+size &lt;file size in bytes&gt;</code></pre></li>
+<li><p>Check that what you see is indeed the info of the file.</p>
+<p>Get the sha256 hash of the file:</p>
+<div class="sourceCode" id="cb19"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="ex">shasum</span> <span class="at">-a</span> 256 data/panic.png</span></code></pre></div>
+<p>The hash should start with <code>bd6ec887</code>, the value in the
+<code>oid</code> field of the pointer.</p>
+<p>Get the size of the file:</p>
+<div class="sourceCode" id="cb20"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">stat</span> data/panic.png</span></code></pre></div>
+<p>The size should be 39376 bytes, the value in the <code>size</code>
+field of the pointer.</p></li>
+</ol>
+<h4 id="check-that-the-data-are-in-gitlab"><span
+class="header-section-number">8.3.4</span> Check that the data are in
+GitLab<a class="headerlink" href="#check-that-the-data-are-in-gitlab" title="Link to this heading"></a></h4>
+<ol type="1">
+<li><p>Check the Git LFS status.</p>
+<div class="sourceCode" id="cb21"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> lfs status</span></code></pre></div></li>
+<li><p>Commit your changes.</p>
+<div class="sourceCode" id="cb22"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;Add data files to repository&quot;</span></span></code></pre></div></li>
+<li><p>Push to the remote.</p>
+<div class="sourceCode" id="cb23"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push</span></code></pre></div></li>
+<li><p>Go to GitLab and check that your data are in the
+repository.</p></li>
+<li><p>Note that the PNG files in the data directory have an
+<strong>LFS</strong> tag, signifying that these files are managed by Git
+LFS. The CSV file does not.</p></li>
+</ol>
+<h4 id="replace-a-figure"><span
+class="header-section-number">8.3.5</span> Replace a
+figure<a class="headerlink" href="#replace-a-figure" title="Link to this heading"></a></h4>
+<p>The panic plot in <code>data</code> is wrong. The corrected version
+ships in the <code>update</code> directory of the resources
+directory.</p>
+<ol type="1">
+<li><p>Replace the old panic plot by the corrected one and add it to the
+index.</p>
+<div class="sourceCode" id="cb24"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> ../../resources/update/really_panic.png data/panic.png</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add data/panic.png</span></code></pre></div></li>
+<li><p>Compare the two pointers: the <code>oid</code> and the
+<code>size</code> changed.</p>
+<div class="sourceCode" id="cb25"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff <span class="at">--cached</span> data/panic.png</span></code></pre></div></li>
+<li><p>Commit and push the replacement.</p>
+<div class="sourceCode" id="cb26"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;Replace the panic plot with the honest version&quot;</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push</span></code></pre></div></li>
+</ol>
+<h4 id="clone-the-project"><span
+class="header-section-number">8.3.6</span> Clone the
+project<a class="headerlink" href="#clone-the-project" title="Link to this heading"></a></h4>
+<ol type="1">
+<li><p>Ensure that your current directory is
+<code>data-version-control/git-lfs</code>.</p></li>
+<li><p>Clone the project in a different directory, forcing Git LFS to
+skip downloading LFS files.</p>
+<div class="sourceCode" id="cb27"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="va">GIT_LFS_SKIP_SMUDGE</span><span class="op">=</span>1 <span class="fu">git</span> clone git@gitlab.pasteur.fr:USERNAME/lfs-example-1.git lfs-example-1a</span></code></pre></div></li>
+</ol>
+<h4 id="data-in-the-cloned-project"><span
+class="header-section-number">8.3.7</span> Data in the cloned
+project<a class="headerlink" href="#data-in-the-cloned-project" title="Link to this heading"></a></h4>
+<ol type="1">
+<li><p>Enter the cloned project directory.</p>
+<div class="sourceCode" id="cb28"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> lfs-example-1a</span></code></pre></div></li>
+<li><p>Check that the PNG files in the repository are just the pointer
+versions of the files.</p></li>
+<li><p>List the files under lfs.</p>
+<div class="sourceCode" id="cb29"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> lfs ls-files</span></code></pre></div></li>
+<li><p>Download the data for the <code>data/panic.png</code> file
+only.</p>
+<div class="sourceCode" id="cb30"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> lfs pull <span class="at">--include</span> data/panic.png</span></code></pre></div></li>
+<li><p>Now the contents of <code>panic.png</code> should be replaced by
+the actual image.</p></li>
+<li><p>Re-list the files under lfs and notice what changed.</p></li>
+</ol>
+<h3 id="example-2-migrating-to-lfs"><span
+class="header-section-number">8.4</span> Example 2: migrating to
+LFS<a class="headerlink" href="#example-2-migrating-to-lfs" title="Link to this heading"></a></h3>
+<ol type="1">
+<li>Start with a repository in which we already have commits with binary
+files.</li>
+<li>The goal is to migrate the old repository to Git LFS.</li>
+<li>Continue by forking the repository <a
+href="https://gitlab.pasteur.fr/data-management-platform/data-version-control/lfs-import-demo"
+class="uri">https://gitlab.pasteur.fr/data-management-platform/data-version-control/lfs-import-demo</a>
+on GitLab.</li>
+<li>Remove fork relationship:
+<code>Settings -&gt; General -&gt; Advanced -&gt; Remove fork relationship</code></li>
+</ol>
+<h4 id="fork-gitlab-repository"><span
+class="header-section-number">8.4.1</span> Fork GitLab
+repository<a class="headerlink" href="#fork-gitlab-repository" title="Link to this heading"></a></h4>
+<p><img src="../md/img/187-git-lfs/image1.png" style="width:80.0%"
+loading="lazy" /></p>
+<h4 id="use-default-options-just-select-namespace"><span
+class="header-section-number">8.4.2</span> Use default options, just
+select
+namespace<a class="headerlink" href="#use-default-options-just-select-namespace" title="Link to this heading"></a></h4>
+<p><img src="../md/img/187-git-lfs/image2.png" style="width:80.0%"
+loading="lazy" /></p>
+<h4 id="remove-fork-relationship"><span
+class="header-section-number">8.4.3</span> Remove fork
+relationship<a class="headerlink" href="#remove-fork-relationship" title="Link to this heading"></a></h4>
+<p><img src="../md/img/187-git-lfs/image3.png" style="width:100.0%"
+loading="lazy" /></p>
+<h4 id="check-disk-usage"><span
+class="header-section-number">8.4.4</span> Check disk
+usage<a class="headerlink" href="#check-disk-usage" title="Link to this heading"></a></h4>
+<p>Check the size of the forked repository in GitLab through
+<code>Settings -&gt; Usage quotas</code>.</p>
+<p><img src="../md/img/187-git-lfs/image4.png" style="width:100.0%"
+loading="lazy" /></p>
+<h4 id="clone-and-get-migration-info"><span
+class="header-section-number">8.4.5</span> Clone and get migration
+info<a class="headerlink" href="#clone-and-get-migration-info" title="Link to this heading"></a></h4>
+<ol type="1">
+<li><p>Ensure that your current directory is
+<code>data-version-control/git-lfs</code>.</p>
+<div class="sourceCode" id="cb31"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ..</span></code></pre></div></li>
+<li><p>Clone your fork of this repository.</p>
+<div class="sourceCode" id="cb32"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone git@gitlab.pasteur.fr:USERNAME/lfs-import-demo.git</span></code></pre></div></li>
+<li><p>Enter the created directory.</p></li>
+<li><p>Look at the size of our repository.</p>
+<div class="sourceCode" id="cb33"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> count-objects <span class="at">-vH</span></span></code></pre></div></li>
+<li><p>Ask git lfs to give us some info for migration.</p>
+<div class="sourceCode" id="cb34"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> lfs migrate info <span class="at">--everything</span> <span class="at">--top</span><span class="op">=</span>100</span></code></pre></div></li>
+<li><p>Observe that the files proposed for migration are not all binary
+files.</p></li>
+<li><p>Keep only the binary file types.</p>
+<div class="sourceCode" id="cb35"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> lfs migrate info <span class="at">--everything</span> <span class="at">--include</span><span class="op">=</span><span class="st">&#39;*.png,*.bin,*.cast,*.pdf,*.docx&#39;</span></span></code></pre></div></li>
+</ol>
+<h4 id="migrate-and-push-changes"><span
+class="header-section-number">8.4.6</span> Migrate and push
+changes<a class="headerlink" href="#migrate-and-push-changes" title="Link to this heading"></a></h4>
+<ol type="1">
+<li><p>Run the <code>git lfs migrate import</code> command with the same
+arguments.</p>
+<div class="sourceCode" id="cb36"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> lfs migrate import <span class="at">--everything</span> <span class="at">--include</span><span class="op">=</span><span class="st">&#39;*.png,*.bin,*.cast,*.pdf,*.docx&#39;</span></span></code></pre></div></li>
+<li><p>Note that the current size of our repository has remained the
+same.</p></li>
+<li><p>Push the changes to GitLab (note that this changes the history of
+the repository).</p>
+<div class="sourceCode" id="cb37"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push <span class="at">--force-with-lease</span> <span class="at">--all</span></span></code></pre></div></li>
+<li><p>Remove stale references.</p>
+<div class="sourceCode" id="cb38"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> reflog expire <span class="at">--expire</span><span class="op">=</span>now <span class="at">--expire-unreachable</span><span class="op">=</span>now <span class="at">--all</span></span></code></pre></div></li>
+<li><p>Prune unreferenced objects.</p>
+<div class="sourceCode" id="cb39"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> gc <span class="at">--prune</span><span class="op">=</span>now</span></code></pre></div></li>
+<li><p>Check the size of the repository again.</p></li>
+<li><p>Remove unused files.</p>
+<div class="sourceCode" id="cb40"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> lfs prune</span></code></pre></div></li>
+</ol>
+<h4 id="looking-at-the-result-on-gitlab"><span
+class="header-section-number">8.4.7</span> Looking at the result on
+GitLab<a class="headerlink" href="#looking-at-the-result-on-gitlab" title="Link to this heading"></a></h4>
+<ol type="1">
+<li>Looking at our project on GitLab, we see that binary files are now
+under LFS.</li>
+<li>The total storage (repository and LFS) is similar to the original
+size.</li>
+<li>Run housekeeping in GitLab:
+<code>Settings -&gt; General -&gt; Advanced -&gt; Run Housekeeping</code></li>
+<li>Check the quota. You can see that the repository itself is much
+smaller.</li>
+<li>Now we also have the option to get only the data we need from the
+repository.</li>
+</ol>
+<h3 id="example-3-git-lfs-locks"><span
+class="header-section-number">8.5</span> Example 3: Git LFS
+locks<a class="headerlink" href="#example-3-git-lfs-locks" title="Link to this heading"></a></h3>
+<h4 id="clone-the-lock-exercise-repository"><span
+class="header-section-number">8.5.1</span> Clone the lock exercise
+repository<a class="headerlink" href="#clone-the-lock-exercise-repository" title="Link to this heading"></a></h4>
+<ol type="1">
+<li><p>Go back to the directory
+<code>data-version-control/git-lfs</code>.</p></li>
+<li><p>Clone the lock exercise repository.</p>
+<div class="sourceCode" id="cb41"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone git@gitlab.pasteur.fr:data-management-platform/data-version-control/lfs-locks-example.git</span></code></pre></div></li>
+<li><p>Change to the created directory.</p></li>
+<li><p>In this repository, the <code>.png</code> files are tracked with
+Git LFS and marked lockable, while the <code>.bin</code> files are only
+tracked by Git LFS. Have a look at how it is declared.</p>
+<div class="sourceCode" id="cb42"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> .gitattributes</span></code></pre></div></li>
+<li><p>Do a long listing of the files in <code>data</code> (note that
+<code>star.png</code> is read only, while <code>original.bin</code> is
+not).</p>
+<div class="sourceCode" id="cb43"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> <span class="at">-l</span> data</span></code></pre></div></li>
+</ol>
+<h4 id="add-and-lock-your-file"><span
+class="header-section-number">8.5.2</span> Add and lock your
+file<a class="headerlink" href="#add-and-lock-your-file" title="Link to this heading"></a></h4>
+<ol type="1">
+<li><p>Add your ornament: pick a number nobody else has taken and copy
+it from the resources directory.</p>
+<div class="sourceCode" id="cb44"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> ../../resources/ornaments/ornament_07.png data/</span></code></pre></div></li>
+<li><p>Add the file to the index, commit, and push your changes (you
+might need to run <code>git pull</code> first and then push).</p>
+<div class="sourceCode" id="cb45"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add data/ornament_07.png</span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;Add my ornament&quot;</span></span>
+<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push</span></code></pre></div></li>
+<li><p>Lock your ornament before editing it (use your own ornament
+number throughout).</p>
+<div class="sourceCode" id="cb46"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> lfs lock data/ornament_07.png</span></code></pre></div></li>
+<li><p>Look at the locks being held. Besides your own,
+<code>data/star.png</code> is locked by your instructor.</p>
+<div class="sourceCode" id="cb47"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> lfs locks</span></code></pre></div></li>
+<li><p>Notice that <code>LOCKED_NORMAL.md</code> is marked lockable
+although it is not an LFS tracked file: it checks out read only just
+like the <code>.png</code> file.</p></li>
+</ol>
+<h4 id="try-to-push-a-file-locked-by-someone-else"><span
+class="header-section-number">8.5.3</span> Try to push a file locked by
+someone
+else<a class="headerlink" href="#try-to-push-a-file-locked-by-someone-else" title="Link to this heading"></a></h4>
+<ol type="1">
+<li><p>Get the ornaments your colleagues have added.</p>
+<div class="sourceCode" id="cb48"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> pull</span></code></pre></div></li>
+<li><p>Force changes to one of the files you don't own (say, your
+neighbour's ornament). Lockable files check out read only, hence the
+<code>-f</code>.</p>
+<div class="sourceCode" id="cb49"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> <span class="at">-f</span> ../../resources/happy_ornament/ornament_08.png data/ornament_08.png</span></code></pre></div></li>
+<li><p>Add to index, commit changes, and try to push.</p>
+<div class="sourceCode" id="cb50"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add <span class="at">-A</span></span>
+<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;Colour my neighbour&#39;s ornament&quot;</span></span>
+<span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push</span></code></pre></div>
+<p>The push is rejected: the file is locked in Git LFS by its
+owner.</p></li>
+</ol>
+<h4 id="push-your-own-locked-file-and-release-the-lock"><span
+class="header-section-number">8.5.4</span> Push your own locked file and
+release the
+lock<a class="headerlink" href="#push-your-own-locked-file-and-release-the-lock" title="Link to this heading"></a></h4>
+<ol type="1">
+<li><p>Undo the rejected change: the local commit disappears and your
+neighbour's file is restored.</p>
+<div class="sourceCode" id="cb51"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> reset <span class="at">--hard</span> HEAD^</span></code></pre></div></li>
+<li><p>Now colour your own ornament, the file you do hold the lock
+for.</p>
+<div class="sourceCode" id="cb52"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> ../../resources/happy_ornament/ornament_07.png data/ornament_07.png</span></code></pre></div></li>
+<li><p>Add to index, commit changes, and push your changes (you might
+need to run <code>git pull</code> first and then push).</p>
+<div class="sourceCode" id="cb53"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add <span class="at">-A</span></span>
+<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;Colour my ornament&quot;</span></span>
+<span id="cb53-3"><a href="#cb53-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push</span></code></pre></div></li>
+<li><p>When you are done, release your lock.</p>
+<div class="sourceCode" id="cb54"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> lfs unlock data/ornament_07.png</span></code></pre></div></li>
+</ol>
+<!--content-end-->
+          </div>
+        </div>
+        <footer>
+          <div class="rst-footer-buttons" role="navigation" aria-label="Previous and next protocols">
+            <a href="152-dsl2.html" class="btn btn-neutral float-left" title="Nextflow
+DSL2" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+            <a href="143-slivar.html" class="btn btn-neutral float-right" title="Slivar" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+          </div>
+          <hr>
+          <div role="contentinfo" class="site-footer">
+            <p>&copy; <a href="https://github.com/gael-millot">Gael A. Millot</a>, Institut Pasteur, Paris. Content under the <a href="https://github.com/gael-millot/protocols/blob/main/Licence.txt">GPL-3.0</a> licence.</p>
+            <p>Built with <a href="https://pandoc.org/">pandoc</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.</p>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </section>
+</div>
+<script src="../docs/assets/protocols.js"></script>
+</body>
+</html>
